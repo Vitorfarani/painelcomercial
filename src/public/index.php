@@ -9,6 +9,7 @@ require_once __DIR__ . '/../app/controllers/Contrato/ContratoController.php';
 require_once __DIR__ . '/../app/controllers/ObjetivoProposta/ObjetivoPropostaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaNegocio/EtapaNegocioController.php';
 require_once __DIR__ . '/../app/controllers/Orgao/OrgaoController.php';
+require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
 // + outros controllers que você tiver...
 
 $rota = $_GET['rota'] ?? 'contrato';
@@ -101,5 +102,26 @@ switch ($rota) {
         
     case 'pesquisarOrgao':
         (new OrgaoController())->pesquisar();
+        break;    
+
+     // --- Diretoria ---
+    case 'diretoria':
+        (new DiretoriaController())->exibirPaginaPrincipal();
+        break;
+
+    case 'salvarDiretoria':
+        (new DiretoriaController())->salvar();
+        break;
+
+    case 'alterarDiretoria':
+        (new DiretoriaController())->atualizar();
+        break;
+
+    case 'deletarDiretoria':
+        (new DiretoriaController())->deletar();
+        break;
+
+    case 'pesquisarDiretoria':
+        (new DiretoriaController())->pesquisar();
         break;    
 }
