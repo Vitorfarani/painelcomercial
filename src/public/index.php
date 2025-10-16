@@ -1,71 +1,83 @@
 <?php
+// src/public/index.php
 
-require_once __DIR__ . '/../src/controllers/ContratoController.php';
-require_once __DIR__ . '/../src/controllers/ObjetivoPropostaController.php';
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
+
+
+// Controllers (ajuste os nomes conforme seus arquivos reais)
+require_once __DIR__ . '/../app/controllers/Contrato/ContratoController.php';
+require_once __DIR__ . '/../app/controllers/ObjetivoProposta/ObjetivoPropostaController.php';
+require_once __DIR__ . '/../app/controllers/EtapaNegocio/EtapaNegocioController.php';
+// + outros controllers que você tiver...
 
 $rota = $_GET['rota'] ?? 'contrato';
 
-#objetivo
-#contrato
-
 switch ($rota) {
-    
-    case 'objetivo':
 
-        $controller = new ObjetivoPropostaController();
-        $controller->exibirPaginaPrincipal();
+    // -------- Etapa do Negócio --------
+    case 'etapaNegocio':
+        (new EtapaNegocioController())->exibirPaginaPrincipal();
+        break;
+
+    case 'salvarEtapaNegocio':
+        (new EtapaNegocioController())->salvar();
+        break;
+
+    case 'alterarEtapaNegocio':
+        (new EtapaNegocioController())->atualizar();
+        break;
+
+    case 'deletarEtapaNegocio':
+        (new EtapaNegocioController())->deletar();
+        break;
+
+    case 'pesquisarEtapaNegocio':
+        (new EtapaNegocioController())->pesquisar();
+        break;
+
+    // -------- Objetivo --------
+    case 'objetivo':
+        (new ObjetivoPropostaController())->exibirPaginaPrincipal();
         break;
 
     case 'salvarObjetivo':
-        $controller = new ObjetivoPropostaController();
-        $controller->salvar();
+        (new ObjetivoPropostaController())->salvar();
         break;
 
     case 'alterarObjetivo':
-        $controller = new ObjetivoPropostaController();
-        $controller->atualizar();
+        (new ObjetivoPropostaController())->atualizar();
         break;
-        
-    case 'pesquisarObjetivo':
-        $controller = new ObjetivoPropostaController();
-        $controller->pesquisar();
-        break;
-        
 
-    case 'deletarObjetivo':    
-        $controller = new ObjetivoPropostaController();
-        $controller->deletar();
-        break;   
-    
+    case 'pesquisarObjetivo':
+        (new ObjetivoPropostaController())->pesquisar();
+        break;
+
+    case 'deletarObjetivo':
+        (new ObjetivoPropostaController())->deletar();
+        break;
+
+    // -------- Contrato --------
     case 'contrato':
-        $controller = new ContratoController();
-        $controller->exibirPaginaPrincipal();
+        (new ContratoController())->exibirPaginaPrincipal();
         break;
 
     case 'salvarContrato':
-        $controller = new ContratoController();    
-        $controller->salvar();
+        (new ContratoController())->salvar();
         break;
 
     case 'atualizarContrato':
-        $controller = new ContratoController();
-        $controller->atualizar();
+        (new ContratoController())->atualizar();
         break;
-    
+
     case 'redirecionaSalvarContrato':
-        $controller = new ContratoController();
-        $controller->exibirPaginaCadastro();
-        break;    
+        (new ContratoController())->exibirPaginaCadastro();
+        break;
 
     case 'redirecionaAtualizarContrato':
-        $controller = new ContratoController();
-        $controller->exibirPaginaAtualizar();
-        break;     
+        (new ContratoController())->exibirPaginaAtualizar();
+        break;
 
     default:
         echo "Rota não encontrada.";
         break;
 }
-
-?>

@@ -1,10 +1,10 @@
 <?php
 
-require_once __DIR__ . '/../models/ObjetivoProposta.php';
+// de controllers/ObjetivoProposta -> sobe 2 e entra em models
+require_once __DIR__ . '/../../models/ObjetivoProposta.php';
 
 class ObjetivoPropostaController
 {
-
     public function exibirPaginaPrincipal()
     {
         global $pdo;
@@ -15,26 +15,33 @@ class ObjetivoPropostaController
 
         $titulo = "Administrar Objetivo da Proposta";
 
-        require __DIR__ . '/../views/objetivoProposta/index.php';
+        // de controllers/ObjetivoProposta -> sobe 3 e entra em public/front-end/ObjetivoProposta
+        require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
 
-    public function pesquisar(){
+    public function pesquisar()
+    {
+        global $pdo;
 
-       global $pdo;
+        $descricaoPesq = $_POST['descricaoPesq'] ?? null;
 
-       $descricaoPesq = $_POST['descricaoPesq'] ?? null;
-
-       if (!$descricaoPesq) {
+        if (!$descricaoPesq) {
             echo "O filtro é obrigatório para poder efetuar a pesquisa.";
             return;
-       }
-       
-       $sql = "SELECT * FROM objetivos_proposta WHERE descricao LIKE :descricao and ativo = 1 ORDER BY descricao DESC";
-       $stmt = $pdo->prepare($sql);
-       $stmt->bindValue(':descricao', '%' . $descricaoPesq . '%');
-       $stmt->execute();
-       $objetivos = $stmt->fetchAll();
+        }
 
+        $sql = "SELECT * 
+                  FROM objetivos_proposta 
+                 WHERE descricao LIKE :descricao 
+                   AND ativo = 1 
+              ORDER BY descricao DESC";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':descricao', '%' . $descricaoPesq . '%');
+        $stmt->execute();
+        $objetivos = $stmt->fetchAll();
+
+        $titulo = "Administrar Objetivo da Proposta (resultado da pesquisa)";
+        require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
 
     public function salvar()
@@ -108,3 +115,4 @@ class ObjetivoPropostaController
         }
     }
 }
+
