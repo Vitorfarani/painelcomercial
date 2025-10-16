@@ -8,6 +8,7 @@ require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../app/controllers/Contrato/ContratoController.php';
 require_once __DIR__ . '/../app/controllers/ObjetivoProposta/ObjetivoPropostaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaNegocio/EtapaNegocioController.php';
+require_once __DIR__ . '/../app/controllers/Orgao/OrgaoController.php';
 // + outros controllers que você tiver...
 
 $rota = $_GET['rota'] ?? 'contrato';
@@ -80,4 +81,25 @@ switch ($rota) {
     default:
         echo "Rota não encontrada.";
         break;
+
+    // -------- Órgão --------
+    case 'orgao':
+        (new OrgaoController())->exibirPaginaPrincipal();
+        break;
+
+    case 'salvarOrgao':
+        (new OrgaoController())->salvar();
+        break;
+
+    case 'alterarOrgao':
+        (new OrgaoController())->atualizar();
+        break;
+
+    case 'deletarOrgao':
+        (new OrgaoController())->deletar();
+        break;
+        
+    case 'pesquisarOrgao':
+        (new OrgaoController())->pesquisar();
+        break;    
 }
