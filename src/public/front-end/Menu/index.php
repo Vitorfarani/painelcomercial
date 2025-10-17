@@ -87,18 +87,17 @@ $baseURL = rtrim($baseURL, '/');
     <h3>Etapa Simplificada</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=contrato'">
-    <h3>Contratos</h3>
+  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=objetivo'">
+    <h3>Objetivos da Proposta</h3>
   </div>
 
-  <!-- ✅ NOVO CARD: DESCRIÇÃO DE CONTRATO -->
+  <!-- 🔁 TROCA FEITA: agora Descrição de Contrato vem antes de Contratos -->
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=descricaoContrato'">
-    <!-- <img src="/static/icons/descricao.png" alt="Descrição de Contrato" height="64"> -->
     <h3>Descrição de Contrato</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=objetivo'">
-    <h3>Objetivos da Proposta</h3>
+  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=contrato'">
+    <h3>Contratos</h3>
   </div>
 </div>
 
