@@ -10,6 +10,7 @@ require_once __DIR__ . '/../app/controllers/EtapaNegocio/EtapaNegocioController.
 require_once __DIR__ . '/../app/controllers/Orgao/OrgaoController.php';
 require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
+require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoController.php';
 // + outros controllers que você tiver...
 
 $rota = $_GET['rota'] ?? 'menu'; // Agora, por padrão, abre o menu principal
@@ -144,6 +145,7 @@ switch ($rota) {
         break;
 
     case 'pesquisarEtapaSimplificada':
+<<<<<<< Updated upstream
         (new EtapaSimplificadaController())->pesquisar();
         break;
 
@@ -151,4 +153,31 @@ switch ($rota) {
     default:
         echo "Rota não encontrada.";
         break;
+=======
+        (new EtapaSimplificadaController())->pesquisar(); 
+        break;   
+
+    // -------- Descrição do Contrato --------
+    case 'descricaoContrato':
+        (new DescricaoContratoController())->exibirPaginaPrincipal();
+        break;
+
+    case 'salvarDescricaoContrato':
+        (new DescricaoContratoController())->salvar();
+        break;
+
+    case 'alterarDescricaoContrato':
+        (new DescricaoContratoController())->atualizar();
+        break;
+
+    case 'deletarDescricaoContrato':
+        (new DescricaoContratoController())->deletar();
+        break;
+
+    case 'pesquisarDescricaoContrato':
+        (new DescricaoContratoController())->pesquisar();
+        break;
+        
+    
+>>>>>>> Stashed changes
 }

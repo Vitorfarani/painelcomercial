@@ -50,32 +50,32 @@ $baseURL = rtrim($baseURL, '/');
 
 <div class="menu-container">
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=orgao'">
-    <img src="/static/icons/orgao.png" alt="Órgão" height="64">
+    <!-- <img src="/static/icons/orgao.png" alt="Órgão" height="64"> -->
     <h3>Administrar Órgãos</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=diretoria'">
-    <img src="/static/icons/diretoria.png" alt="Diretoria" height="64">
+    <!-- <img src="/static/icons/diretoria.png" alt="Diretoria" height="64"> -->
     <h3>Diretoria</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=etapaNegocio'">
-    <img src="/static/icons/etapaNegocio.png" alt="Etapa Negócio" height="64">
+    <!-- <img src="/static/icons/etapaNegocio.png" alt="Etapa Negócio" height="64"> -->
     <h3>Etapa de Negócio</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=etapaSimplificada'">
-    <img src="/static/icons/etapaSimplificada.png" alt="Etapa Simplificada" height="64">
+    <!-- <img src="/static/icons/etapaSimplificada.png" alt="Etapa Simplificada" height="64"> -->
     <h3>Etapa Simplificada</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=contrato'">
-    <img src="/static/icons/contrato.png" alt="Contrato" height="64">
+    <!-- <img src="/static/icons/contrato.png" alt="Contrato" height="64"> -->
     <h3>Contratos</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=objetivo'">
-    <img src="/static/icons/objetivo.png" alt="Objetivo" height="64">
+    <!-- <img src="/static/icons/objetivo.png" alt="Objetivo" height="64"> -->
     <h3>Objetivos da Proposta</h3>
   </div>
 </div>
