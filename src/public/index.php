@@ -3,7 +3,6 @@
 
 require_once __DIR__ . '/../../config/database.php';
 
-
 // Controllers (ajuste os nomes conforme seus arquivos reais)
 require_once __DIR__ . '/../app/controllers/Contrato/ContratoController.php';
 require_once __DIR__ . '/../app/controllers/ObjetivoProposta/ObjetivoPropostaController.php';
@@ -13,9 +12,14 @@ require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
 // + outros controllers que você tiver...
 
-$rota = $_GET['rota'] ?? 'contrato';
+$rota = $_GET['rota'] ?? 'menu'; // Agora, por padrão, abre o menu principal
 
 switch ($rota) {
+
+    // -------- MENU PRINCIPAL --------
+    case 'menu':
+        require __DIR__ . '/front-end/Menu/index.php';
+        break;
 
     // -------- Etapa do Negócio --------
     case 'etapaNegocio':
@@ -80,10 +84,6 @@ switch ($rota) {
         (new ContratoController())->exibirPaginaAtualizar();
         break;
 
-    default:
-        echo "Rota não encontrada.";
-        break;
-
     // -------- Órgão --------
     case 'orgao':
         (new OrgaoController())->exibirPaginaPrincipal();
@@ -100,12 +100,12 @@ switch ($rota) {
     case 'deletarOrgao':
         (new OrgaoController())->deletar();
         break;
-        
+
     case 'pesquisarOrgao':
         (new OrgaoController())->pesquisar();
-        break;    
+        break;
 
-     // -------- Diretoria ---------
+    // -------- Diretoria ---------
     case 'diretoria':
         (new DiretoriaController())->exibirPaginaPrincipal();
         break;
@@ -124,26 +124,31 @@ switch ($rota) {
 
     case 'pesquisarDiretoria':
         (new DiretoriaController())->pesquisar();
-        break;    
+        break;
 
     // -------- Etapa Simplificada --------
     case 'etapaSimplificada':
-        (new EtapaSimplificadaController())->exibirPaginaPrincipal(); 
+        (new EtapaSimplificadaController())->exibirPaginaPrincipal();
         break;
 
     case 'salvarEtapaSimplificada':
-        (new EtapaSimplificadaController())->salvar(); 
+        (new EtapaSimplificadaController())->salvar();
         break;
 
     case 'alterarEtapaSimplificada':
-        (new EtapaSimplificadaController())->atualizar(); 
+        (new EtapaSimplificadaController())->atualizar();
         break;
 
     case 'deletarEtapaSimplificada':
-        (new EtapaSimplificadaController())->deletar(); 
+        (new EtapaSimplificadaController())->deletar();
         break;
 
     case 'pesquisarEtapaSimplificada':
-        (new EtapaSimplificadaController())->pesquisar(); 
-        break;    
+        (new EtapaSimplificadaController())->pesquisar();
+        break;
+
+    // -------- Default --------
+    default:
+        echo "Rota não encontrada.";
+        break;
 }
