@@ -3,7 +3,7 @@
 
 require_once __DIR__ . '/../../config/database.php';
 
-// Controllers (ajuste os nomes conforme seus arquivos reais)
+// Controllers
 require_once __DIR__ . '/../app/controllers/Contrato/ContratoController.php';
 require_once __DIR__ . '/../app/controllers/ObjetivoProposta/ObjetivoPropostaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaNegocio/EtapaNegocioController.php';
@@ -11,9 +11,8 @@ require_once __DIR__ . '/../app/controllers/Orgao/OrgaoController.php';
 require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
 require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoController.php';
-// + outros controllers que você tiver...
 
-$rota = $_GET['rota'] ?? 'menu'; // Agora, por padrão, abre o menu principal
+$rota = $_GET['rota'] ?? 'menu'; // padrão: abre o menu principal
 
 switch ($rota) {
 
@@ -145,17 +144,8 @@ switch ($rota) {
         break;
 
     case 'pesquisarEtapaSimplificada':
-<<<<<<< Updated upstream
         (new EtapaSimplificadaController())->pesquisar();
         break;
-
-    // -------- Default --------
-    default:
-        echo "Rota não encontrada.";
-        break;
-=======
-        (new EtapaSimplificadaController())->pesquisar(); 
-        break;   
 
     // -------- Descrição do Contrato --------
     case 'descricaoContrato':
@@ -177,7 +167,9 @@ switch ($rota) {
     case 'pesquisarDescricaoContrato':
         (new DescricaoContratoController())->pesquisar();
         break;
-        
-    
->>>>>>> Stashed changes
+
+    // -------- Default --------
+    default:
+        echo "Rota não encontrada.";
+        break;
 }
