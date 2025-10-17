@@ -17,3 +17,32 @@ html, body {
 main.flex-fill {
   flex: 1;
 }
+
+/* Header: centralizar a logo independentemente das colunas da esquerda/direita */
+.topbar {
+  position: relative;
+}
+.topbar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  pointer-events: none; /* evita sobrepor cliques da esquerda/direita */
+}
+.topbar .logo {
+  height: 72px;           /* ↑ aumente aqui se quiser maior */
+  pointer-events: auto;   /* permite clicar na logo se for link */
+}
+
+/* Ajuste de layout para não “quebrar” em telas pequenas */
+@media (max-width: 576px) {
+  .topbar .logo { height: 56px; }
+}
+
+
+
+
+

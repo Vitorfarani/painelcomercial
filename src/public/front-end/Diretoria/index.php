@@ -250,10 +250,11 @@
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="static/logo.png" alt="Logo Esquerda" class="footer-logo">
-    <img src="static/logo-proderj.png" alt="Logo Direita" class="footer-logo">
+    <img src="static/logo.png"           alt="Logo Governo RJ" class="footer-logo footer-logo-rj">
+    <img src="static/logo-proderj.png"   alt="Logo PRODERJ"    class="footer-logo footer-logo-proderj">
   </div>
 </footer>
+
 
 <?php if (isset($_GET['sucesso']) && $_GET['sucesso'] == 1): ?>
 <script>new bootstrap.Modal(document.getElementById('modalSucesso')).show();</script>

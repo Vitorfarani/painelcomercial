@@ -10,6 +10,7 @@ require_once __DIR__ . '/../app/controllers/ObjetivoProposta/ObjetivoPropostaCon
 require_once __DIR__ . '/../app/controllers/EtapaNegocio/EtapaNegocioController.php';
 require_once __DIR__ . '/../app/controllers/Orgao/OrgaoController.php';
 require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
+require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
 // + outros controllers que você tiver...
 
 $rota = $_GET['rota'] ?? 'contrato';
@@ -104,7 +105,7 @@ switch ($rota) {
         (new OrgaoController())->pesquisar();
         break;    
 
-     // --- Diretoria ---
+     // -------- Diretoria ---------
     case 'diretoria':
         (new DiretoriaController())->exibirPaginaPrincipal();
         break;
@@ -123,5 +124,26 @@ switch ($rota) {
 
     case 'pesquisarDiretoria':
         (new DiretoriaController())->pesquisar();
+        break;    
+
+    // -------- Etapa Simplificada --------
+    case 'etapaSimplificada':
+        (new EtapaSimplificadaController())->exibirPaginaPrincipal(); 
+        break;
+
+    case 'salvarEtapaSimplificada':
+        (new EtapaSimplificadaController())->salvar(); 
+        break;
+
+    case 'alterarEtapaSimplificada':
+        (new EtapaSimplificadaController())->atualizar(); 
+        break;
+
+    case 'deletarEtapaSimplificada':
+        (new EtapaSimplificadaController())->deletar(); 
+        break;
+
+    case 'pesquisarEtapaSimplificada':
+        (new EtapaSimplificadaController())->pesquisar(); 
         break;    
 }
