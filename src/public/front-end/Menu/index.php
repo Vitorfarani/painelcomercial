@@ -17,17 +17,39 @@ $baseURL = rtrim($baseURL, '/');
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <style>
     body { background-color: #f7f7f7; margin: 0; }
-    .topbar { display: flex; align-items: center; justify-content: space-between;
-              padding: 14px 24px;
-              background: linear-gradient(90deg, #1b2b4a, #5a2b7e);
-              color: white; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      background: linear-gradient(90deg, #1b2b4a, #5a2b7e);
+      color: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,.15);
+    }
     .topbar .brand { font-weight: 600; margin-left: 6px; }
-    .menu-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 60px auto; max-width: 900px; }
-    .menu-card { flex: 1 1 250px; background: white; border-radius: 8px; text-align: center; padding: 30px 20px;
-                 box-shadow: 0 2px 6px rgba(0,0,0,0.1); cursor: pointer; transition: transform .2s, box-shadow .2s; }
-    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .menu-container {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+      margin: 60px auto; max-width: 900px;
+    }
+    .menu-card {
+      flex: 1 1 250px;
+      background: white; border-radius: 8px; text-align: center;
+      padding: 30px 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
     .menu-card h3 { color: #1b2b4a; margin-top: 10px; font-size: 18px; }
-    .custom-footer { background: linear-gradient(90deg, #1b2b4a, #5a2b7e); color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .custom-footer {
+      background: linear-gradient(90deg, #1b2b4a, #5a2b7e);
+      color: white;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .footer-logo { height: 25px; width: auto; }
   </style>
 </head>
@@ -50,32 +72,32 @@ $baseURL = rtrim($baseURL, '/');
 
 <div class="menu-container">
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=orgao'">
-    <!-- <img src="/static/icons/orgao.png" alt="Órgão" height="64"> -->
     <h3>Administrar Órgãos</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=diretoria'">
-    <!-- <img src="/static/icons/diretoria.png" alt="Diretoria" height="64"> -->
     <h3>Diretoria</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=etapaNegocio'">
-    <!-- <img src="/static/icons/etapaNegocio.png" alt="Etapa Negócio" height="64"> -->
     <h3>Etapa de Negócio</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=etapaSimplificada'">
-    <!-- <img src="/static/icons/etapaSimplificada.png" alt="Etapa Simplificada" height="64"> -->
     <h3>Etapa Simplificada</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=contrato'">
-    <!-- <img src="/static/icons/contrato.png" alt="Contrato" height="64"> -->
     <h3>Contratos</h3>
   </div>
 
+  <!-- ✅ NOVO CARD: DESCRIÇÃO DE CONTRATO -->
+  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=descricaoContrato'">
+    <!-- <img src="/static/icons/descricao.png" alt="Descrição de Contrato" height="64"> -->
+    <h3>Descrição de Contrato</h3>
+  </div>
+
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=objetivo'">
-    <!-- <img src="/static/icons/objetivo.png" alt="Objetivo" height="64"> -->
     <h3>Objetivos da Proposta</h3>
   </div>
 </div>
