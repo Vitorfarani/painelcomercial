@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <link href="/css/style.css" rel="stylesheet">
-    <script src="/js/script.js"></script>
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/script.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Descrição de Contratos</title>
 </head>
@@ -27,7 +27,7 @@
             <div class="brand">GERRC - Painel Comercial</div>
         </div>
         <div class="topbar-center">
-            <img src="/static/logo.png" alt="logo" class="logo">
+            <img src="static/logo.png" alt="logo" class="logo">
         </div>
         <div class="topbar-right">
             <a class="logout" href="#">Sair</a>
