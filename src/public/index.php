@@ -14,6 +14,7 @@ require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoC
 
 $rota = $_GET['rota'] ?? 'menu'; // padrão: abre o menu principal
 
+
 switch ($rota) {
 
     // -------- MENU PRINCIPAL --------
@@ -72,17 +73,22 @@ switch ($rota) {
         (new ContratoController())->salvar();
         break;
 
-    case 'atualizarContrato':
-        (new ContratoController())->atualizar();
+    case 'alterarContrato':
+        (new ContratoController())->alterarContrato(); 
         break;
 
     case 'redirecionaSalvarContrato':
         (new ContratoController())->exibirPaginaCadastro();
         break;
 
-    case 'redirecionaAtualizarContrato':
-        (new ContratoController())->exibirPaginaAtualizar();
+    case 'realizarPesquisaContrato':
+        (new ContratoController()) ->realizarPesquisaContratos();    
         break;
+
+    case 'redirecionaAlterarContrato':
+        (new ContratoController())->redirecionaAlterarContrato(); 
+        break;
+    
 
     // -------- Órgão --------
     case 'orgao':
