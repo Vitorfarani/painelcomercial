@@ -144,8 +144,13 @@ switch ($rota) {
         break;
 
     case 'pesquisarEtapaSimplificada':
+
         (new EtapaSimplificadaController())->pesquisar();
         break;
+
+        (new EtapaSimplificadaController())->pesquisar(); 
+        break;   
+
 
     // -------- Descrição do Contrato --------
     case 'descricaoContrato':
@@ -172,4 +177,7 @@ switch ($rota) {
     default:
         echo "Rota não encontrada.";
         break;
+
+        
+
 }
