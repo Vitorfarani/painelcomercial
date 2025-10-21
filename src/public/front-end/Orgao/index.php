@@ -24,16 +24,12 @@
 </header>
 
 <h1 class="ms-5 mt-4 fs-5"><?= htmlspecialchars($titulo) ?></h1>
-
 <div class="container mt-5">
   <div class="row align-items-center g-2">
     <div class="col-md-6">
-      <input type="text" class="form-control" id="orgaoPesq" name="orgaoPesq" placeholder="Órgão (sigla ou descrição)">
-    </div>
-    <div class="col-auto">
-      <form id="formPesquisar" method="post" action="index.php?rota=pesquisarOrgao">
-        <input type="hidden" name="orgaoPesq" id="orgaoPesqHidden">
-        <button class="btn btn-dark" type="submit" onclick="document.getElementById('orgaoPesqHidden').value=document.getElementById('orgaoPesq').value;">
+      <form id="formPesquisar" method="POST" action="index.php?rota=pesquisarOrgao" class="d-flex">
+        <input type="text" class="form-control me-2" name="orgaoPesq" placeholder="Órgão (sigla ou descrição)" required>
+        <button class="btn btn-dark" type="submit">
           <i class="bi bi-search"></i> Pesquisar
         </button>
       </form>
@@ -51,6 +47,7 @@
   </div>
 </div>
 
+
 <div class="container mt-5">
   <div class="shadow-sm bg-white rounded overflow-hidden">
     <div class="list-group-item list-group-item-light d-flex justify-content-between align-items-center fw-bold py-3">
@@ -65,7 +62,7 @@
         <?php foreach ($orgaos as $o): ?>
           <tr>
             <td style="width:160px"><?= htmlspecialchars($o['sigla']) ?></td>
-            <td><?= htmlspecialchars($o['nome_orgao']) ?></td>
+            <td><?= htmlspecialchars($o['descricao']) ?></td>
             <td class="text-end" style="width:90px">
               <div class="dropdown">
                 <button class="btn btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ações">
@@ -77,7 +74,7 @@
                        data-acao="alterar"
                        data-id="<?= $o['id'] ?>"
                        data-sigla="<?= htmlspecialchars($o['sigla']) ?>"
-                       data-descricao="<?= htmlspecialchars($o['nome_orgao']) ?>">
+                       data-descricao="<?= htmlspecialchars($o['descricao']) ?>">
                       Alterar
                     </a>
                   </li>
@@ -144,7 +141,7 @@
         </div>
         <div class="mb-3">
           <label class="form-label">Descrição</label>
-          <input type="text" class="form-control" name="nome_orgao" maxlength="255" required>
+          <input type="text" class="form-control" name="descricao" maxlength="255" required>
         </div>
       </div>
       <div class="modal-footer d-flex justify-content-between">
@@ -171,7 +168,7 @@
         </div>
         <div class="mb-3">
           <label class="form-label">Descrição</label>
-          <input type="text" class="form-control" id="alterarDescricao" name="nome_orgao" required>
+          <input type="text" class="form-control" id="alterarDescricao" name="descricao" required>
         </div>
       </div>
       <div class="modal-footer">
@@ -182,7 +179,7 @@
   </div>
 </div>
 
-<!-- Modais de resultado -->
+<!-- Modais de sucesso -->
 <div class="modal fade" id="modalSucesso" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-sm modal-dialog-centered">
     <div class="modal-content text-center">
@@ -261,151 +258,48 @@
 <?php endif; ?>
 
 <?php if (isset($_GET['erro']) && $_GET['erro'] === 'vinculo'): ?>
-<script>
-  alert('Não é possível excluir este órgão: existem contratos vinculados.');
-</script>
+<script>alert('Não é possível excluir este órgão: existem contratos vinculados.');</script>
 <?php endif; ?>
 
 <script>
-  // confirmação + preencher modal de edição
-  document.addEventListener('DOMContentLoaded', function () {
-    const modalConfirmacao = new bootstrap.Modal(document.getElementById('modalConfirmacao'));
-    const modalAlterar = new bootstrap.Modal(document.getElementById('modalAlterar'));
-    const mensagem = document.getElementById('confirmacaoMensagem');
-    const btnConfirmar = document.getElementById('btnConfirmarAcao');
+document.addEventListener('DOMContentLoaded', function () {
+  const modalConfirmacao = new bootstrap.Modal(document.getElementById('modalConfirmacao'));
+  const modalAlterar = new bootstrap.Modal(document.getElementById('modalAlterar'));
+  const mensagem = document.getElementById('confirmacaoMensagem');
+  const btnConfirmar = document.getElementById('btnConfirmarAcao');
 
-    let acaoAtual = null, idAtual = null, siglaAtual = null, descAtual = null;
+  let acaoAtual = null, idAtual = null, siglaAtual = null, descAtual = null;
 
-    document.querySelectorAll('.btn-acao').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        acaoAtual  = btn.dataset.acao;
-        idAtual    = btn.dataset.id;
-        siglaAtual = btn.dataset.sigla || '';
-        descAtual  = btn.dataset.descricao || '';
+  document.querySelectorAll('.btn-acao').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      acaoAtual  = btn.dataset.acao;
+      idAtual    = btn.dataset.id;
+      siglaAtual = btn.dataset.sigla || '';
+      descAtual  = btn.dataset.descricao || '';
 
-        if (acaoAtual === 'alterar') {
-          mensagem.textContent = 'Deseja realmente alterar este órgão?';
-        } else {
-          mensagem.textContent = 'Tem certeza que deseja deletar este órgão? Esta ação não pode ser desfeita.';
-        }
-        modalConfirmacao.show();
-      });
-    });
-
-    btnConfirmar.addEventListener('click', function () {
       if (acaoAtual === 'alterar') {
-        document.getElementById('alterarId').value = idAtual;
-        document.getElementById('alterarSigla').value = siglaAtual;
-        document.getElementById('alterarDescricao').value = descAtual;
-        modalConfirmacao.hide();
-        modalAlterar.show();
+        mensagem.textContent = 'Deseja realmente alterar este órgão?';
       } else {
-        document.getElementById('inputDeletarId').value = idAtual;
-        document.getElementById('formDeletar').submit();
+        mensagem.textContent = 'Tem certeza que deseja deletar este órgão? Esta ação não pode ser desfeita.';
       }
+      modalConfirmacao.show();
     });
   });
-</script>
 
-<script>
-  // filtro rápido client-side pela descrição/sigla
-  document.addEventListener('DOMContentLoaded', function () {
-    const input = document.getElementById('orgaoPesq');
-    const tabela = document.getElementById('orgaosTable');
-    const linhas = tabela.querySelectorAll('tbody tr');
-
-    input.addEventListener('keyup', function () {
-      const termo = this.value.toLowerCase();
-      linhas.forEach(l => {
-        const sigla = l.children[0].textContent.toLowerCase();
-        const desc  = l.children[1].textContent.toLowerCase();
-        l.style.display = (sigla.includes(termo) || desc.includes(termo)) ? '' : 'none';
-      });
-    });
+  btnConfirmar.addEventListener('click', function () {
+    if (acaoAtual === 'alterar') {
+      document.getElementById('alterarId').value = idAtual;
+      document.getElementById('alterarSigla').value = siglaAtual;
+      document.getElementById('alterarDescricao').value = descAtual;
+      modalConfirmacao.hide();
+      modalAlterar.show();
+    } else {
+      document.getElementById('inputDeletarId').value = idAtual;
+      document.getElementById('formDeletar').submit();
+    }
   });
-</script>
-
-<script>
-  // paginação client-side (mesmo padrão do seu)
-  const orgaos = <?= json_encode($orgaos) ?>;
-  let currentPage = 1;
-  let itemsPerPage = parseInt(document.getElementById('items-per-page').value);
-  const tbody = document.querySelector('#orgaosTable tbody');
-  const currentPageSpan = document.getElementById('current-page');
-  const totalPagesSpan = document.getElementById('total-pages');
-
-  function renderList() {
-    const start = (currentPage - 1) * itemsPerPage;
-    const end   = start + itemsPerPage;
-    const pageItems = orgaos.slice(start, end);
-
-    tbody.innerHTML = pageItems.map(item => `
-      <tr>
-        <td style="width:160px">${item.sigla ?? ''}</td>
-        <td>${item.nome_orgao}</td>
-        <td class="text-end" style="width:90px">
-          <div class="dropdown">
-            <button class="btn btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <span class="fs-5 lh-1">&#x2630;</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a href="#" class="dropdown-item btn-acao" data-acao="alterar" data-id="${item.id}"
-                     data-sigla="${item.sigla ?? ''}" data-descricao="${item.nome_orgao}">Alterar</a></li>
-              <li><a href="#" class="dropdown-item text-danger btn-acao" data-acao="deletar" data-id="${item.id}">Deletar</a></li>
-            </ul>
-          </div>
-        </td>
-      </tr>
-    `).join('');
-
-    const totalPages = Math.ceil(orgaos.length / itemsPerPage);
-    totalPagesSpan.textContent = totalPages;
-    currentPageSpan.textContent = currentPage;
-
-    document.getElementById('first-page').classList.toggle('disabled', currentPage === 1);
-    document.getElementById('prev-page').classList.toggle('disabled', currentPage === 1);
-    document.getElementById('next-page').classList.toggle('disabled', currentPage === totalPages);
-    document.getElementById('last-page').classList.toggle('disabled', currentPage === totalPages);
-
-    // rebind dos botões de ação após re-render
-    document.querySelectorAll('.btn-acao').forEach(b => {
-      b.addEventListener('click', e => {
-        e.preventDefault();
-        const event = new Event('click'); // placeholder, os handlers globais já estão configurados acima
-      });
-    });
-  }
-
-  document.getElementById('items-per-page').addEventListener('change', (e) => {
-    itemsPerPage = parseInt(e.target.value);
-    currentPage = 1;
-    renderList();
-  });
-
-  document.getElementById('first-page').addEventListener('click', () => { if (currentPage > 1) { currentPage = 1; renderList(); }});
-  document.getElementById('prev-page').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderList(); }});
-  document.getElementById('next-page').addEventListener('click', () => { if (currentPage < Math.ceil(orgaos.length / itemsPerPage)) { currentPage++; renderList(); }});
-  document.getElementById('last-page').addEventListener('click', () => { currentPage = Math.ceil(orgaos.length / itemsPerPage); renderList(); });
-
-  renderList();
-</script>
-
-<!-- libs para exportar "print" -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script>
-  document.getElementById('btnExportar').addEventListener('click', async () => {
-    const area = document.body;
-    const canvas = await html2canvas(area, { scale: 2 });
-    const imgData = canvas.toDataURL('image/png');
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF('p', 'mm', 'a4');
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const imgHeight = (canvas.height * pageWidth) / canvas.width;
-    pdf.addImage(imgData, 'PNG', 0, 0, pageWidth, imgHeight);
-    pdf.save('orgaos.pdf');
-  });
+});
 </script>
 
 <style>
