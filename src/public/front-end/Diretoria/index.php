@@ -314,24 +314,6 @@
 </script>
 
 <script>
-  // Filtro rápido client-side
-  document.addEventListener('DOMContentLoaded', function () {
-    const input = document.getElementById('diretoriaPesq');
-    const tabela = document.getElementById('diretoriasTable');
-    const linhas = tabela.querySelectorAll('tbody tr');
-
-    input.addEventListener('keyup', function () {
-      const termo = this.value.toLowerCase();
-      linhas.forEach(l => {
-        const sigla = l.children[0].textContent.toLowerCase();
-        const desc  = l.children[1].textContent.toLowerCase();
-        l.style.display = (sigla.includes(termo) || desc.includes(termo)) ? '' : 'none';
-      });
-    });
-  });
-</script>
-
-<script>
   // Paginação client-side
   const diretorias = <?= json_encode($diretorias) ?>;
   let currentPage = 1;
