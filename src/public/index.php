@@ -154,10 +154,6 @@ switch ($rota) {
         (new EtapaSimplificadaController())->pesquisar();
         break;
 
-        (new EtapaSimplificadaController())->pesquisar(); 
-        break;   
-
-
     // -------- Descrição do Contrato --------
     case 'descricaoContrato':
         (new DescricaoContratoController())->exibirPaginaPrincipal();
