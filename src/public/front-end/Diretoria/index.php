@@ -36,7 +36,7 @@
         <input type="text" class="form-control" id="diretoriaPesq" name="diretoriaPesq" placeholder="Diretoria (sigla ou descrição)">
       </div>
       <div class="col-auto">
-        <form id="formPesquisar" method="post" action="index.php?rota=pesquisarDiretoria">
+        <form id="formPesquisar" method="post" action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=pesquisarDiretoria">
           <input type="hidden" name="diretoriaPesq" id="diretoriaPesqHidden">
           <button class="btn btn-dark" type="submit"
                   onclick="document.getElementById('diretoriaPesqHidden').value=document.getElementById('diretoriaPesq').value;">
@@ -138,7 +138,7 @@
   <!-- Modal Cadastrar -->
   <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form action="index.php?rota=salvarDiretoria" method="POST" class="modal-content">
+      <form action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=salvarDiretoria" method="POST" class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Cadastrar Diretoria</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -164,7 +164,7 @@
   <!-- Modal Alterar -->
   <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form id="formAlterar" method="post" action="index.php?rota=alterarDiretoria" class="modal-content">
+      <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=alterarDiretoria" class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Editar Diretoria</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -241,7 +241,7 @@
     </div>
   </div>
 
-  <form id="formDeletar" method="POST" action="index.php?rota=deletarDiretoria" style="display:none;">
+  <form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=deletarDiretoria" style="display:none;">
     <input type="hidden" name="id" id="inputDeletarId" value="">
   </form>
 
@@ -250,8 +250,8 @@
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="static/logo.png"           alt="Logo Governo RJ" class="footer-logo footer-logo-rj">
-    <img src="static/logo-proderj.png"   alt="Logo PRODERJ"    class="footer-logo footer-logo-proderj">
+    <img src="<?=BASE_URL?>/static/logo.png"         alt="Logo Governo RJ" class="footer-logo footer-logo-rj">
+    <img src="<?=BASE_URL?>/static/logo-proderj.png" alt="Logo PRODERJ"    class="footer-logo footer-logo-proderj">
   </div>
 </footer>
 

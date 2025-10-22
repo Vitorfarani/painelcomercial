@@ -3,8 +3,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <link href="/css/style.css" rel="stylesheet">
-  <script src="/js/script.js"></script>
+  <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
+  <script src="<?=BASE_URL?>/js/script.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Órgãos</title>
 </head>
@@ -16,7 +16,7 @@
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="/static/logo.png" alt="logo" class="logo">
+    <img src="<?=BASE_URL?>/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#">Sair</a>
@@ -27,7 +27,7 @@
 <div class="container mt-5">
   <div class="row align-items-center g-2">
     <div class="col-md-6">
-      <form id="formPesquisar" method="POST" action="index.php?rota=pesquisarOrgao" class="d-flex">
+      <form id="formPesquisar" method="POST" action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=pesquisarOrgao" class="d-flex">
         <input type="text" class="form-control me-2" name="orgaoPesq" placeholder="Órgão (sigla ou descrição)" required>
         <button class="btn btn-dark" type="submit">
           <i class="bi bi-search"></i> Pesquisar
@@ -129,7 +129,7 @@
 <!-- Modal Cadastrar -->
 <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form action="index.php?rota=salvarOrgao" method="POST" class="modal-content">
+    <form action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=salvarOrgao" method="POST" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Cadastrar Órgão</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -155,7 +155,7 @@
 <!-- Modal Alterar -->
 <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form id="formAlterar" method="post" action="index.php?rota=alterarOrgao" class="modal-content">
+    <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=alterarOrgao" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Editar Órgão</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -232,7 +232,7 @@
   </div>
 </div>
 
-<form id="formDeletar" method="POST" action="index.php?rota=deletarOrgao" style="display:none;">
+<form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=deletarOrgao" style="display:none;">
   <input type="hidden" name="id" id="inputDeletarId" value="">
 </form>
 
@@ -240,8 +240,8 @@
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="static/logo.png" alt="Logo Esquerda" class="footer-logo">
-    <img src="static/logo-proderj.png" alt="Logo Direita" class="footer-logo">
+    <img src="<?=BASE_URL?>/static/logo.png" alt="Logo Esquerda" class="footer-logo">
+    <img src="<?=BASE_URL?>/static/logo-proderj.png" alt="Logo Direita" class="footer-logo">
   </div>
 </footer>
 

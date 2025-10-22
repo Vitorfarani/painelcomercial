@@ -5,11 +5,14 @@ require_once __DIR__ . '/../../models/ObjetivoProposta.php';
 
 class ObjetivoPropostaController
 {
-    public function exibirPaginaPrincipal()
+    public function exibirPaginaPrincipal(): void
     {
         global $pdo;
 
-        $sql = "SELECT * FROM objetivos_proposta WHERE ativo = 1 ORDER BY id DESC";
+        $sql = "SELECT id, titulo, descricao, ativo
+                  FROM comercial.tb_objetivo_proposta
+                 WHERE ativo = 1
+              ORDER BY id DESC";
         $stmt = $pdo->query($sql);
         $objetivos = $stmt->fetchAll();
 
@@ -19,24 +22,23 @@ class ObjetivoPropostaController
         require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
 
-    public function pesquisar()
+    public function pesquisar(): void
     {
         global $pdo;
 
         $descricaoPesq = $_POST['descricaoPesq'] ?? null;
-
         if (!$descricaoPesq) {
             echo "O filtro é obrigatório para poder efetuar a pesquisa.";
             return;
         }
 
-        $sql = "SELECT * 
-                  FROM objetivos_proposta 
-                 WHERE descricao LIKE :descricao 
-                   AND ativo = 1 
-              ORDER BY descricao DESC";
+        $sql = "SELECT id, titulo, descricao, ativo
+                  FROM comercial.tb_objetivo_proposta
+                 WHERE ativo = 1
+                   AND (descricao LIKE :q OR titulo LIKE :q)
+              ORDER BY titulo DESC";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':descricao', '%' . $descricaoPesq . '%');
+        $stmt->bindValue(':q', '%' . $descricaoPesq . '%');
         $stmt->execute();
         $objetivos = $stmt->fetchAll();
 
@@ -44,19 +46,22 @@ class ObjetivoPropostaController
         require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
 
-    public function salvar()
+    public function salvar(): void
     {
         global $pdo;
 
-        $descricao = $_POST['descricao'] ?? null;
+        $tituloObj   = $_POST['titulo'] ?? null;
+        $descricao   = $_POST['descricao'] ?? null;
 
-        if (!$descricao) {
-            echo "Descrição é obrigatória.";
+        if (!$tituloObj || !$descricao) {
+            echo "Título e Descrição são obrigatórios.";
             return;
         }
 
-        $sql = "INSERT INTO objetivos_proposta (descricao, ativo) VALUES (:descricao, 1)";
+        $sql = "INSERT INTO comercial.tb_objetivo_proposta (titulo, descricao, ativo)
+                VALUES (:titulo, :descricao, 1)";
         $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':titulo', $tituloObj);
         $stmt->bindParam(':descricao', $descricao);
 
         if ($stmt->execute()) {
@@ -67,20 +72,25 @@ class ObjetivoPropostaController
         }
     }
 
-    public function atualizar()
+    public function atualizar(): void
     {
         global $pdo;
 
-        $id = $_POST['id'] ?? null;
-        $descricao = $_POST['descricao'] ?? null;
+        $id         = $_POST['id'] ?? null;
+        $tituloObj  = $_POST['titulo'] ?? null;
+        $descricao  = $_POST['descricao'] ?? null;
 
-        if (!$id || !$descricao) {
-            echo "ID e descrição são obrigatórios.";
+        if (!$id || !$tituloObj || !$descricao) {
+            echo "ID, Título e Descrição são obrigatórios.";
             return;
         }
 
-        $sql = "UPDATE objetivos_proposta SET descricao = :descricao WHERE id = :id";
+        $sql = "UPDATE comercial.tb_objetivo_proposta
+                   SET titulo = :titulo,
+                       descricao = :descricao
+                 WHERE id = :id";
         $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':titulo', $tituloObj);
         $stmt->bindParam(':descricao', $descricao);
         $stmt->bindParam(':id', $id);
 
@@ -92,18 +102,17 @@ class ObjetivoPropostaController
         }
     }
 
-    public function deletar()
+    public function deletar(): void
     {
         global $pdo;
 
         $id = $_POST['id'] ?? null;
-
         if (!$id) {
             echo "ID é obrigatório para deletar.";
             return;
         }
 
-        $sql = "DELETE FROM objetivos_proposta WHERE id = :id";
+        $sql = "DELETE FROM comercial.tb_objetivo_proposta WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':id', $id);
 
@@ -115,4 +124,3 @@ class ObjetivoPropostaController
         }
     }
 }
-
