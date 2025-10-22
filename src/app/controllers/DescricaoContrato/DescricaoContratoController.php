@@ -1,123 +1,117 @@
 <?php
-// src/app/controllers/DescricaoContrato/DescricaoContratoController.php
 
-require_once __DIR__ . '/../../models/DescricaoContrato.php';
+require_once __DIR__ . '/../../../models/DescricaoContrato.php';
 
 class DescricaoContratoController
 {
+    /**
+     * Exibe a página principal com a lista de descrições de contrato.
+     */
     public function exibirPaginaPrincipal()
     {
-        global $pdo;
-
-        $sql = "SELECT id, titulo, descricao_completa FROM descricoes_contrato
-                WHERE ativo = 1 ORDER BY id DESC";
-        $stmt = $pdo->query($sql);
-        $descricoes = $stmt->fetchAll();
-
+        global $pdo; // Pega a conexão PDO do escopo global
         $titulo = "Administrar Descrição do Contrato";
-        require __DIR__ . '/../../../public/front-end/DescricaoContrato/index.php';
-    }
 
-    public function pesquisar()
-    {
-        global $pdo;
-
-        $tituloPesq = trim($_POST['tituloPesq'] ?? '');
-
-        if ($tituloPesq === '') {
-            echo "O filtro é obrigatório para poder efetuar a pesquisa.";
-            return;
-        }
-
-        $sql = "SELECT id, titulo, descricao_completa
-                  FROM descricoes_contrato
-                 WHERE ativo = 1 AND titulo LIKE :t
-              ORDER BY titulo ASC";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':t', '%'.$tituloPesq.'%');
-        $stmt->execute();
+        // Usando o nome da tabela padrão do projeto "TB_descricao_contrato"
+        $stmt = $pdo->query("SELECT * FROM TB_descricao_contrato ORDER BY Id_descricao_contrato DESC");
         $descricoes = $stmt->fetchAll();
-
-        $titulo = "Administrar Descrição do Contrato (resultado da pesquisa)";
-        require __DIR__ . '/../../../public/front-end/DescricaoContrato/index.php';
+        
+        // Aponta para a view na estrutura correta do projeto
+        require __DIR__ . '/../../../app/views/descricaoContrato/index.php';
     }
 
+    /**
+     * Salva uma nova descrição de contrato.
+     */
     public function salvar()
     {
         global $pdo;
 
-        $titulo = trim($_POST['titulo'] ?? '');
-        $descricao_completa = trim($_POST['descricao_completa'] ?? '');
-
-        if ($titulo === '') {
-            echo "Título é obrigatório.";
-            return;
+        $descricao = trim($_POST['descricao'] ?? '');
+        if (empty($descricao)) {
+            die("O campo Descrição é obrigatório.");
         }
 
-        $sql = "INSERT INTO descricoes_contrato (titulo, descricao_completa, ativo)
-                VALUES (:titulo, :descricao, 1)";
+        $sql = "INSERT INTO TB_descricao_contrato (Descricao, Ativo) VALUES (:descricao, 'S')";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':titulo', $titulo);
-        $stmt->bindParam(':descricao', $descricao_completa);
+        $stmt->bindParam(':descricao', $descricao);
 
         if ($stmt->execute()) {
-            header('Location: index.php?rota=descricaoContrato&sucesso=1');
+            // Redireciona para a rota correta com a mensagem de sucesso
+            header('Location: /index.php?rota=descricaoContrato&sucesso=1');
             exit;
-        } else {
-            echo "Erro ao salvar descrição.";
         }
     }
 
+    /**
+     * Atualiza uma descrição de contrato existente.
+     */
     public function atualizar()
     {
         global $pdo;
 
         $id = $_POST['id'] ?? null;
-        $titulo = trim($_POST['titulo'] ?? '');
-        $descricao_completa = trim($_POST['descricao_completa'] ?? '');
+        $descricao = trim($_POST['descricao'] ?? '');
 
-        if (!$id || $titulo === '') {
-            echo "ID e Título são obrigatórios.";
-            return;
+        if (!$id || empty($descricao)) {
+            die("ID e Descrição são obrigatórios para atualizar.");
         }
 
-        $sql = "UPDATE descricoes_contrato
-                   SET titulo = :titulo,
-                       descricao_completa = :descricao
-                 WHERE id = :id";
+        $sql = "UPDATE TB_descricao_contrato SET Descricao = :descricao WHERE Id_descricao_contrato = :id";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':titulo', $titulo);
-        $stmt->bindParam(':descricao', $descricao_completa);
-        $stmt->bindParam(':id', $id);
+        $stmt->bindParam(':descricao', $descricao);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
-            header('Location: index.php?rota=descricaoContrato&sucesso=2');
+            header('Location: /index.php?rota=descricaoContrato&sucesso=2');
             exit;
-        } else {
-            echo "Erro ao atualizar descrição.";
         }
     }
 
+    /**
+     * Deleta (fisicamente) uma descrição de contrato, seguindo o padrão dos outros controllers.
+     */
     public function deletar()
     {
         global $pdo;
 
         $id = $_POST['id'] ?? null;
         if (!$id) {
-            echo "ID é obrigatório para deletar.";
+            die("ID é obrigatório para deletar.");
+        }
+
+        $sql = "DELETE FROM TB_descricao_contrato WHERE Id_descricao_contrato = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            header('Location: /index.php?rota=descricaoContrato&sucesso=3');
+            exit;
+        }
+    }
+    
+    /**
+     * Pesquisa por uma descrição de contrato.
+     */
+    public function pesquisar()
+    {
+        global $pdo;
+
+        $filtro = trim($_POST['filtro_pesquisa'] ?? '');
+        $titulo = "Administrar Descrição do Contrato";
+
+        if (empty($filtro)) {
+            // Se a pesquisa estiver vazia, apenas recarrega a página principal
+            $this->exibirPaginaPrincipal();
             return;
         }
 
-        // Exclusão LÓGICA para não violar FK em contratos
-        $sql = "UPDATE descricoes_contrato SET ativo = 0 WHERE id = :id";
+        $sql = "SELECT * FROM TB_descricao_contrato WHERE Descricao LIKE :filtro ORDER BY Descricao ASC";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':id', $id);
+        $stmt->bindValue(':filtro', '%' . $filtro . '%');
+        $stmt->execute();
+        $descricoes = $stmt->fetchAll();
 
-        if ($stmt->execute()) {
-            header('Location: index.php?rota=descricaoContrato&sucesso=3');
-            exit;
-        } else {
-            echo "Erro ao deletar descrição.";
-        }
+        require __DIR__ . '/../../../app/views/descricaoContrato/index.php';
     }
 }
