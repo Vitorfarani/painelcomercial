@@ -7,8 +7,8 @@
   <title>Diretorias</title>
 
   <!-- CSS/JS do projeto -->
-  <link href="/css/style.css" rel="stylesheet">
-  <script src="/js/script.js"></script>
+  <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
+  <script src="<?=BASE_URL?>/js/script.js"></script>
 </head>
 <body>
 
@@ -18,7 +18,7 @@
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="/static/logo.png" alt="logo" class="logo">
+    <img src="<?=BASE_URL?>/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#">Sair</a>
