@@ -99,9 +99,12 @@ $baseURL = rtrim($baseURL, '/');
     <h3>Contratos</h3>
   </div>
 
-  <!-- 🆕 Novo módulo -->
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=motivoCancelamento'">
     <h3>Motivo de Cancelamento</h3>
+  </div>
+
+  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=servico'">
+    <h3>Administrar Serviço</h3>
   </div>
 </div>
 
