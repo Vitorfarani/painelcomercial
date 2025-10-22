@@ -91,13 +91,17 @@ $baseURL = rtrim($baseURL, '/');
     <h3>Objetivos da Proposta</h3>
   </div>
 
-  <!-- 🔁 TROCA FEITA: agora Descrição de Contrato vem antes de Contratos -->
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=descricaoContrato'">
     <h3>Descrição de Contrato</h3>
   </div>
 
   <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=contrato'">
     <h3>Contratos</h3>
+  </div>
+
+  <!-- 🆕 Novo módulo -->
+  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=motivoCancelamento'">
+    <h3>Motivo de Cancelamento</h3>
   </div>
 </div>
 

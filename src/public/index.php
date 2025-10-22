@@ -11,6 +11,7 @@ require_once __DIR__ . '/../app/controllers/Orgao/OrgaoController.php';
 require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
 require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoController.php';
+require_once __DIR__ . '/../app/controllers/MotivoCancelamento/MotivoCancelamentoController.php';
 
 $rota = $_GET['rota'] ?? 'menu'; // padrão: abre o menu principal
 
@@ -175,11 +176,33 @@ switch ($rota) {
         (new DescricaoContratoController())->pesquisar();
         break;
 
+        // -------- Motivo de Cancelamento --------
+    case 'motivoCancelamento':
+        (new MotivoCancelamentoController())->exibirPaginaPrincipal();
+        break;
+
+    case 'salvarMotivoCancelamento':
+        (new MotivoCancelamentoController())->salvar();
+        break;
+
+    case 'alterarMotivoCancelamento':
+        (new MotivoCancelamentoController())->atualizar();
+        break;
+
+    case 'deletarMotivoCancelamento':
+        (new MotivoCancelamentoController())->deletar();
+        break;
+
+    case 'pesquisarMotivoCancelamento':
+        (new MotivoCancelamentoController())->pesquisar();
+        break;
+
+
     // -------- Default --------
     default:
         echo "Rota não encontrada.";
         break;
 
-        
-
+    
+    
 }
