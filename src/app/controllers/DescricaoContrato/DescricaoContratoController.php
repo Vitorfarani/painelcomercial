@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../../../models/DescricaoContrato.php';
+require_once __DIR__ . '/../../models/DescricaoContrato.php';
 
 class DescricaoContratoController
 {
@@ -9,17 +9,59 @@ class DescricaoContratoController
      */
     public function exibirPaginaPrincipal()
     {
-        global $pdo; // Pega a conexão PDO do escopo global
+        global $pdo;
+
         $titulo = "Administrar Descrição do Contrato";
 
-        // Usando o nome da tabela padrão do projeto "TB_descricao_contrato"
-        $stmt = $pdo->query("SELECT * FROM TB_descricao_contrato ORDER BY Id_descricao_contrato DESC");
-        $descricoes = $stmt->fetchAll();
-        
-        // Aponta para a view na estrutura correta do projeto
-        require __DIR__ . '/../../../app/views/descricaoContrato/index.php';
+        try {
+            $sql = "SELECT 
+                        id,
+                        titulo,
+                        descricao_completa,
+                        ativo
+                    FROM tb_descricao_contrato
+                    WHERE ativo = 1
+                    ORDER BY id DESC";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute();
+            $descricoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            // --- Log e auditoria ---
+            $this->registrarLog($pdo, null, 'Consulta', 'tb_descricao_contrato');
+
+        } catch (Exception $e) {
+            $erro = "Erro ao carregar descrições: " . $e->getMessage();
+            $descricoes = [];
+        }
+
+        require __DIR__ . '/../../../public/front-end/DescricaoContrato/index.php';
     }
 
+    /**
+     * Registra log na tabela de auditoria (padrão do projeto).
+     */
+    private function registrarLog(PDO $pdo, ?int $idObjeto, string $acao, string $tabela)
+    {
+        try {
+            $usuario = 'admin'; // TODO: substituir por usuário logado
+            $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+
+            $sql = "INSERT INTO tb_auditoria (usuario, tb_objeto, id_objeto, acao, dt_acao, hr_acao, ip_usuario)
+                    VALUES (:usuario, :tabela, :idObjeto, :acao, CURRENT_DATE(), CURRENT_TIME(), :ip)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':usuario' => $usuario,
+                ':tabela' => $tabela,
+                ':idObjeto' => $idObjeto ?? 0,
+                ':acao' => $acao,
+                ':ip' => $ip
+            ]);
+        } catch (Exception $e) {
+            error_log("Erro ao registrar log: " . $e->getMessage());
+        }
+    }
     /**
      * Salva uma nova descrição de contrato.
      */
@@ -27,22 +69,35 @@ class DescricaoContratoController
     {
         global $pdo;
 
-        $descricao = trim($_POST['descricao'] ?? '');
-        if (empty($descricao)) {
-            die("O campo Descrição é obrigatório.");
+        $titulo = trim($_POST['titulo'] ?? '');
+        $descricaoCompleta = trim($_POST['descricao_completa'] ?? '');
+
+        if (empty($titulo)) {
+            die("O campo 'Título' é obrigatório.");
         }
 
-        $sql = "INSERT INTO TB_descricao_contrato (Descricao, Ativo) VALUES (:descricao, 'S')";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':descricao', $descricao);
+        try {
+            $sql = "INSERT INTO tb_descricao_contrato (titulo, descricao_completa, ativo)
+                    VALUES (:titulo, :descricao_completa, 1)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':titulo' => $titulo,
+                ':descricao_completa' => $descricaoCompleta ?: null
+            ]);
 
-        if ($stmt->execute()) {
-            // Redireciona para a rota correta com a mensagem de sucesso
-            header('Location: /index.php?rota=descricaoContrato&sucesso=1');
+            $idInserido = $pdo->lastInsertId();
+
+            // --- Log e Auditoria ---
+            $this->registrarLog($pdo, $idInserido, 'Inclusão', 'tb_descricao_contrato');
+
+            header('Location: index.php?rota=descricaoContrato&sucesso=1');
             exit;
+
+        } catch (Exception $e) {
+            error_log("Erro ao salvar Descrição de Contrato: " . $e->getMessage());
+            die("Erro no cadastro dos dados. Entre em contato com o administrador do sistema.");
         }
     }
-
     /**
      * Atualiza uma descrição de contrato existente.
      */
@@ -51,45 +106,73 @@ class DescricaoContratoController
         global $pdo;
 
         $id = $_POST['id'] ?? null;
-        $descricao = trim($_POST['descricao'] ?? '');
+        $titulo = trim($_POST['titulo'] ?? '');
+        $descricaoCompleta = trim($_POST['descricao_completa'] ?? '');
 
-        if (!$id || empty($descricao)) {
-            die("ID e Descrição são obrigatórios para atualizar.");
+        if (empty($id) || empty($titulo)) {
+            die("Campos obrigatórios não preenchidos. Preencha o campo 'Título' e tente novamente.");
         }
 
-        $sql = "UPDATE TB_descricao_contrato SET Descricao = :descricao WHERE Id_descricao_contrato = :id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':descricao', $descricao);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        try {
+            $sql = "UPDATE tb_descricao_contrato 
+                       SET titulo = :titulo,
+                           descricao_completa = :descricao_completa,
+                           atualizado_em = CURRENT_TIMESTAMP
+                     WHERE id = :id";
 
-        if ($stmt->execute()) {
-            header('Location: /index.php?rota=descricaoContrato&sucesso=2');
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':titulo' => $titulo,
+                ':descricao_completa' => $descricaoCompleta ?: null,
+                ':id' => $id
+            ]);
+
+            // --- Log e Auditoria ---
+            $this->registrarLog($pdo, $id, 'Alteração', 'tb_descricao_contrato');
+
+            header('Location: index.php?rota=descricaoContrato&sucesso=2');
             exit;
+
+        } catch (Exception $e) {
+            error_log("Erro ao atualizar Descrição de Contrato: " . $e->getMessage());
+            die("Erro na edição dos dados. Entre em contato com o administrador do sistema.");
         }
     }
-
     /**
-     * Deleta (fisicamente) uma descrição de contrato, seguindo o padrão dos outros controllers.
+     * Inativa (exclusão lógica) uma descrição de contrato.
      */
     public function deletar()
     {
         global $pdo;
 
         $id = $_POST['id'] ?? null;
-        if (!$id) {
-            die("ID é obrigatório para deletar.");
+
+        if (empty($id)) {
+            die("ID é obrigatório para exclusão.");
         }
 
-        $sql = "DELETE FROM TB_descricao_contrato WHERE Id_descricao_contrato = :id";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        try {
+            // Exclusão lógica — mantém o registro, apenas marca como inativo
+            $sql = "UPDATE tb_descricao_contrato 
+                       SET ativo = 0,
+                           atualizado_em = CURRENT_TIMESTAMP
+                     WHERE id = :id";
 
-        if ($stmt->execute()) {
-            header('Location: /index.php?rota=descricaoContrato&sucesso=3');
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            // --- Log e Auditoria ---
+            $this->registrarLog($pdo, $id, 'Exclusão', 'tb_descricao_contrato');
+
+            header('Location: index.php?rota=descricaoContrato&sucesso=3');
             exit;
+
+        } catch (Exception $e) {
+            error_log("Erro ao excluir Descrição de Contrato: " . $e->getMessage());
+            die("Erro na exclusão dos dados. Entre em contato com o administrador do sistema.");
         }
     }
-    
     /**
      * Pesquisa por uma descrição de contrato.
      */
@@ -100,18 +183,41 @@ class DescricaoContratoController
         $filtro = trim($_POST['filtro_pesquisa'] ?? '');
         $titulo = "Administrar Descrição do Contrato";
 
-        if (empty($filtro)) {
-            // Se a pesquisa estiver vazia, apenas recarrega a página principal
-            $this->exibirPaginaPrincipal();
-            return;
+        try {
+            if (empty($filtro)) {
+                // Se não houver filtro, apenas recarrega a tela principal
+                $this->exibirPaginaPrincipal();
+                return;
+            }
+
+            $sql = "SELECT 
+                        id,
+                        titulo,
+                        descricao_completa,
+                        ativo
+                    FROM tb_descricao_contrato
+                    WHERE ativo = 1
+                      AND (titulo LIKE :filtro OR descricao_completa LIKE :filtro)
+                    ORDER BY titulo ASC";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':filtro', '%' . $filtro . '%', PDO::PARAM_STR);
+            $stmt->execute();
+            $descricoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            // --- Log e Auditoria ---
+            $this->registrarLog($pdo, null, 'Consulta', 'tb_descricao_contrato');
+
+            if (empty($descricoes)) {
+                $mensagem = "Registro não encontrado.";
+            }
+
+        } catch (Exception $e) {
+            error_log("Erro na pesquisa de Descrição de Contrato: " . $e->getMessage());
+            $mensagem = "Erro ao realizar pesquisa. Entre em contato com o administrador do sistema.";
+            $descricoes = [];
         }
 
-        $sql = "SELECT * FROM TB_descricao_contrato WHERE Descricao LIKE :filtro ORDER BY Descricao ASC";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':filtro', '%' . $filtro . '%');
-        $stmt->execute();
-        $descricoes = $stmt->fetchAll();
-
-        require __DIR__ . '/../../../app/views/descricaoContrato/index.php';
+        require __DIR__ . '/../../../public/front-end/DescricaoContrato/index.php';
     }
 }
