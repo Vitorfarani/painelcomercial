@@ -5,12 +5,14 @@ require_once __DIR__ . '/../../models/EtapaNegocio.php';
 
 class EtapaNegocioController
 {
+    /** Registra ação no log */
     private function registrarLog(PDO $pdo, ?int $idUsuario, string $acao, string $detalhes = ''): void
     {
-        $sql = "INSERT INTO logs (id_usuario, acao, detalhes, ip_origem) 
+        $sql = "INSERT INTO tb_logs (id_usuario, acao, detalhes, ip_origem) 
                 VALUES (:id_usuario, :acao, :detalhes, :ip)";
         $stmt = $pdo->prepare($sql);
         $ip = $_SERVER['REMOTE_ADDR'] ?? null;
+
         $stmt->execute([
             ':id_usuario' => $idUsuario,
             ':acao'       => $acao,
@@ -24,7 +26,7 @@ class EtapaNegocioController
         global $pdo;
 
         $sql = "SELECT id, nome_etapa, ordem, ativo 
-                  FROM etapas_negocio 
+                  FROM tb_etapa_negocio 
                  WHERE ativo = 1 
               ORDER BY id DESC";
         $stmt = $pdo->query($sql);
@@ -32,7 +34,7 @@ class EtapaNegocioController
 
         $titulo = "Administrar Etapa do Negócio";
 
-        // sobe 3 níveis (EtapaNegocio → controllers → app → src) e entra em public/front-end/EtapaNegocio
+         // sobe 3 níveis (EtapaNegocio → controllers → app → src) e entra em public/front-end/EtapaNegocio
         require __DIR__ . '/../../../public/front-end/EtapaNegocio/index.php';
     }
 
@@ -47,7 +49,7 @@ class EtapaNegocioController
         }
 
         $sql = "SELECT id, nome_etapa, ordem, ativo
-                  FROM etapas_negocio
+                  FROM tb_etapa_negocio
                  WHERE ativo = 1 AND nome_etapa LIKE :termo
               ORDER BY nome_etapa ASC";
         $stmt = $pdo->prepare($sql);
@@ -61,7 +63,7 @@ class EtapaNegocioController
         require __DIR__ . '/../../../public/front-end/EtapaNegocio/index.php';
     }
 
-    public function salvar(): void
+       public function salvar(): void
     {
         global $pdo;
 
@@ -73,7 +75,7 @@ class EtapaNegocioController
             return;
         }
 
-        $sql = "INSERT INTO etapas_negocio (nome_etapa, ordem, ativo) 
+        $sql = "INSERT INTO tb_etapa_negocio (nome_etapa, ordem, ativo) 
                 VALUES (:nome, :ordem, 1)";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':nome', $nome);
@@ -88,7 +90,7 @@ class EtapaNegocioController
         echo "Erro ao salvar etapa do negócio.";
     }
 
-    public function atualizar(): void
+      public function atualizar(): void
     {
         global $pdo;
 
@@ -101,13 +103,13 @@ class EtapaNegocioController
             return;
         }
 
-        $sql = "UPDATE etapas_negocio 
+        $sql = "UPDATE tb_etapa_negocio 
                    SET nome_etapa = :nome, ordem = :ordem 
                  WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':nome', $nome);
         $stmt->bindValue(':ordem', $ordem !== '' ? $ordem : null, $ordem !== '' ? PDO::PARAM_INT : PDO::PARAM_NULL);
-        $stmt->bindValue(':id', $id);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             $this->registrarLog($pdo, null, 'Alteração EtapaNegocio', "ID {$id} => {$nome}");
@@ -117,7 +119,6 @@ class EtapaNegocioController
 
         echo "Erro ao atualizar a etapa.";
     }
-
     public function deletar(): void
     {
         global $pdo;
@@ -129,12 +130,15 @@ class EtapaNegocioController
         }
 
         try {
-            $sql = "DELETE FROM etapas_negocio WHERE id = :id";
+            // Exclusão lógica (padronizada no projeto)
+            $sql = "UPDATE tb_etapa_negocio 
+                       SET ativo = 0 
+                     WHERE id = :id";
             $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':id', $id);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
 
-            $this->registrarLog($pdo, null, 'Exclusão EtapaNegocio', "ID {$id}");
+            $this->registrarLog($pdo, null, 'Exclusão EtapaNegocio', "ID {$id} desativado");
             header('Location: index.php?rota=etapaNegocio&sucesso=3');
             exit;
         } catch (PDOException $e) {
