@@ -1,7 +1,10 @@
 <?php
-// src/public/index.php
+// error_reporting(E_ALL);
+// ini_set('display_errors', 1);
+// ini_set('display_startup_errors', 1);
 
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../config/app.php';
 
 // Controllers
 require_once __DIR__ . '/../app/controllers/Contrato/ContratoController.php';
@@ -14,7 +17,6 @@ require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoC
 require_once __DIR__ . '/../app/controllers/MotivoCancelamento/MotivoCancelamentoController.php';
 
 $rota = $_GET['rota'] ?? 'menu'; // padrão: abre o menu principal
-
 
 switch ($rota) {
 
@@ -83,13 +85,12 @@ switch ($rota) {
         break;
 
     case 'realizarPesquisaContrato':
-        (new ContratoController()) ->realizarPesquisaContratos();    
+        (new ContratoController())->realizarPesquisaContratos();    
         break;
 
     case 'redirecionaAlterarContrato':
         (new ContratoController())->redirecionaAlterarContrato(); 
         break;
-    
 
     // -------- Órgão --------
     case 'orgao':
@@ -151,7 +152,6 @@ switch ($rota) {
         break;
 
     case 'pesquisarEtapaSimplificada':
-
         (new EtapaSimplificadaController())->pesquisar();
         break;
 
@@ -176,7 +176,7 @@ switch ($rota) {
         (new DescricaoContratoController())->pesquisar();
         break;
 
-        // -------- Motivo de Cancelamento --------
+    // -------- Motivo de Cancelamento --------
     case 'motivoCancelamento':
         (new MotivoCancelamentoController())->exibirPaginaPrincipal();
         break;
@@ -197,12 +197,8 @@ switch ($rota) {
         (new MotivoCancelamentoController())->pesquisar();
         break;
 
-
     // -------- Default --------
     default:
         echo "Rota não encontrada.";
         break;
-
-    
-    
 }
