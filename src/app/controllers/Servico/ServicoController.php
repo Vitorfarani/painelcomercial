@@ -10,10 +10,10 @@ class ServicoController
     private function registrarLog(PDO $pdo, string $acao, int $idObjeto): void
     {
         $usuario = 'sistema'; // Pode ser alterado para $_SESSION['usuario']
-        $tbObjeto = 'TB_servico';
+        $tbObjeto = 'tb_servico';
         $ipUsuario = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 
-        $sql = "INSERT INTO TB_Auditoria 
+        $sql = "INSERT INTO tb_auditoria 
                     (Usuario, TB_Objeto, idObjeto, Acao, DT_Acao, HR_Acao, IP_Usuario)
                 VALUES 
                     (:usuario, :tb_objeto, :id_objeto, :acao, CURDATE(), CURTIME(), :ip)";
@@ -33,9 +33,9 @@ class ServicoController
         global $pdo;
 
         $sql = "SELECT Id_servico, Servico, Ativo
-                  FROM TB_servico
+                  FROM tb_servico
                  WHERE Ativo = 'S'
-              ORDER BY Id_servico DESC";
+              ORDER BY Servico ASC";
         $stmt = $pdo->query($sql);
         $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -50,25 +50,25 @@ class ServicoController
 
         $termo = trim($_POST['servicoPesq'] ?? '');
         if ($termo === '') {
-            echo "O filtro é obrigatório para efetuar a pesquisa.";
+            $this->exibirPaginaPrincipal();
             return;
         }
 
         try {
             $sql = "SELECT Id_servico, Servico, Ativo
-                      FROM TB_servico
+                      FROM tb_servico
                      WHERE Ativo = 'S'
-                       AND (Servico LIKE :termo)
+                       AND Servico LIKE :termo
                   ORDER BY Servico ASC";
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':termo' => "%{$termo}%"]);
             $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-            $this->registrarLog($pdo, 'Consulta', 0);
-
             $titulo = "Administrar Serviço (resultado da pesquisa)";
             require __DIR__ . '/../../../public/front-end/Servico/index.php';
+
+            $this->registrarLog($pdo, 'Consulta', 0);
 
         } catch (PDOException $e) {
             error_log("Erro na pesquisa de serviços: " . $e->getMessage());
@@ -76,109 +76,109 @@ class ServicoController
         }
     }
 
-    /** Salvar */
-    public function salvar(): void
-    {
-        global $pdo;
+/** Salvar */
+public function salvar(): void
+{
+    global $pdo;
 
-        $servico = trim($_POST['servico'] ?? '');
+    $servico = trim($_POST['servico'] ?? '');
 
-        if ($servico === '') {
-            echo "Preencha os campos obrigatórios."; 
-            return;
-        }
+    if ($servico === '') {
+        echo "Preencha os campos obrigatórios.";
+        return;
+    }
 
-        try {
-            $sql = "INSERT INTO TB_servico (Servico, Ativo)
-                    VALUES (:servico, 'S')";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':servico', $servico);
-            $stmt->execute();
+    try {
+        $sql = "INSERT INTO tb_servico (Servico, Ativo)
+                VALUES (:servico, 'S')";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':servico', $servico);
+        $stmt->execute();
 
-            $idInserido = (int)$pdo->lastInsertId();
-            $this->registrarLog($pdo, 'Inclusão', $idInserido);
+        $idInserido = (int)$pdo->lastInsertId();
+        $this->registrarLog($pdo, 'Inclusão', $idInserido);
 
-            header('Location: index.php?rota=servico&sucesso=1');
+        header('Location: index.php?rota=servico&sucesso=1');
+        exit;
+
+    } catch (PDOException $e) {
+        error_log("Erro ao salvar serviço: " . $e->getMessage());
+        echo "Erro no cadastro dos dados. Entre em contato com o administrador do sistema.";
+    }
+}
+/** Atualizar */
+public function atualizar(): void
+{
+    global $pdo;
+
+    $id = $_POST['id'] ?? null;
+    $servico = trim($_POST['servico'] ?? '');
+
+    if (!filter_var($id, FILTER_VALIDATE_INT) || (int)$id <= 0 || $servico === '') {
+        echo "Preencha os campos obrigatórios.";
+        return;
+    }
+
+    $id = (int)$id;
+
+    try {
+        $sql = "UPDATE tb_servico
+                   SET Servico = :servico
+                 WHERE Id_servico = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':servico', $servico);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $this->registrarLog($pdo, 'Alteração', $id);
+
+        header('Location: index.php?rota=servico&sucesso=2');
+        exit;
+
+    } catch (PDOException $e) {
+        error_log("Erro ao atualizar serviço: " . $e->getMessage());
+        echo "Erro na edição dos dados. Entre em contato com o administrador do sistema.";
+    }
+}
+/** Deletar (exclusão lógica) */
+public function deletar(): void
+{
+    global $pdo;
+
+    $id = $_POST['id'] ?? null;
+    if (!filter_var($id, FILTER_VALIDATE_INT) || (int)$id <= 0) {
+        echo "ID é obrigatório para deletar.";
+        return;
+    }
+
+    $id = (int)$id;
+
+    try {
+        // Exclusão lógica (Ativo = 'N')
+        $sql = "UPDATE tb_servico 
+                   SET Ativo = 'N' 
+                 WHERE Id_servico = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $this->registrarLog($pdo, 'Exclusão', $id);
+            header('Location: index.php?rota=servico&sucesso=3');
             exit;
-
-        } catch (PDOException $e) {
-            error_log("Erro ao salvar serviço: " . $e->getMessage());
-            echo "Erro no cadastro dos dados. Entre em contato com o administrador do sistema.";
+        } else {
+            echo "Nenhum registro encontrado para exclusão.";
         }
-    }
 
-    /** Atualizar */
-    public function atualizar(): void
-    {
-        global $pdo;
-
-        $id = $_POST['id'] ?? null;
-        $servico = trim($_POST['servico'] ?? '');
-
-        if (!filter_var($id, FILTER_VALIDATE_INT) || (int)$id <= 0 || $servico === '') {
-            echo "Preencha os campos obrigatórios.";
-            return;
-        }
-        $id = (int)$id;
-
-        try {
-            $sql = "UPDATE TB_servico
-                       SET Servico = :servico
-                     WHERE Id_servico = :id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':servico', $servico);
-            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
-
-            $this->registrarLog($pdo, 'Alteração', $id);
-
-            header('Location: index.php?rota=servico&sucesso=2');
+    } catch (PDOException $e) {
+        // Verifica violação de chave estrangeira (FK)
+        if ($e->getCode() === '23000') {
+            header('Location: index.php?rota=servico&erro=vinculo');
             exit;
-
-        } catch (PDOException $e) {
-            error_log("Erro ao atualizar serviço: " . $e->getMessage());
-            echo "Erro na edição dos dados. Entre em contato com o administrador do sistema.";
         }
+
+        error_log("Erro ao excluir serviço: " . $e->getMessage());
+        echo "Erro na exclusão dos dados. Entre em contato com o administrador do sistema.";
     }
-
-    /** Deletar (exclusão lógica) */
-    public function deletar(): void
-    {
-        global $pdo;
-
-        $id = $_POST['id'] ?? null;
-        if (!filter_var($id, FILTER_VALIDATE_INT) || (int)$id <= 0) {
-            echo "ID é obrigatório para deletar.";
-            return;
-        }
-        $id = (int)$id;
-
-        try {
-            // Exclusão lógica (Ativo = 'N') conforme tabela
-            $sql = "UPDATE TB_servico 
-                       SET Ativo = 'N' 
-                     WHERE Id_servico = :id";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
-
-            if ($stmt->rowCount() > 0) {
-                $this->registrarLog($pdo, 'Exclusão', $id);
-
-                header('Location: index.php?rota=servico&sucesso=3');
-                exit;
-            } else {
-                echo "Nenhum registro encontrado para exclusão.";
-            }
-
-        } catch (PDOException $e) {
-            // Checagem de vínculo (FK)
-            if ($e->getCode() === '23000') { 
-                header('Location: index.php?rota=servico&erro=vinculo');
-                exit;
-            }
-            error_log("Erro ao excluir serviço: " . $e->getMessage());
-            echo "Erro na exclusão dos dados. Entre em contato com o administrador do sistema.";
-        }
-    }
+}
 }
