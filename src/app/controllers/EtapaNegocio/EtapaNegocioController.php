@@ -8,36 +8,40 @@ class EtapaNegocioController
     /** Registra ação no log */
     private function registrarLog(PDO $pdo, ?int $idUsuario, string $acao, string $detalhes = ''): void
     {
-        $sql = "INSERT INTO tb_logs (id_usuario, acao, detalhes, ip_origem) 
-                VALUES (:id_usuario, :acao, :detalhes, :ip)";
-        $stmt = $pdo->prepare($sql);
-        $ip = $_SERVER['REMOTE_ADDR'] ?? null;
+        try {
+            $sql = "INSERT INTO comercial.tb_logs (id_usuario, acao, detalhes, ip_origem) 
+                    VALUES (:id_usuario, :acao, :detalhes, :ip)";
+            $stmt = $pdo->prepare($sql);
+            $ip = $_SERVER['REMOTE_ADDR'] ?? null;
 
-        $stmt->execute([
-            ':id_usuario' => $idUsuario,
-            ':acao'       => $acao,
-            ':detalhes'   => $detalhes,
-            ':ip'         => $ip
-        ]);
+            $stmt->execute([
+                ':id_usuario' => $idUsuario,
+                ':acao'       => $acao,
+                ':detalhes'   => $detalhes,
+                ':ip'         => $ip
+            ]);
+        } catch (Throwable $e) {
+            // Se não tiver tabela de logs configurada ainda, não quebra
+        }
     }
 
+    /** Exibe lista principal */
     public function exibirPaginaPrincipal(): void
     {
         global $pdo;
 
-        $sql = "SELECT id, nome_etapa, ordem, ativo 
-                  FROM tb_etapa_negocio 
-                 WHERE ativo = 1 
-              ORDER BY id DESC";
+        $sql = "SELECT id_etapa_negocio, nome_etapa, ordem, ativo
+                  FROM comercial.tb_etapa_negocio
+                 WHERE ativo = 1
+              ORDER BY id_etapa_negocio DESC";
         $stmt = $pdo->query($sql);
         $etapas = $stmt->fetchAll();
 
         $titulo = "Administrar Etapa do Negócio";
-
-         // sobe 3 níveis (EtapaNegocio → controllers → app → src) e entra em public/front-end/EtapaNegocio
         require __DIR__ . '/../../../public/front-end/EtapaNegocio/index.php';
     }
 
+    /** Pesquisa pelo nome da etapa */
     public function pesquisar(): void
     {
         global $pdo;
@@ -48,9 +52,10 @@ class EtapaNegocioController
             return;
         }
 
-        $sql = "SELECT id, nome_etapa, ordem, ativo
-                  FROM tb_etapa_negocio
-                 WHERE ativo = 1 AND nome_etapa LIKE :termo
+        $sql = "SELECT id_etapa_negocio, nome_etapa, ordem, ativo
+                  FROM comercial.tb_etapa_negocio
+                 WHERE ativo = 1
+                   AND nome_etapa LIKE :termo
               ORDER BY nome_etapa ASC";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':termo', '%' . $termo . '%');
@@ -58,12 +63,12 @@ class EtapaNegocioController
         $etapas = $stmt->fetchAll();
 
         $this->registrarLog($pdo, null, 'Consulta EtapaNegocio', "Filtro: {$termo}");
-        $titulo = "Administrar Etapa do Negócio";
-
+        $titulo = "Administrar Etapa do Negócio (resultado da pesquisa)";
         require __DIR__ . '/../../../public/front-end/EtapaNegocio/index.php';
     }
 
-       public function salvar(): void
+    /** Cadastra nova etapa */
+    public function salvar(): void
     {
         global $pdo;
 
@@ -75,7 +80,7 @@ class EtapaNegocioController
             return;
         }
 
-        $sql = "INSERT INTO tb_etapa_negocio (nome_etapa, ordem, ativo) 
+        $sql = "INSERT INTO comercial.tb_etapa_negocio (nome_etapa, ordem, ativo) 
                 VALUES (:nome, :ordem, 1)";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':nome', $nome);
@@ -90,11 +95,12 @@ class EtapaNegocioController
         echo "Erro ao salvar etapa do negócio.";
     }
 
-      public function atualizar(): void
+    /** Atualiza etapa */
+    public function atualizar(): void
     {
         global $pdo;
 
-        $id    = $_POST['id'] ?? null;
+        $id    = $_POST['id_etapa_negocio'] ?? null;
         $nome  = trim($_POST['nome_etapa'] ?? '');
         $ordem = $_POST['ordem'] ?? null;
 
@@ -103,9 +109,10 @@ class EtapaNegocioController
             return;
         }
 
-        $sql = "UPDATE tb_etapa_negocio 
-                   SET nome_etapa = :nome, ordem = :ordem 
-                 WHERE id = :id";
+        $sql = "UPDATE comercial.tb_etapa_negocio 
+                   SET nome_etapa = :nome,
+                       ordem = :ordem
+                 WHERE id_etapa_negocio = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':nome', $nome);
         $stmt->bindValue(':ordem', $ordem !== '' ? $ordem : null, $ordem !== '' ? PDO::PARAM_INT : PDO::PARAM_NULL);
@@ -119,21 +126,22 @@ class EtapaNegocioController
 
         echo "Erro ao atualizar a etapa.";
     }
+
+    /** Exclusão lógica (desativar etapa) */
     public function deletar(): void
     {
         global $pdo;
 
-        $id = $_POST['id'] ?? null;
+        $id = $_POST['id_etapa_negocio'] ?? null;
         if (!$id) {
             echo "ID é obrigatório para deletar.";
             return;
         }
 
         try {
-            // Exclusão lógica (padronizada no projeto)
-            $sql = "UPDATE tb_etapa_negocio 
+            $sql = "UPDATE comercial.tb_etapa_negocio 
                        SET ativo = 0 
-                     WHERE id = :id";
+                     WHERE id_etapa_negocio = :id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();

@@ -1,29 +1,84 @@
 <?php
 // src/app/models/Diretoria.php
+
+declare(strict_types=1);
+
 class Diretoria
 {
-    private int $id;
-    private string $sigla;
-    private string $nome_diretoria;
-    private bool $ativo;
+    /** PK: tb_diretoria.id_diretoria (INT AUTO_INCREMENT) */
+    private ?int $id_diretoria;
 
-    public function __construct(int $id, string $sigla, string $nome_diretoria, bool $ativo)
-    {
-        $this->id = $id;
+    /** VARCHAR(25) */
+    private string $sigla;
+
+    /** VARCHAR(255) */
+    private string $descricao;
+
+    /** CHAR(1) - valores esperados: 'S' ou 'N' */
+    private string $ativo;
+
+    public function __construct(
+        ?int $id_diretoria = null,
+        string $sigla = '',
+        string $descricao = '',
+        string $ativo = 'S'
+    ) {
+        $this->id_diretoria = $id_diretoria;
         $this->sigla = $sigla;
-        $this->nome_diretoria = $nome_diretoria;
+        $this->descricao = $descricao;
         $this->ativo = $ativo;
     }
 
-    public function getId(): int { return $this->id; }
-    public function setId(int $id): void { $this->id = $id; }
+    // Getters / Setters
 
-    public function getSigla(): string { return $this->sigla; }
-    public function setSigla(string $sigla): void { $this->sigla = $sigla; }
+    public function getIdDiretoria(): ?int
+    {
+        return $this->id_diretoria;
+    }
 
-    public function getNomeDiretoria(): string { return $this->nome_diretoria; }
-    public function setNomeDiretoria(string $nome_diretoria): void { $this->nome_diretoria = $nome_diretoria; }
+    public function setIdDiretoria(?int $id): void
+    {
+        $this->id_diretoria = $id;
+    }
 
-    public function isAtivo(): bool { return $this->ativo; }
-    public function setAtivo(bool $ativo): void { $this->ativo = $ativo; }
+    public function getSigla(): string
+    {
+        return $this->sigla;
+    }
+
+    public function setSigla(string $sigla): void
+    {
+        $this->sigla = $sigla;
+    }
+
+    public function getDescricao(): string
+    {
+        return $this->descricao;
+    }
+
+    public function setDescricao(string $descricao): void
+    {
+        $this->descricao = $descricao;
+    }
+
+    /**
+     * Retorna 'S' ou 'N'
+     */
+    public function getAtivo(): string
+    {
+        return $this->ativo;
+    }
+
+    public function setAtivo(string $ativo): void
+    {
+        $this->ativo = $ativo;
+    }
+
+    /**
+     * Helper opcional — retorna bool
+     */
+    public function isAtivo(): bool
+    {
+        return strtoupper($this->ativo) === 'S';
+    }
 }
