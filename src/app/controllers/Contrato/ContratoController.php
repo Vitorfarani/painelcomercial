@@ -108,7 +108,7 @@ public function realizarPesquisaContratos(): void
     require __DIR__ . '/../../../public/front-end/Contrato/index.php';
 }
 
-public function exibirPaginaAlterar(): void
+public function redirecionaAlterarContrato(): void
 {
     global $pdo;
 
