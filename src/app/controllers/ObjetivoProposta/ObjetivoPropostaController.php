@@ -9,10 +9,10 @@ class ObjetivoPropostaController
     {
         global $pdo;
 
-        $sql = "SELECT id, titulo, descricao, ativo
+        $sql = "SELECT id_objetivo_proposta, titulo, descricao, ativo
                   FROM comercial.tb_objetivo_proposta
                  WHERE ativo = 1
-              ORDER BY id DESC";
+              ORDER BY id_objetivo_proposta DESC";
         $stmt = $pdo->query($sql);
         $objetivos = $stmt->fetchAll();
 
@@ -21,6 +21,7 @@ class ObjetivoPropostaController
         // de controllers/ObjetivoProposta -> sobe 3 e entra em public/front-end/ObjetivoProposta
         require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
+
 
     public function pesquisar(): void
     {
