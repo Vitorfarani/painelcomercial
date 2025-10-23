@@ -106,10 +106,10 @@
                         <label for="diretoriaCombo" class="form-label">Diretoria *</label>
                         <select id="diretoriaCombo" name="diretoria" class="form-select" required>
                             <option value="">Selecionar</option>
-                            <?php foreach ($diretorias as $dir): ?>
-                                <option value="<?= htmlspecialchars($dir['id']) ?>">
-                                    <?= htmlspecialchars($dir['nome_diretoria']) ?>
-                                </option>
+                           <?php foreach ($diretorias as $dir): ?>
+                            <option value="<?= htmlspecialchars($dir['id'] ?? '') ?>">
+                                <?= htmlspecialchars($dir['nome_diretoria'] ?? '') ?>
+                            </option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -118,9 +118,9 @@
                         <label for="orgaoCombo" class="form-label">Órgão *</label>
                         <select id="orgaoCombo" name="orgao" class="form-select" required>
                             <option value="">Selecionar</option>
-                            <?php foreach ($orgaos as $org): ?>
-                                <option value="<?= htmlspecialchars($org['id']) ?>">
-                                    <?= htmlspecialchars($org['nome_orgao']) ?>
+                           <?php foreach ($orgaos as $org): ?>
+                                <option value="<?= htmlspecialchars($org['id'] ?? '') ?>">
+                                    <?= htmlspecialchars($org['nome_orgao'] ?? '') ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -131,8 +131,8 @@
                         <select id="objetivoCombo" name="objetivo" class="form-select" required>
                             <option value="">Selecionar</option>
                             <?php foreach ($objetivosProposta as $obj): ?>
-                                <option value="<?= htmlspecialchars($obj['id']) ?>">
-                                    <?= htmlspecialchars($obj['descricao']) ?>
+                                <option value="<?= htmlspecialchars($obj['id'] ?? '') ?>">
+                                    <?= htmlspecialchars($obj['descricao'] ?? '') ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -141,11 +141,10 @@
                     <div class="col-md-3 mb-3">
                         <label for="idServico" class="form-label">Serviço *</label>
                         <select id="idServico" name="idServico" class="form-select" required>
-                            <option value="">Selecionar</option>
                             <?php foreach ($servicos as $servico): ?>
-                                <option value="<?= htmlspecialchars($servico['id']) ?>">
-                                    <?= htmlspecialchars($servico['nome_servico']) ?>
-                                </option>
+                              <option value="<?= htmlspecialchars($servico['id'] ?? '') ?>">
+                                  <?= htmlspecialchars($servico['nome_servico'] ?? '') ?>
+                              </option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -162,9 +161,9 @@
                         <select id="descricaoContrato" name="descricaoContrato" class="form-select" required>
                             <option value="">Selecionar</option>
                             <?php foreach ($descricoesContrato as $desc): ?>
-                                <option value="<?= htmlspecialchars($desc['id']) ?>">
-                                    <?= htmlspecialchars($desc['titulo']) ?>
-                                </option>
+                                <option value="<?= htmlspecialchars($desc['id'] ?? '') ?>">
+                            <?= htmlspecialchars($desc['titulo'] ?? '') ?>
+                             </option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -212,9 +211,9 @@
                         <label for="etapaNegocio" class="form-label">Etapa do Negócio</label>
                         <select id="etapaNegocio" name="etapaNegocio" class="form-select">
                             <option value="">Selecionar</option>
-                            <?php foreach ($etapasNegocio as $et): ?>
-                                <option value="<?= htmlspecialchars($et['id']) ?>">
-                                    <?= htmlspecialchars($et['nome_etapa']) ?>
+                           <?php foreach ($etapasNegocio as $et): ?>
+                                <option value="<?= htmlspecialchars($et['id'] ?? '') ?>">
+                                   <?= htmlspecialchars($et['nome_etapa'] ?? '') ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -225,8 +224,8 @@
                         <select id="etapaSimplificada" name="etapaSimplificada" class="form-select">
                             <option value="">Selecionar</option>
                             <?php foreach ($etapasSimplificadas as $es): ?>
-                                <option value="<?= htmlspecialchars($es['id']) ?>">
-                                    <?= htmlspecialchars($es['nome_etapa']) ?>
+                                <option value="<?= htmlspecialchars($es['id'] ?? '') ?>">
+                                    <?= htmlspecialchars($es['nome_etapa'] ?? '') ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -237,9 +236,9 @@
                         <select id="motivoCancelamento" name="motivoCancelamento" class="form-select">
                             <option value="">Selecionar</option>
                             <?php foreach ($motivosCancelamento as $mot): ?>
-                                <option value="<?= htmlspecialchars($mot['id']) ?>">
-                                    <?= htmlspecialchars($mot['motivo']) ?>
-                                </option>
+                                 <option value="<?= htmlspecialchars($mot['id'] ?? '') ?>">
+                                     <?= htmlspecialchars($mot['motivo'] ?? '') ?>
+                                 </option>
                             <?php endforeach; ?>
                         </select>
                     </div>
