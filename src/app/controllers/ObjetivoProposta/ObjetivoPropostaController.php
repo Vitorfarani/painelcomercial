@@ -10,7 +10,7 @@ class ObjetivoPropostaController
         global $pdo;
 
         $sql = "SELECT id_objetivo_proposta, titulo, descricao, ativo
-                  FROM tb_objetivo_proposta
+                  FROM comercial.tb_objetivo_proposta
                  WHERE ativo = 1
               ORDER BY id_objetivo_proposta DESC";
         $stmt = $pdo->query($sql);
@@ -22,6 +22,7 @@ class ObjetivoPropostaController
         require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
 
+
     public function pesquisar(): void
     {
         global $pdo;
@@ -32,8 +33,8 @@ class ObjetivoPropostaController
             return;
         }
 
-        $sql = "SELECT id_objetivo_proposta, titulo, descricao, ativo
-                  FROM tb_objetivo_proposta
+        $sql = "SELECT id, titulo, descricao, ativo
+                  FROM comercial.tb_objetivo_proposta
                  WHERE ativo = 1
                    AND (descricao LIKE :q OR titulo LIKE :q)
               ORDER BY titulo DESC";
@@ -58,14 +59,14 @@ class ObjetivoPropostaController
             return;
         }
 
-        $sql = "INSERT INTO tb_objetivo_proposta (titulo, descricao, ativo)
+        $sql = "INSERT INTO comercial.tb_objetivo_proposta (titulo, descricao, ativo)
                 VALUES (:titulo, :descricao, 1)";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':titulo', $tituloObj);
         $stmt->bindParam(':descricao', $descricao);
 
         if ($stmt->execute()) {
-            header('Location: index.php?rota=objetivoProposta&sucesso=1');
+            header('Location: index.php?rota=objetivo&sucesso=1');
             exit;
         } else {
             echo "Erro ao salvar objetivo.";
@@ -85,17 +86,17 @@ class ObjetivoPropostaController
             return;
         }
 
-        $sql = "UPDATE tb_objetivo_proposta
+        $sql = "UPDATE comercial.tb_objetivo_proposta
                    SET titulo = :titulo,
                        descricao = :descricao
-                 WHERE id_objetivo_proposta = :id";
+                 WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':titulo', $tituloObj);
         $stmt->bindParam(':descricao', $descricao);
         $stmt->bindParam(':id', $id);
 
         if ($stmt->execute()) {
-            header('Location: index.php?rota=objetivoProposta&sucesso=2');
+            header('Location: index.php?rota=objetivo&sucesso=2');
             exit;
         } else {
             echo "Erro ao atualizar objetivo.";
@@ -112,12 +113,12 @@ class ObjetivoPropostaController
             return;
         }
 
-        $sql = "DELETE FROM tb_objetivo_proposta WHERE id_objetivo_proposta = :id";
+        $sql = "DELETE FROM comercial.tb_objetivo_proposta WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':id', $id);
 
         if ($stmt->execute()) {
-            header('Location: index.php?rota=objetivoProposta&sucesso=3');
+            header('Location: index.php?rota=objetivo&sucesso=3');
             exit;
         } else {
             echo "Erro ao deletar objetivo.";
