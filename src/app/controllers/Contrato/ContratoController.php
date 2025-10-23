@@ -22,15 +22,15 @@ class ContratoController
             con.prazo_contrato,
             con.SEI,
             DATE_FORMAT(con.DATA_INICIAL_VIGENCIA, '%d/%m/%Y') AS data_inicial_vigencia
-        FROM tb_contrato AS con
-        LEFT JOIN tb_diretoria AS dir ON dir.id_diretoria = con.id_diretoria
-        LEFT JOIN tb_orgao AS org ON org.id_orgao = con.Id_orgao
-        LEFT JOIN tb_objetivo_proposta AS obj ON obj.id_objetivo_proposta = con.Id_objetivo_proposta
-        LEFT JOIN tb_servico AS serv ON serv.Id_servico = con.Id_servico
-        LEFT JOIN tb_descricao_contrato AS des ON des.id_descricao_contrato = con.Id_descricao_contato
-        WHERE con.Ativo = 'S'
-        ORDER BY dir.descricao, org.descricao, des.titulo DESC
-    ";
+            FROM tb_contrato AS con
+            LEFT JOIN tb_diretoria AS dir ON dir.id_diretoria = con.id_diretoria
+            LEFT JOIN tb_orgao AS org ON org.id_orgao = con.Id_orgao
+            LEFT JOIN tb_objetivo_proposta AS obj ON obj.id_objetivo_proposta = con.Id_objetivo_proposta
+            LEFT JOIN tb_servico AS serv ON serv.Id_servico = con.Id_servico
+            LEFT JOIN tb_descricao_contrato AS des ON des.id_descricao_contrato = con.Id_descricao_contato
+            WHERE con.Ativo = 'S'
+            ORDER BY dir.descricao, org.descricao, des.titulo DESC
+        ";
 
     $stmt = $pdo->query($sql);
     $contratos = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -59,14 +59,14 @@ public function realizarPesquisaContratos(): void
             con.prazo_contrato,
             con.SEI,
             DATE_FORMAT(con.DATA_INICIAL_VIGENCIA, '%d/%m/%Y') AS data_inicial_vigencia
-        FROM tb_contrato AS con
-        LEFT JOIN tb_diretoria AS dir ON dir.id_diretoria = con.id_diretoria
-        LEFT JOIN tb_orgao AS org ON org.id_orgao = con.Id_orgao
-        LEFT JOIN tb_objetivo_proposta AS obj ON obj.id_objetivo_proposta = con.Id_objetivo_proposta
-        LEFT JOIN tb_servico AS serv ON serv.Id_servico = con.Id_servico
-        LEFT JOIN tb_descricao_contrato AS des ON des.id_descricao_contrato = con.Id_descricao_contato
-        WHERE con.Ativo = 'S'
-    ";
+            FROM tb_contrato AS con
+            LEFT JOIN tb_diretoria AS dir ON dir.id_diretoria = con.id_diretoria
+            LEFT JOIN tb_orgao AS org ON org.id_orgao = con.Id_orgao
+            LEFT JOIN tb_objetivo_proposta AS obj ON obj.id_objetivo_proposta = con.Id_objetivo_proposta
+            LEFT JOIN tb_servico AS serv ON serv.Id_servico = con.Id_servico
+            LEFT JOIN tb_descricao_contrato AS des ON des.id_descricao_contrato = con.Id_descricao_contato
+            WHERE con.Ativo = 'S'
+        ";
 
     $params = [];
 
