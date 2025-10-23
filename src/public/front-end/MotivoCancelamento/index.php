@@ -3,8 +3,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <link href="/css/style.css" rel="stylesheet">
-  <script src="/js/script.js"></script>
+  <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
+  <script src="<?=BASE_URL?>/js/script.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Motivo de Cancelamento</title>
 </head>
