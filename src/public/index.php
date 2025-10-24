@@ -3,20 +3,20 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../config/app.php';
 
 // Controllers
-require_once __DIR__ . '/../../app/controllers/Contrato/ContratoController.php';
-require_once __DIR__ . '/../../app/controllers/ObjetivoProposta/ObjetivoPropostaController.php';
-require_once __DIR__ . '/../../app/controllers/EtapaNegocio/EtapaNegocioController.php';
-require_once __DIR__ . '/../../app/controllers/Orgao/OrgaoController.php';
-require_once __DIR__ . '/../../app/controllers/Diretoria/DiretoriaController.php';
-require_once __DIR__ . '/../../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
-require_once __DIR__ . '/../../app/controllers/DescricaoContrato/DescricaoContratoController.php';
-require_once __DIR__ . '/../../app/controllers/MotivoCancelamento/MotivoCancelamentoController.php';
-require_once __DIR__ . '/../../app/controllers/Servico/ServicoController.php';
-exit(__DIR__);
+require_once __DIR__ . '/../app/controllers/Contrato/ContratoController.php';
+require_once __DIR__ . '/../app/controllers/ObjetivoProposta/ObjetivoPropostaController.php';
+require_once __DIR__ . '/../app/controllers/EtapaNegocio/EtapaNegocioController.php';
+require_once __DIR__ . '/../app/controllers/Orgao/OrgaoController.php';
+require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
+require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
+require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoController.php';
+require_once __DIR__ . '/../app/controllers/MotivoCancelamento/MotivoCancelamentoController.php';
+require_once __DIR__ . '/../app/controllers/Servico/ServicoController.php';
+
 // C:\DEV\painelcomercial\src\app\controllers\Contrato\ContratoController.php
 // C:\DEV\painelcomercial\src\public\index.php
 
