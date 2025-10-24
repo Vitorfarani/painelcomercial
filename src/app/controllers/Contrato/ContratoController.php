@@ -2,125 +2,113 @@
 
 class ContratoController
 {
-    public function exibirPaginaPrincipal($contratos = null)
-    {
+   public function exibirPaginaPrincipal(): void
+{
+    global $pdo;
 
-        global $pdo;
+    $titulo = "Administrar Contrato";
 
-        $titulo = "Administrar Contrato";
-
-        $sql = "SELECT 
-                con.id_contrato,
-                dir.nome_diretoria,
-                org.nome_orgao,
-                obj.descricao,
-                serv.id,
-                con.Numero_contrato,
-                des.titulo,
-                con.valor_mensal,
-                con.valor_anual,
-                con.prazo_contrato,
-                con.sei,
-                DATE_FORMAT(con.DATA_INICIAL_VIGENCIA, '%d/%m/%Y') AS data_inicial_vigencia
-                FROM desenvolvimento.contrato AS con
-                LEFT JOIN desenvolvimento.diretorias AS dir ON dir.id = con.Id_diretoria
-                LEFT JOIN desenvolvimento.orgaos AS org ON org.id = con.Id_orgao
-                LEFT JOIN desenvolvimento.objetivos_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
-                LEFT JOIN desenvolvimento.servicos AS serv ON serv.id = con.Id_servico 
-                LEFT JOIN desenvolvimento.descricoes_contrato AS des ON des.id = con.id_descricao_contato
-                WHERE con.ativo = 1
-                ORDER BY nome_diretoria, nome_orgao, titulo DESC ";
-
-        $stmt = $pdo->query($sql);
-        $contratos = $stmt->fetchAll();
-
-        require __DIR__ . '/../../../public/front-end/Contrato/index.php';
-    }
-
-
-    public function realizarPesquisaContratos()
-    {
-        global $pdo;
-
-        $palavraChave = $_POST['palavraChave'] ?? '';
-        $ano = $_POST['ano'] ?? '';
-
-        $sql = "
+    $sql = "
         SELECT 
-            con.id_contrato,
-            dir.nome_diretoria,
-            org.nome_orgao,
-            obj.descricao,
-            serv.id AS id_servico,
+            con.Id_contrato,
+            dir.descricao AS diretoria,
+            org.descricao AS orgao,
+            obj.titulo AS objetivo,
+            serv.Servico AS servico,
+            des.titulo AS descricao_contrato,
             con.Numero_contrato,
-            des.titulo,
             con.valor_mensal,
             con.valor_anual,
             con.prazo_contrato,
-            con.sei,
+            con.SEI,
             DATE_FORMAT(con.DATA_INICIAL_VIGENCIA, '%d/%m/%Y') AS data_inicial_vigencia
-        FROM desenvolvimento.contrato AS con
-        LEFT JOIN desenvolvimento.diretorias AS dir ON dir.id = con.Id_diretoria
-        LEFT JOIN desenvolvimento.orgaos AS org ON org.id = con.Id_orgao
-        LEFT JOIN desenvolvimento.objetivos_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
-        LEFT JOIN desenvolvimento.servicos AS serv ON serv.id = con.Id_servico 
-        LEFT JOIN desenvolvimento.descricoes_contrato AS des ON des.id = con.id_descricao_contato
-        WHERE con.ativo = 1
-    ";
+            FROM tb_contrato AS con
+            LEFT JOIN tb_diretoria AS dir ON dir.id_diretoria = con.id_diretoria
+            LEFT JOIN tb_orgao AS org ON org.id_orgao = con.Id_orgao
+            LEFT JOIN tb_objetivo_proposta AS obj ON obj.id_objetivo_proposta = con.Id_objetivo_proposta
+            LEFT JOIN tb_servico AS serv ON serv.Id_servico = con.Id_servico
+            LEFT JOIN tb_descricao_contrato AS des ON des.id_descricao_contrato = con.Id_descricao_contato
+            WHERE con.Ativo = 'S'
+            ORDER BY dir.descricao, org.descricao, des.titulo DESC
+        ";
 
-        $params = [];
+    $stmt = $pdo->query($sql);
+    $contratos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        if (!empty($palavraChave)) {
-            $sql .= "
+    require __DIR__ . '/../../../public/front-end/Contrato/index.php';
+}
+
+public function realizarPesquisaContratos(): void
+{
+    global $pdo;
+
+    $palavraChave = trim($_POST['palavraChave'] ?? '');
+    $ano = trim($_POST['ano'] ?? '');
+
+    $sql = "
+        SELECT 
+            con.Id_contrato,
+            dir.descricao AS diretoria,
+            org.descricao AS orgao,
+            obj.titulo AS objetivo,
+            serv.Servico AS servico,
+            des.titulo AS descricao_contrato,
+            con.Numero_contrato,
+            con.valor_mensal,
+            con.valor_anual,
+            con.prazo_contrato,
+            con.SEI,
+            DATE_FORMAT(con.DATA_INICIAL_VIGENCIA, '%d/%m/%Y') AS data_inicial_vigencia
+            FROM tb_contrato AS con
+            LEFT JOIN tb_diretoria AS dir ON dir.id_diretoria = con.id_diretoria
+            LEFT JOIN tb_orgao AS org ON org.id_orgao = con.Id_orgao
+            LEFT JOIN tb_objetivo_proposta AS obj ON obj.id_objetivo_proposta = con.Id_objetivo_proposta
+            LEFT JOIN tb_servico AS serv ON serv.Id_servico = con.Id_servico
+            LEFT JOIN tb_descricao_contrato AS des ON des.id_descricao_contrato = con.Id_descricao_contato
+            WHERE con.Ativo = 'S'
+        ";
+
+    $params = [];
+
+    if (!empty($palavraChave)) {
+        $sql .= "
             AND (
-                dir.nome_diretoria LIKE :p1
-                OR org.nome_orgao LIKE :p2
-                OR obj.descricao LIKE :p3
-                OR serv.id LIKE :p4
-                OR con.numero_contrato LIKE :p5
+                dir.descricao LIKE :p1
+                OR org.descricao LIKE :p2
+                OR obj.titulo LIKE :p3
+                OR serv.Servico LIKE :p4
+                OR con.Numero_contrato LIKE :p5
                 OR des.titulo LIKE :p6
                 OR con.prazo_contrato LIKE :p7
-                OR con.sei LIKE :p8
+                OR con.SEI LIKE :p8
             )
         ";
-            for ($i = 1; $i <= 8; $i++) {
-                $params[":p{$i}"] = '%' . $palavraChave . '%';
-            }
+
+        for ($i = 1; $i <= 8; $i++) {
+            $params[":p{$i}"] = '%' . $palavraChave . '%';
         }
-
-        if (!empty($ano)) {
-            $sql .= " AND DATE(con.data_inicial_vigencia) = :ano ";
-            $params[':ano'] = $ano;
-        }
-
-        $sql .= " ORDER BY nome_diretoria, nome_orgao, titulo DESC ";
-
-        $stmt = $pdo->prepare($sql);
-
-        foreach ($params as $chave => $valor) {
-            $stmt->bindValue($chave, $valor, PDO::PARAM_STR);
-        }
-
-        $stmt->execute();
-        $contratos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        require __DIR__ . '/../../../public/front-end/Contrato/index.php';
     }
 
-
-    public function redirecionaSalvarContrato()
-    {
-        $this->exibirPaginaCadastro();
+    if (!empty($ano)) {
+        $sql .= " AND con.ANO = :ano ";
+        $params[':ano'] = $ano;
     }
 
+    $sql .= " ORDER BY dir.descricao, org.descricao, des.titulo DESC ";
 
-    public function redirecionaAlterarContrato()
-    {
-        $this->exibirPaginaAlterar();
+    $stmt = $pdo->prepare($sql);
+
+    foreach ($params as $chave => $valor) {
+        $stmt->bindValue($chave, $valor);
     }
 
+    $stmt->execute();
+    $contratos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-   public function exibirPaginaAlterar()
+    require __DIR__ . '/../../../public/front-end/Contrato/index.php';
+}
+
+public function redirecionaAlterarContrato(): void
 {
     global $pdo;
 
@@ -135,27 +123,29 @@ class ContratoController
     }
 
     // 🔹 Busca o contrato específico com todos os relacionamentos
-    $sql = "SELECT 
-                con.id_contrato,
-                con.Numero_contrato AS numeroContrato,
-                con.valor_anual AS valorAnual,
-                con.valor_mensal AS valorMensal,
-                con.DATA_INICIAL_VIGENCIA AS dataInicio,
-                con.DATA_FINAL_VIGENCIA AS dataFim,
-                con.ANO AS ano,
-                con.SEI AS sei,
-                con.prazo_contrato AS prazoContrato,
-                con.Id_diretoria AS diretoria,
-                con.Id_orgao AS orgao,
-                con.Id_objetivo_proposta AS objetivo,
-                con.Id_servico AS idServico,
-                con.Id_descricao_contato AS descricaoContrato,
-                con.Id_etapa_negocio AS etapaNegocio,
-                con.Id_motivo_cancelamento AS motivoCancelamento,
-                con.Id_etapa_simplificada AS etapaSimplificada
-            FROM desenvolvimento.contrato AS con
-            WHERE con.id_contrato = :id AND con.ativo = 1
-            LIMIT 1";
+    $sql = "
+        SELECT 
+            con.Id_contrato,
+            con.Numero_contrato AS numeroContrato,
+            con.valor_anual AS valorAnual,
+            con.valor_mensal AS valorMensal,
+            con.DATA_INICIAL_VIGENCIA AS dataInicio,
+            con.DATA_FINAL_VIGENCIA AS dataFim,
+            con.ANO AS ano,
+            con.SEI AS sei,
+            con.prazo_contrato AS prazoContrato,
+            con.Id_diretoria AS diretoria,
+            con.Id_orgao AS orgao,
+            con.Id_objetivo_proposta AS objetivo,
+            con.Id_servico AS idServico,
+            con.Id_descricao_contato AS descricaoContrato,
+            con.Id_etapa_negocio AS etapaNegocio,
+            con.Id_motivo_cancelamento AS motivoCancelamento,
+            con.Id_etapa_simplificada AS etapaSimplificada
+        FROM tb_contrato AS con
+        WHERE con.Id_contrato = :id AND con.Ativo = 'S'
+        LIMIT 1
+    ";
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':id', $idContrato, PDO::PARAM_INT);
@@ -173,41 +163,35 @@ class ContratoController
     // 🔹 Inclui a view, passando também o contrato encontrado
     require __DIR__ . '/../../../public/front-end/Contrato/alterar.php';
 }
+public function alterarContrato(): void
+{
+    global $pdo;
 
+    $idContrato = $_POST['idContrato'] ?? null;
+    $diretoria = $_POST['diretoria'] ?? null;
+    $orgao = $_POST['orgao'] ?? null;
+    $objetivo = $_POST['objetivo'] ?? null;
+    $idServico = !empty($_POST['idServico']) ? (int)$_POST['idServico'] : null;
+    $numeroContrato = $_POST['numeroContrato'] ?? null;
+    $descricaoContrato = $_POST['descricaoContrato'] ?? null;
+    $valorAnual = $_POST['valorAnual'] ?? null;
+    $valorMensal = $_POST['valorMensal'] ?? null;
+    $prazoContrato = $_POST['prazoContrato'] ?? null;
+    $dataInicio = $_POST['dataInicio'] ?? null;
+    $dataFim = $_POST['dataFim'] ?? null;
+    $ano = $_POST['ano'] ?? null;
+    $etapaNegocio = $_POST['etapaNegocio'] ?? null;
+    $motivoCancelamento = $_POST['motivoCancelamento'] ?? null;
+    $etapaSimplificada = $_POST['etapaSimplificada'] ?? null;
+    $sei = $_POST['sei'] ?? null;
 
-    /* 
-    =====================================================
-    🚀 INÍCIO DA NOVA IMPLEMENTAÇÃO DO MÉTODO alterarContrato()
-    =====================================================
-    */
-    public function alterarContrato()
-    {
-        global $pdo;
+    if (!$idContrato) {
+        echo "❌ ID do contrato não informado.";
+        return;
+    }
 
-        $idContrato = $_POST['idContrato'] ?? null;
-        $diretoria = $_POST['diretoria'] ?? null;
-        $orgao = $_POST['orgao'] ?? null;
-        $objetivo = $_POST['objetivo'] ?? null;
-        $idServico = !empty($_POST['idServico']) ? (int)$_POST['idServico'] : null;
-        $numeroContrato = $_POST['numeroContrato'] ?? null;
-        $descricaoContrato = $_POST['descricaoContrato'] ?? null;
-        $valorAnual = $_POST['valorAnual'] ?? null;
-        $valorMensal = $_POST['valorMensal'] ?? null;
-        $prazoContrato = $_POST['prazoContrato'] ?? null;
-        $dataInicio = $_POST['dataInicio'] ?? null;
-        $dataFim = $_POST['dataFim'] ?? null;
-        $ano = $_POST['ano'] ?? null;
-        $etapaNegocio = $_POST['etapaNegocio'] ?? null;
-        $motivoCancelamento = $_POST['motivoCancelamento'] ?? null;
-        $etapaSimplificada = $_POST['etapaSimplificada'] ?? null;
-        $sei = $_POST['sei'] ?? null;
-
-        if (!$idContrato) {
-            echo "✅ Contrato alterado com sucesso:";
-            return;
-        }
-
-        $sql = "UPDATE contrato SET
+    $sql = "
+        UPDATE tb_contrato SET
             Numero_contrato = :numero_contrato,
             valor_anual = :valor_anual,
             valor_mensal = :valor_mensal,
@@ -224,100 +208,113 @@ class ContratoController
             Id_etapa_negocio = :id_etapa_negocio,
             Id_motivo_cancelamento = :id_motivo_cancelamento,
             Id_etapa_simplificada = :id_etapa_simplificada
-        WHERE id_contrato = :id_contrato";
+        WHERE Id_contrato = :id_contrato
+    ";
 
-        $stmt = $pdo->prepare($sql);
+    $stmt = $pdo->prepare($sql);
 
-        $stmt->bindParam(':numero_contrato', $numeroContrato);
-        $stmt->bindParam(':valor_anual', $valorAnual);
-        $stmt->bindParam(':valor_mensal', $valorMensal);
-        $stmt->bindParam(':data_inicial_vigencia', $dataInicio);
-        $stmt->bindParam(':data_final_vigencia', $dataFim);
-        $stmt->bindParam(':ano', $ano);
-        $stmt->bindParam(':sei', $sei);
-        $stmt->bindParam(':prazo_contrato', $prazoContrato);
-        $stmt->bindParam(':id_diretoria', $diretoria, PDO::PARAM_INT);
-        $stmt->bindParam(':id_orgao', $orgao, PDO::PARAM_INT);
-        $stmt->bindParam(':id_objetivo_proposta', $objetivo, PDO::PARAM_INT);
-        $stmt->bindParam(':id_servico', $idServico, PDO::PARAM_INT);
-        $stmt->bindParam(':id_descricao_contato', $descricaoContrato, PDO::PARAM_INT);
-        $stmt->bindParam(':id_etapa_negocio', $etapaNegocio, PDO::PARAM_INT);
-        $stmt->bindParam(':id_motivo_cancelamento', $motivoCancelamento, PDO::PARAM_INT);
-        $stmt->bindParam(':id_etapa_simplificada', $etapaSimplificada, PDO::PARAM_INT);
-        $stmt->bindParam(':id_contrato', $idContrato, PDO::PARAM_INT);
+    $stmt->bindParam(':numero_contrato', $numeroContrato);
+    $stmt->bindParam(':valor_anual', $valorAnual);
+    $stmt->bindParam(':valor_mensal', $valorMensal);
+    $stmt->bindParam(':data_inicial_vigencia', $dataInicio);
+    $stmt->bindParam(':data_final_vigencia', $dataFim);
+    $stmt->bindParam(':ano', $ano);
+    $stmt->bindParam(':sei', $sei);
+    $stmt->bindParam(':prazo_contrato', $prazoContrato);
+    $stmt->bindParam(':id_diretoria', $diretoria, PDO::PARAM_INT);
+    $stmt->bindParam(':id_orgao', $orgao, PDO::PARAM_INT);
+    $stmt->bindParam(':id_objetivo_proposta', $objetivo, PDO::PARAM_INT);
+    $stmt->bindParam(':id_servico', $idServico, PDO::PARAM_INT);
+    $stmt->bindParam(':id_descricao_contato', $descricaoContrato, PDO::PARAM_INT);
+    $stmt->bindParam(':id_etapa_negocio', $etapaNegocio, PDO::PARAM_INT);
+    $stmt->bindParam(':id_motivo_cancelamento', $motivoCancelamento, PDO::PARAM_INT);
+    $stmt->bindParam(':id_etapa_simplificada', $etapaSimplificada, PDO::PARAM_INT);
+    $stmt->bindParam(':id_contrato', $idContrato, PDO::PARAM_INT);
 
-        try {
-            $stmt->execute();
-            header('Location: index.php?rota=alterarContrato&sucesso=1');
-            exit;
-        } catch (PDOException $e) {
-            echo "❌ Erro ao alterar contrato: " . $e->getMessage();
-        }
+    try {
+        $stmt->execute();
+
+        // 🔹 Log de auditoria
+        $usuario = 'sistema'; // futuramente: $_SESSION['usuario']
+        $ipUsuario = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+        $tbObjeto = 'tb_contrato';
+        $acao = 'Alteração de contrato';
+
+        $sqlAuditoria = "
+            INSERT INTO tb_auditoria (usuario, TB_Objeto, idObjeto, acao, DT_Acao, HR_Acao, IP_Usuario)
+            VALUES (:usuario, :tb_objeto, :id_objeto, :acao, CURDATE(), CURTIME(), :ip_usuario)
+        ";
+        $stmtAud = $pdo->prepare($sqlAuditoria);
+        $stmtAud->execute([
+            ':usuario' => $usuario,
+            ':tb_objeto' => $tbObjeto,
+            ':id_objeto' => $idContrato,
+            ':acao' => $acao,
+            ':ip_usuario' => $ipUsuario
+        ]);
+
+        header('Location: index.php?rota=contrato&sucesso=1');
+        exit;
+    } catch (PDOException $e) {
+        echo "❌ Erro ao alterar contrato: " . $e->getMessage();
     }
-    /* 
-    =====================================================
-    🚀 FIM DA NOVA IMPLEMENTAÇÃO DO MÉTODO alterarContrato()
-    =====================================================
-    */
+}
 
+public function exibirPaginaCadastro(): void
+{
+    global $pdo;
 
-    public function exibirPaginaCadastro()
-    {
-        global $pdo;
+    $titulo = "Tela de Cadastro";
 
-         $titulo = "Tela de Cadastro";
-         extract($this->_carregarListas());
+    // 🔹 Carrega listas para selects (diretorias, órgãos, serviços etc)
+    extract($this->_carregarListas());
 
-        require __DIR__ . '/../../../public/front-end/Contrato/cadastro.php';
+    require __DIR__ . '/../../../public/front-end/Contrato/cadastro.php';
+}
+
+public function salvar(): void
+{
+    global $pdo;
+
+    $diretoria = $_POST['diretoria'] ?? null;
+    $orgao = $_POST['orgao'] ?? null;
+    $objetivo = $_POST['objetivo'] ?? null;
+    $idServico = !empty($_POST['idServico']) ? (int)$_POST['idServico'] : null;
+    $numeroContrato = $_POST['numeroContrato'] ?? null;
+    $descricaoContrato = $_POST['descricaoContrato'] ?? null;
+    $valorAnual = $_POST['valorAnual'] ?? null;
+    $valorMensal = $_POST['valorMensal'] ?? null;
+    $prazoContrato = $_POST['prazoContrato'] ?? null;
+    $dataInicio = $_POST['dataInicio'] ?? null;
+    $dataFim = $_POST['dataFim'] ?? null;
+    $ano = $_POST['ano'] ?? null;
+    $etapaNegocio = $_POST['etapaNegocio'] ?? null;
+    $motivoCancelamento = $_POST['motivoCancelamento'] ?? null;
+    $etapaSimplificada = $_POST['etapaSimplificada'] ?? null;
+    $sei = $_POST['sei'] ?? null;
+
+    // 🔹 Validação de campos obrigatórios
+    if (
+        !$diretoria || !$orgao || !$objetivo || !$descricaoContrato ||
+        !$prazoContrato || !$etapaNegocio
+    ) {
+        $erro = "Preencha todos os campos obrigatórios.";
+        $this->exibirPaginaCadastro($erro);
+        return;
     }
 
-    public function salvar()
-    {
-        global $pdo;
+    // 🔹 Verifica se o serviço existe
+    $stmtCheck = $pdo->prepare("SELECT COUNT(*) FROM tb_servico WHERE Id_servico = ?");
+    $stmtCheck->execute([$idServico]);
+    if (!$stmtCheck->fetchColumn()) {
+        $erro = "O serviço selecionado não existe. Escolha um válido.";
+        $this->exibirPaginaCadastro($erro);
+        return;
+    }
 
-
-        $diretoria = $_POST['diretoria'] ?? null;
-        $orgao = $_POST['orgao'] ?? null;
-        $objetivo = $_POST['objetivo'] ?? null;
-        $idServico = !empty($_POST['idServico']) ? (int)$_POST['idServico'] : null;
-        $numeroContrato = $_POST['numeroContrato'] ?? null;
-        $descricaoContrato = $_POST['descricaoContrato'] ?? null;
-        $valorAnual = $_POST['valorAnual'] ?? null;
-        $valorMensal = $_POST['valorMensal'] ?? null;
-        $prazoContrato = $_POST['prazoContrato'] ?? null;
-        $dataInicio = $_POST['dataInicio'] ?? null;
-        $dataFim = $_POST['dataFim'] ?? null;
-        $ano = $_POST['ano'] ?? null;
-        $etapaNegocio = $_POST['etapaNegocio'] ?? null;
-        $motivoCancelamento = $_POST['motivoCancelamento'] ?? null;
-        $etapaSimplificada = $_POST['etapaSimplificada'] ?? null;
-        $sei = $_POST['sei'] ?? null;
-
-
-        if (!$diretoria || !$orgao || !$objetivo || !$descricaoContrato || !$prazoContrato || !$etapaNegocio) {
-            $erro = "Preencha os campos obrigatórios.";
-            $this->exibirPaginaCadastro($erro);
-            return;
-        }
-
-
-        if ($idServico === null) {
-            $erro = "Selecione um serviço válido antes de salvar o contrato.";
-            $this->exibirPaginaCadastro($erro);
-            return;
-        }
-
-
-        $stmtCheck = $pdo->prepare("SELECT COUNT(*) FROM servicos WHERE id = ?");
-        $stmtCheck->execute([$idServico]);
-        if (!$stmtCheck->fetchColumn()) {
-            $erro = "O serviço selecionado não existe. Por favor, escolha um válido.";
-            $this->exibirPaginaCadastro($erro);
-            return;
-        }
-
-
-        $sql = "INSERT INTO contrato (
+    // 🔹 Inserção do novo contrato
+    $sql = "
+        INSERT INTO tb_contrato (
             Numero_contrato,
             valor_anual,
             valor_mensal,
@@ -352,62 +349,124 @@ class ContratoController
             :id_etapa_negocio,
             :id_motivo_cancelamento,
             :id_etapa_simplificada,
-            :ativo
-        )";
+            'S'
+        )
+    ";
 
-        $stmt = $pdo->prepare($sql);
+    $stmt = $pdo->prepare($sql);
 
-        $stmt->bindParam(':numero_contrato', $numeroContrato);
-        $stmt->bindParam(':valor_anual', $valorAnual);
-        $stmt->bindParam(':valor_mensal', $valorMensal);
-        $stmt->bindParam(':data_inicial_vigencia', $dataInicio);
-        $stmt->bindParam(':data_final_vigencia', $dataFim);
-        $stmt->bindParam(':ano', $ano);
-        $stmt->bindParam(':sei', $sei);
-        $stmt->bindParam(':prazo_contrato', $prazoContrato);
-        $stmt->bindParam(':id_diretoria', $diretoria, PDO::PARAM_INT);
-        $stmt->bindParam(':id_orgao', $orgao, PDO::PARAM_INT);
-        $stmt->bindParam(':id_objetivo_proposta', $objetivo, PDO::PARAM_INT);
-        $stmt->bindParam(':id_servico', $idServico, PDO::PARAM_INT);
-        $stmt->bindParam(':id_descricao_contato', $descricaoContrato, PDO::PARAM_INT);
-        $stmt->bindParam(':id_etapa_negocio', $etapaNegocio, PDO::PARAM_INT);
-        $stmt->bindParam(':id_motivo_cancelamento', $motivoCancelamento, PDO::PARAM_INT);
-        $stmt->bindParam(':id_etapa_simplificada', $etapaSimplificada, PDO::PARAM_INT);
+    $stmt->bindParam(':numero_contrato', $numeroContrato);
+    $stmt->bindParam(':valor_anual', $valorAnual);
+    $stmt->bindParam(':valor_mensal', $valorMensal);
+    $stmt->bindParam(':data_inicial_vigencia', $dataInicio);
+    $stmt->bindParam(':data_final_vigencia', $dataFim);
+    $stmt->bindParam(':ano', $ano);
+    $stmt->bindParam(':sei', $sei);
+    $stmt->bindParam(':prazo_contrato', $prazoContrato);
+    $stmt->bindParam(':id_diretoria', $diretoria, PDO::PARAM_INT);
+    $stmt->bindParam(':id_orgao', $orgao, PDO::PARAM_INT);
+    $stmt->bindParam(':id_objetivo_proposta', $objetivo, PDO::PARAM_INT);
+    $stmt->bindParam(':id_servico', $idServico, PDO::PARAM_INT);
+    $stmt->bindParam(':id_descricao_contato', $descricaoContrato, PDO::PARAM_INT);
+    $stmt->bindParam(':id_etapa_negocio', $etapaNegocio, PDO::PARAM_INT);
+    $stmt->bindParam(':id_motivo_cancelamento', $motivoCancelamento, PDO::PARAM_INT);
+    $stmt->bindParam(':id_etapa_simplificada', $etapaSimplificada, PDO::PARAM_INT);
 
-        $ativo = 1;
-        $stmt->bindParam(':ativo', $ativo, PDO::PARAM_INT);
+    try {
+        $stmt->execute();
 
-        try {
-            $stmt->execute();
-            header('Location: index.php?rota=salvarContrato&sucesso=1');
-            exit;
-        } catch (PDOException $e) {
-            echo "❌ Erro ao salvar contrato: " . $e->getMessage();
-        }
+        // 🔹 Log de auditoria
+        $idNovo = $pdo->lastInsertId();
+        $usuario = 'sistema'; // futuramente: $_SESSION['usuario']
+        $ipUsuario = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+
+        $sqlAuditoria = "
+            INSERT INTO tb_auditoria (usuario, TB_Objeto, idObjeto, acao, DT_Acao, HR_Acao, IP_Usuario)
+            VALUES (:usuario, 'tb_contrato', :id_objeto, 'Criação de contrato', CURDATE(), CURTIME(), :ip_usuario)
+        ";
+        $stmtAud = $pdo->prepare($sqlAuditoria);
+        $stmtAud->execute([
+            ':usuario' => $usuario,
+            ':id_objeto' => $idNovo,
+            ':ip_usuario' => $ipUsuario
+        ]);
+
+        header('Location: index.php?rota=contrato&sucesso=1');
+        exit;
+    } catch (PDOException $e) {
+        echo "❌ Erro ao salvar contrato: " . $e->getMessage();
     }
+}
 
-    private function _carregarListas()
-    {
-        global $pdo;
+private function _carregarListas()
+{
+    global $pdo;
 
-        $diretorias = $pdo->query("SELECT * FROM diretorias WHERE ativo = 1")->fetchAll();
-        $orgaos = $pdo->query("SELECT * FROM orgaos WHERE ativo = 1")->fetchAll();
-        $objetivosProposta = $pdo->query("SELECT * FROM objetivos_proposta WHERE ativo = 1")->fetchAll();
-        $servicos = $pdo->query("SELECT * FROM servicos WHERE ativo = 1")->fetchAll();
-        $descricoesContrato = $pdo->query("SELECT * FROM descricoes_contrato WHERE ativo = 1")->fetchAll();
-        $etapasNegocio = $pdo->query("SELECT * FROM etapas_negocio WHERE ativo = 1")->fetchAll();
-        $motivosCancelamento = $pdo->query("SELECT * FROM motivos_cancelamento WHERE ativo = 1")->fetchAll();
-        $etapasSimplificadas = $pdo->query("SELECT * FROM etapas_simplificadas WHERE ativo = 1")->fetchAll();
+    // Diretoria
+    $diretorias = $pdo->query("
+        SELECT id_diretoria AS id, descricao AS nome_diretoria
+        FROM tb_diretoria
+        WHERE ativo = 'S'
+    ")->fetchAll();
 
-        return compact(
-            'diretorias',
-            'orgaos',
-            'objetivosProposta',
-            'servicos',
-            'descricoesContrato',
-            'etapasNegocio',
-            'motivosCancelamento',
-            'etapasSimplificadas'
-        );
-    }
+    // Órgão
+    $orgaos = $pdo->query("
+        SELECT id_orgao AS id, descricao AS nome_orgao
+        FROM tb_orgao
+        WHERE ativo = 1
+    ")->fetchAll();
+
+    // Objetivo da Proposta
+    $objetivosProposta = $pdo->query("
+        SELECT id_objetivo_proposta AS id, descricao
+        FROM tb_objetivo_proposta
+        WHERE ativo = 1
+    ")->fetchAll();
+
+    // Serviço
+    $servicos = $pdo->query("
+        SELECT Id_servico AS id, Servico AS nome_servico
+        FROM tb_servico
+        WHERE Ativo = 'S'
+    ")->fetchAll();
+
+    // Descrição do Contrato
+    $descricoesContrato = $pdo->query("
+        SELECT id_descricao_contrato AS id, titulo
+        FROM tb_descricao_contrato
+        WHERE ativo = 1
+    ")->fetchAll();
+
+    // Etapa do Negócio
+    $etapasNegocio = $pdo->query("
+        SELECT id_etapa_negocio AS id, nome_etapa
+        FROM tb_etapa_negocio
+        WHERE ativo = 1
+    ")->fetchAll();
+
+    // Motivo do Cancelamento
+    $motivosCancelamento = $pdo->query("
+        SELECT Id_motivo_cancelamento AS id, Motive_cancelamento AS motivo
+        FROM tb_motivo_cancelamento
+        WHERE Ativo = 'S'
+    ")->fetchAll();
+
+    // Etapa Simplificada
+    $etapasSimplificadas = $pdo->query("
+        SELECT Id_etapa_simplificada AS id, Etapa_simplificada AS nome_etapa
+        FROM tb_etapa_simplificada
+        WHERE Ativo = 'S'
+    ")->fetchAll();
+
+    return compact(
+        'diretorias',
+        'orgaos',
+        'objetivosProposta',
+        'servicos',
+        'descricoesContrato',
+        'etapasNegocio',
+        'motivosCancelamento',
+        'etapasSimplificadas'
+    );
+}
 }

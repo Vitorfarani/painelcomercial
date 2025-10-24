@@ -15,8 +15,11 @@ require_once __DIR__ . '/../app/controllers/Diretoria/DiretoriaController.php';
 require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaController.php';
 require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoController.php';
 require_once __DIR__ . '/../app/controllers/MotivoCancelamento/MotivoCancelamentoController.php';
+require_once __DIR__ . '/../app/controllers/Servico/ServicoController.php';
+
 
 $rota = $_GET['rota'] ?? 'menu'; // padrão: abre o menu principal
+
 
 switch ($rota) {
 
@@ -85,12 +88,13 @@ switch ($rota) {
         break;
 
     case 'realizarPesquisaContrato':
-        (new ContratoController())->realizarPesquisaContratos();    
+        (new ContratoController()) ->realizarPesquisaContratos();    
         break;
 
     case 'redirecionaAlterarContrato':
         (new ContratoController())->redirecionaAlterarContrato(); 
         break;
+    
 
     // -------- Órgão --------
     case 'orgao':
@@ -196,6 +200,28 @@ switch ($rota) {
     case 'pesquisarMotivoCancelamento':
         (new MotivoCancelamentoController())->pesquisar();
         break;
+
+    // -------- Serviço --------
+    case 'servico':
+        (new ServicoController())->exibirPaginaPrincipal();
+        break;
+
+    case 'salvarServico':
+        (new ServicoController())->salvar();
+        break;
+
+    case 'alterarServico':
+        (new ServicoController())->atualizar();
+        break;
+
+    case 'deletarServico':
+        (new ServicoController())->deletar();
+        break;
+
+    case 'pesquisarServico':
+        (new ServicoController())->pesquisar();
+        break;
+
 
     // -------- Default --------
     default:

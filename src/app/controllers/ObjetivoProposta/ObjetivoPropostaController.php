@@ -9,20 +9,19 @@ class ObjetivoPropostaController
     {
         global $pdo;
 
-        $sql = "SELECT 
-                    id_objetivo_proposta AS id,
-                    titulo,
-                    descricao,
-                    ativo
+        $sql = "SELECT id_objetivo_proposta, titulo, descricao, ativo
                   FROM comercial.tb_objetivo_proposta
                  WHERE ativo = 1
               ORDER BY id_objetivo_proposta DESC";
         $stmt = $pdo->query($sql);
         $objetivos = $stmt->fetchAll();
 
-        $titulo = 'Administrar Objetivo da Proposta';
+        $titulo = "Administrar Objetivo da Proposta";
+
+        // de controllers/ObjetivoProposta -> sobe 3 e entra em public/front-end/ObjetivoProposta
         require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
+
 
     public function pesquisar(): void
     {
@@ -30,15 +29,11 @@ class ObjetivoPropostaController
 
         $descricaoPesq = $_POST['descricaoPesq'] ?? null;
         if (!$descricaoPesq) {
-            echo 'O filtro é obrigatório para poder efetuar a pesquisa.';
+            echo "O filtro é obrigatório para poder efetuar a pesquisa.";
             return;
         }
 
-        $sql = "SELECT 
-                    id_objetivo_proposta AS id,
-                    titulo,
-                    descricao,
-                    ativo
+        $sql = "SELECT id, titulo, descricao, ativo
                   FROM comercial.tb_objetivo_proposta
                  WHERE ativo = 1
                    AND (descricao LIKE :q OR titulo LIKE :q)
@@ -48,7 +43,7 @@ class ObjetivoPropostaController
         $stmt->execute();
         $objetivos = $stmt->fetchAll();
 
-        $titulo = 'Administrar Objetivo da Proposta (resultado da pesquisa)';
+        $titulo = "Administrar Objetivo da Proposta (resultado da pesquisa)";
         require __DIR__ . '/../../../public/front-end/ObjetivoProposta/index.php';
     }
 
@@ -56,11 +51,11 @@ class ObjetivoPropostaController
     {
         global $pdo;
 
-        $tituloObj = $_POST['titulo'] ?? null;
-        $descricao = $_POST['descricao'] ?? null;
+        $tituloObj   = $_POST['titulo'] ?? null;
+        $descricao   = $_POST['descricao'] ?? null;
 
         if (!$tituloObj || !$descricao) {
-            echo 'Título e Descrição são obrigatórios.';
+            echo "Título e Descrição são obrigatórios.";
             return;
         }
 
@@ -73,62 +68,60 @@ class ObjetivoPropostaController
         if ($stmt->execute()) {
             header('Location: index.php?rota=objetivo&sucesso=1');
             exit;
+        } else {
+            echo "Erro ao salvar objetivo.";
         }
-        echo 'Erro ao salvar objetivo.';
     }
 
     public function atualizar(): void
     {
         global $pdo;
 
-        // aceita tanto 'id' quanto 'id_objetivo_proposta' do form
-        $id        = $_POST['id_objetivo_proposta'] ?? ($_POST['id'] ?? null);
-        $tituloObj = $_POST['titulo'] ?? null;
-        $descricao = $_POST['descricao'] ?? null;
+        $id         = $_POST['id'] ?? null;
+        $tituloObj  = $_POST['titulo'] ?? null;
+        $descricao  = $_POST['descricao'] ?? null;
 
         if (!$id || !$tituloObj || !$descricao) {
-            echo 'ID, Título e Descrição são obrigatórios.';
+            echo "ID, Título e Descrição são obrigatórios.";
             return;
         }
 
         $sql = "UPDATE comercial.tb_objetivo_proposta
                    SET titulo = :titulo,
                        descricao = :descricao
-                 WHERE id_objetivo_proposta = :id";
+                 WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':titulo', $tituloObj);
         $stmt->bindParam(':descricao', $descricao);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $id);
 
         if ($stmt->execute()) {
             header('Location: index.php?rota=objetivo&sucesso=2');
             exit;
+        } else {
+            echo "Erro ao atualizar objetivo.";
         }
-        echo 'Erro ao atualizar objetivo.';
     }
 
     public function deletar(): void
     {
         global $pdo;
 
-        // aceita tanto 'id' quanto 'id_objetivo_proposta' do form
-        $id = $_POST['id_objetivo_proposta'] ?? ($_POST['id'] ?? null);
+        $id = $_POST['id'] ?? null;
         if (!$id) {
-            echo 'ID é obrigatório para deletar.';
+            echo "ID é obrigatório para deletar.";
             return;
         }
 
-        // exclusão lógica para evitar problemas com FK
-        $sql = "UPDATE comercial.tb_objetivo_proposta
-                   SET ativo = 0
-                 WHERE id_objetivo_proposta = :id";
+        $sql = "DELETE FROM comercial.tb_objetivo_proposta WHERE id = :id";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $id);
 
         if ($stmt->execute()) {
             header('Location: index.php?rota=objetivo&sucesso=3');
             exit;
+        } else {
+            echo "Erro ao deletar objetivo.";
         }
-        echo 'Erro ao deletar objetivo.';
     }
 }

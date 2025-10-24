@@ -129,7 +129,7 @@
 <!-- Modal Cadastrar -->
 <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form action="<?=BASE_URL?>/index.php?rota=salvarOrgao" method="POST" class="modal-content">
+    <form action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=salvarOrgao" method="POST" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Cadastrar Órgão</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
