@@ -1,10 +1,10 @@
-<?php /* src/public/front-end/Servico/index.php */ ?>
+<?php ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
-  <script src="<?=BASE_URL?>/js/script.js"></script>
+  <link href="/css/style.css" rel="stylesheet">
+  <script src="/js/script.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Serviços</title>
 </head>
@@ -16,7 +16,7 @@
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="<?=BASE_URL?>/static/logo.png" alt="logo" class="logo">
+    <img src="/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#">Sair</a>
@@ -27,8 +27,8 @@
 <div class="container mt-5">
   <div class="row align-items-center g-2">
     <div class="col-md-6">
-      <form id="formPesquisar" method="POST" action="<?=BASE_URL?>/front-end/Servico/index.php?rota=pesquisarServico" class="d-flex">
-        <input type="text" class="form-control me-2" name="servicoPesq" placeholder="Serviço" required>
+      <form id="formPesquisar" method="POST" action="index.php?rota=pesquisarServico" class="d-flex">
+        <input type="text" class="form-control me-2" name="servicoPesq" placeholder="Serviço (descrição)" required>
         <button class="btn btn-dark" type="submit">
           <i class="bi bi-search"></i> Pesquisar
         </button>
@@ -46,10 +46,12 @@
     </div>
   </div>
 </div>
+
+
 <div class="container mt-5">
   <div class="shadow-sm bg-white rounded overflow-hidden">
     <div class="list-group-item list-group-item-light d-flex justify-content-between align-items-center fw-bold py-3">
-      <div class="flex-grow-1 ms-4">Serviço</div>
+      <div class="flex-grow-1">Serviço</div>
       <div class="text-end me-4">Ações</div>
     </div>
 
@@ -94,19 +96,13 @@
         <?= count($servicos) ?> registros localizados.
         <span class="ms-3 me-2">Nº de itens por página</span>
         <select id="items-per-page" class="form-select form-select-sm w-auto">
-          <option selected>10</option>
-          <option>25</option>
-          <option>50</option>
+          <option selected>10</option><option>25</option><option>50</option>
         </select>
       </div>
-    </div>
-  </div>
-</div>
       <div class="d-flex align-items-center">
         <div class="d-flex align-items-center me-3">
           <span id="current-page" class="me-2">1</span> de <span id="total-pages" class="ms-2">1</span>
         </div>
-
         <nav aria-label="Paginação da Lista">
           <ul class="pagination pagination-sm mb-0">
             <li class="page-item disabled" id="first-page"><a class="page-link" href="#">&lt;</a></li>
@@ -116,7 +112,6 @@
             <li class="page-item" id="last-page"><a class="page-link" href="#">&gt;&gt;</a></li>
           </ul>
         </nav>
-
         <button id="btnExportar" class="btn btn-sm btn-link text-decoration-none ms-3 p-0" type="button">
           <i class="bi bi-box-arrow-up-right me-1"></i> Exportar pesquisa
         </button>
@@ -125,10 +120,9 @@
   </div>
 </div>
 
-<!-- Modal Cadastrar -->
 <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form action="<?=BASE_URL?>/front-end/Servico/index.php?rota=salvarServico" method="POST" class="modal-content">
+    <form action="index.php?rota=salvarServico" method="POST" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Cadastrar Serviço</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -146,10 +140,10 @@
     </form>
   </div>
 </div>
-<!-- Modal Alterar -->
+
 <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/Servico/index.php?rota=alterarServico" class="modal-content">
+    <form id="formAlterar" method="post" action="index.php?rota=alterarServico" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Editar Serviço</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -169,83 +163,29 @@
   </div>
 </div>
 
-<!-- Modais de sucesso -->
-<div class="modal fade" id="modalSucesso" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-sm modal-dialog-centered">
-    <div class="modal-content text-center">
-      <div class="modal-body">
-        <p class="mb-3">✅ <strong>Serviço cadastrado com sucesso!</strong></p>
-        <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="modal fade" id="modalSucesso" ...> ... </div>
+<div class="modal fade" id="modalSucessoAlteracao" ...> ... </div>
+<div class="modal fade" id="modalSucessoDelecao" ...> ... </div>
 
-<div class="modal fade" id="modalSucessoAlteracao" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-sm modal-dialog-centered">
-    <div class="modal-content text-center">
-      <div class="modal-body">
-        <p class="mb-3">✅ <strong>Serviço atualizado com sucesso!</strong></p>
-        <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="modal fade" id="modalConfirmacao" ...> ... </div>
 
-<div class="modal fade" id="modalSucessoDelecao" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-sm modal-dialog-centered">
-    <div class="modal-content text-center">
-      <div class="modal-body">
-        <p class="mb-3">✅ <strong>Serviço excluído com sucesso!</strong></p>
-        <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- Confirmação -->
-<div class="modal fade" id="modalConfirmacao" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Confirmação</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <p id="confirmacaoMensagem">Tem certeza que deseja executar esta ação?</p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Não</button>
-        <button type="button" id="btnConfirmarAcao" class="btn btn-success">Sim</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/Servico/index.php?rota=deletarServico" style="display:none;">
+<form id="formDeletar" method="POST" action="index.php?rota=deletarServico" style="display:none;">
   <input type="hidden" name="id" id="inputDeletarId" value="">
 </form>
 
 <main class="flex-fill"></main>
 
-<footer class="footer custom-footer mt-auto">
-  <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="<?=BASE_URL?>/static/logo.png" alt="Logo Esquerda" class="footer-logo">
-    <img src="<?=BASE_URL?>/static/logo-proderj.png" alt="Logo Direita" class="footer-logo">
-  </div>
-</footer>
+<footer class="footer custom-footer mt-auto"> ... </footer>
 
 <?php if (isset($_GET['sucesso']) && $_GET['sucesso'] == 1): ?>
 <script>new bootstrap.Modal(document.getElementById('modalSucesso')).show();</script>
 <?php endif; ?>
-
 <?php if (isset($_GET['sucesso']) && $_GET['sucesso'] == 2): ?>
 <script>new bootstrap.Modal(document.getElementById('modalSucessoAlteracao')).show();</script>
 <?php endif; ?>
-
 <?php if (isset($_GET['sucesso']) && $_GET['sucesso'] == 3): ?>
 <script>new bootstrap.Modal(document.getElementById('modalSucessoDelecao')).show();</script>
 <?php endif; ?>
-
 <?php if (isset($_GET['erro']) && $_GET['erro'] === 'vinculo'): ?>
 <script>alert('Não é possível excluir este serviço: existem contratos vinculados.');</script>
 <?php endif; ?>
@@ -257,6 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const mensagem = document.getElementById('confirmacaoMensagem');
   const btnConfirmar = document.getElementById('btnConfirmarAcao');
 
+  // Variáveis adaptadas
   let acaoAtual = null, idAtual = null, servicoAtual = null;
 
   document.querySelectorAll('.btn-acao').forEach(btn => {
@@ -264,7 +205,8 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       acaoAtual  = btn.dataset.acao;
       idAtual    = btn.dataset.id;
-      servicoAtual = btn.dataset.servico || '';
+      // Pega 'data-servico'
+      servicoAtual = btn.dataset.servico || ''; 
 
       if (acaoAtual === 'alterar') {
         mensagem.textContent = 'Deseja realmente alterar este serviço?';
@@ -277,11 +219,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   btnConfirmar.addEventListener('click', function () {
     if (acaoAtual === 'alterar') {
+      // Preenche o modal de alteração
       document.getElementById('alterarId').value = idAtual;
       document.getElementById('alterarServico').value = servicoAtual;
       modalConfirmacao.hide();
       modalAlterar.show();
     } else {
+      // Preenche o form de deleção
       document.getElementById('inputDeletarId').value = idAtual;
       document.getElementById('formDeletar').submit();
     }
@@ -289,20 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<style>
-  .topbar { display:flex; align-items:center; justify-content:space-between; padding:14px 24px;
-            background: linear-gradient(90deg, #1b2b4a, #5a2b7e); color:#fff; box-shadow:0 2px 4px rgba(0,0,0,.15); }
-  .topbar-left { display:flex; align-items:center; }
-  .topbar .brand { margin-left:6px; font-weight:600; }
-  .topbar .logo { height:60px; }
-  .custom-footer { background: linear-gradient(90deg, #1b2b4a, #5a2b7e); color:white; padding:14px 24px; }
-  .footer-logo { height:25px; width:auto; }
-  @media (max-width: 576px) {
-    .custom-footer .container-fluid { flex-direction: column !important; gap: 10px; text-align: center; }
-    .footer-logo { height: 15px; }
-  }
-  main.flex-fill { flex: 1 0 auto; }
-</style>
+<style> ... </style>
 
 </body>
 </html>

@@ -1,9 +1,10 @@
+<?php /* src/public/front-end/EtapaNegocio/index.php */ ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <link href="/css/style.css" rel="stylesheet">
-    <script src="/js/script.js"></script>
+    <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
+    <script src="<?=BASE_URL?>/js/script.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Etapa do Negócio</title>
 
@@ -20,7 +21,7 @@
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="/static/logo.png" alt="logo" class="logo">
+    <img src="<?=BASE_URL?>/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#">Sair</a>
@@ -36,7 +37,7 @@
       <input type="text" class="form-control" id="etapa" name="nomePesq" placeholder="Etapa do Negócio">
     </div>
     <div class="col-auto">
-      <form id="formPesquisar" method="post" action="index.php?rota=pesquisarEtapaNegocio" class="d-inline">
+      <form id="formPesquisar" method="post" action="<?=BASE_URL?>/front-end/EtapaNegocio/index.php?rota=pesquisarEtapaNegocio" class="d-inline">
         <input type="hidden" id="nomePesqHidden" name="nomePesq" value="">
         <button class="btn btn-dark" onclick="document.getElementById('nomePesqHidden').value=document.getElementById('etapa').value;">
           🔎 Pesquisar
@@ -136,7 +137,7 @@
 <!-- Modal Cadastrar -->
 <div class="modal fade" id="modalEtapa" tabindex="-1" aria-labelledby="modalEtapaLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <form action="index.php?rota=salvarEtapaNegocio" method="POST" class="modal-content">
+    <form action="<?=BASE_URL?>/front-end/EtapaNegocio/index.php?rota=salvarEtapaNegocio" method="POST" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="modalEtapaLabel">Cadastrar Etapa do Negócio</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
@@ -162,7 +163,7 @@
 <!-- Modal Alterar -->
 <div class="modal fade" id="modalAlterar" tabindex="-1" aria-labelledby="modalAlterarLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <form id="formAlterar" method="post" action="index.php?rota=alterarEtapaNegocio" class="modal-content">
+    <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/EtapaNegocio/index.php?rota=alterarEtapaNegocio" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="modalAlterarLabel">Editar Etapa do Negócio</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
@@ -239,7 +240,7 @@
   </div>
 </div>
 
-<form id="formDeletar" method="POST" action="index.php?rota=deletarEtapaNegocio" style="display:none;">
+<form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/EtapaNegocio/index.php?rota=deletarEtapaNegocio" style="display:none;">
   <input type="hidden" name="id" id="inputDeletarId" value="">
 </form>
 
@@ -247,8 +248,8 @@
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="static/logo.png" class="footer-logo" alt="">
-    <img src="static/logo-proderj.png" class="footer-logo" alt="">
+    <img src="<?=BASE_URL?>/static/logo.png" class="footer-logo" alt="">
+    <img src="<?=BASE_URL?>/static/logo-proderj.png" class="footer-logo" alt="">
   </div>
 </footer>
 
