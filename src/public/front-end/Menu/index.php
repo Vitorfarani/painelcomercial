@@ -1,10 +1,6 @@
 <?php
-// src/public/front-end/Menu/index.php
-
-// Gera URL base dinamicamente (funciona em qualquer ambiente)
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https" : "http";
-$baseURL = $protocol . "://" . $_SERVER['HTTP_HOST'] . dirname($_SERVER['SCRIPT_NAME']);
-$baseURL = rtrim($baseURL, '/');
+// Inclui o app.php para usar a constante BASE_URL em qualquer parte da página
+require_once __DIR__ . '/../../../../config/app.php';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -12,7 +8,7 @@ $baseURL = rtrim($baseURL, '/');
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menu Principal</title>
-  <link href="/css/style.css" rel="stylesheet">
+  <link href="<?= BASE_URL ?>/css/style.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <style>
@@ -61,7 +57,7 @@ $baseURL = rtrim($baseURL, '/');
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="/static/logo.png" alt="logo" class="logo" style="height:60px;">
+    <img src="<?= BASE_URL ?>/static/logo.png" alt="logo" class="logo" style="height:60px;">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#" style="color:white; text-decoration:none;">Sair</a>
@@ -71,47 +67,47 @@ $baseURL = rtrim($baseURL, '/');
 <h1 class="text-center mt-5 text-primary fw-bold">Menu Principal</h1>
 
 <div class="menu-container">
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=orgao'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=orgao'">
     <h3>Administrar Órgãos</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=diretoria'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=diretoria'">
     <h3>Diretoria</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=etapaNegocio'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=etapaNegocio'">
     <h3>Etapa de Negócio</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=etapaSimplificada'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=etapaSimplificada'">
     <h3>Etapa Simplificada</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=objetivo'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=objetivo'">
     <h3>Objetivos da Proposta</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=descricaoContrato'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=descricaoContrato'">
     <h3>Descrição de Contrato</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=contrato'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=contrato'">
     <h3>Contratos</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=motivoCancelamento'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=motivoCancelamento'">
     <h3>Motivo de Cancelamento</h3>
   </div>
 
-  <div class="menu-card" onclick="location.href='<?= $baseURL ?>/index.php?rota=servico'">
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=servico'">
     <h3>Administrar Serviço</h3>
   </div>
 </div>
 
 <footer class="custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="/static/logo.png" alt="Logo Esquerda" class="footer-logo">
-    <img src="/static/logo-proderj.png" alt="Logo Direita" class="footer-logo">
+    <img src="<?= BASE_URL ?>/static/logo.png" alt="Logo Esquerda" class="footer-logo">
+    <img src="<?= BASE_URL ?>/static/logo-proderj.png" alt="Logo Direita" class="footer-logo">
   </div>
 </footer>
 

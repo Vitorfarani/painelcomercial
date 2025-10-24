@@ -1,66 +1,76 @@
 <?php
 // src/app/models/MotivoCancelamento.php
 
-declare(strict_types=1);
-
 class MotivoCancelamento
 {
-    /** PK: tb_motivo_cancelamento.id_motivo_cancelamento (INT AUTO_INCREMENT) */
-    private ?int $id_motivo_cancelamento;
-
-    /** VARCHAR(255) NOT NULL */
-    private string $motivo_cancelamento;
-
-    /** CHAR(1) DEFAULT 'S' */
-    private string $ativo;
+    private ?int $id;
+    private string $motivo;
+    private bool $ativo;
+    private ?string $criado_em;
+    private ?string $atualizado_em;
 
     public function __construct(
-        ?int $id_motivo_cancelamento = null,
-        string $motivo_cancelamento = '',
-        string $ativo = 'S'
+        ?int $id = null,
+        string $motivo = '',
+        bool $ativo = true,
+        ?string $criado_em = null,
+        ?string $atualizado_em = null
     ) {
-        $this->id_motivo_cancelamento = $id_motivo_cancelamento;
-        $this->motivo_cancelamento = $motivo_cancelamento;
+        $this->id = $id;
+        $this->motivo = $motivo;
         $this->ativo = $ativo;
+        $this->criado_em = $criado_em;
+        $this->atualizado_em = $atualizado_em;
     }
 
     // Getters e Setters
-
-    public function getIdMotivoCancelamento(): ?int
+    public function getId(): ?int
     {
-        return $this->id_motivo_cancelamento;
+        return $this->id;
     }
 
-    public function setIdMotivoCancelamento(?int $id): void
+    public function setId(?int $id): void
     {
-        $this->id_motivo_cancelamento = $id;
+        $this->id = $id;
     }
 
-    public function getMotivoCancelamento(): string
+    public function getMotivo(): string
     {
-        return $this->motivo_cancelamento;
+        return $this->motivo;
     }
 
-    public function setMotivoCancelamento(string $motivo_cancelamento): void
+    public function setMotivo(string $motivo): void
     {
-        $this->motivo_cancelamento = $motivo_cancelamento;
+        $this->motivo = $motivo;
     }
 
-    public function getAtivo(): string
+    public function isAtivo(): bool
     {
         return $this->ativo;
     }
 
-    public function setAtivo(string $ativo): void
+    public function setAtivo(bool $ativo): void
     {
         $this->ativo = $ativo;
     }
 
-    /**
-     * Helper para facilitar a leitura booleana
-     */
-    public function isAtivo(): bool
+    public function getCriadoEm(): ?string
     {
-        return strtoupper($this->ativo) === 'S';
+        return $this->criado_em;
+    }
+
+    public function setCriadoEm(?string $criado_em): void
+    {
+        $this->criado_em = $criado_em;
+    }
+
+    public function getAtualizadoEm(): ?string
+    {
+        return $this->atualizado_em;
+    }
+
+    public function setAtualizadoEm(?string $atualizado_em): void
+    {
+        $this->atualizado_em = $atualizado_em;
     }
 }

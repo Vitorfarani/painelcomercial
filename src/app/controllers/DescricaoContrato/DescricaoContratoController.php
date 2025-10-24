@@ -15,13 +15,13 @@ class DescricaoContratoController
 
         try {
             $sql = "SELECT 
-                        id,
+                        id_descricao_contrato AS id,
                         titulo,
                         descricao_completa,
                         ativo
                     FROM tb_descricao_contrato
                     WHERE ativo = 1
-                    ORDER BY id DESC";
+                    ORDER BY id_descricao_contrato DESC";
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute();
@@ -52,16 +52,17 @@ class DescricaoContratoController
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
-                ':usuario' => $usuario,
-                ':tabela' => $tabela,
+                ':usuario'  => $usuario,
+                ':tabela'   => $tabela,
                 ':idObjeto' => $idObjeto ?? 0,
-                ':acao' => $acao,
-                ':ip' => $ip
+                ':acao'     => $acao,
+                ':ip'       => $ip
             ]);
         } catch (Exception $e) {
             error_log("Erro ao registrar log: " . $e->getMessage());
         }
     }
+
     /**
      * Salva uma nova descrição de contrato.
      */
@@ -81,11 +82,11 @@ class DescricaoContratoController
                     VALUES (:titulo, :descricao_completa, 1)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
-                ':titulo' => $titulo,
-                ':descricao_completa' => $descricaoCompleta ?: null
+                ':titulo'             => $titulo,
+                ':descricao_completa' => $descricaoCompleta !== '' ? $descricaoCompleta : null
             ]);
 
-            $idInserido = $pdo->lastInsertId();
+            $idInserido = (int) $pdo->lastInsertId();
 
             // --- Log e Auditoria ---
             $this->registrarLog($pdo, $idInserido, 'Inclusão', 'tb_descricao_contrato');
@@ -98,6 +99,7 @@ class DescricaoContratoController
             die("Erro no cadastro dos dados. Entre em contato com o administrador do sistema.");
         }
     }
+
     /**
      * Atualiza uma descrição de contrato existente.
      */
@@ -116,19 +118,18 @@ class DescricaoContratoController
         try {
             $sql = "UPDATE tb_descricao_contrato 
                        SET titulo = :titulo,
-                           descricao_completa = :descricao_completa,
-                           atualizado_em = CURRENT_TIMESTAMP
-                     WHERE id = :id";
+                           descricao_completa = :descricao_completa
+                     WHERE id_descricao_contrato = :id";
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
-                ':titulo' => $titulo,
-                ':descricao_completa' => $descricaoCompleta ?: null,
-                ':id' => $id
+                ':titulo'             => $titulo,
+                ':descricao_completa' => $descricaoCompleta !== '' ? $descricaoCompleta : null,
+                ':id'                 => (int) $id
             ]);
 
             // --- Log e Auditoria ---
-            $this->registrarLog($pdo, $id, 'Alteração', 'tb_descricao_contrato');
+            $this->registrarLog($pdo, (int)$id, 'Alteração', 'tb_descricao_contrato');
 
             header('Location: index.php?rota=descricaoContrato&sucesso=2');
             exit;
@@ -138,6 +139,7 @@ class DescricaoContratoController
             die("Erro na edição dos dados. Entre em contato com o administrador do sistema.");
         }
     }
+
     /**
      * Inativa (exclusão lógica) uma descrição de contrato.
      */
@@ -152,18 +154,16 @@ class DescricaoContratoController
         }
 
         try {
-            // Exclusão lógica — mantém o registro, apenas marca como inativo
             $sql = "UPDATE tb_descricao_contrato 
-                       SET ativo = 0,
-                           atualizado_em = CURRENT_TIMESTAMP
-                     WHERE id = :id";
+                       SET ativo = 0
+                     WHERE id_descricao_contrato = :id";
 
             $stmt = $pdo->prepare($sql);
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->bindValue(':id', (int)$id, PDO::PARAM_INT);
             $stmt->execute();
 
             // --- Log e Auditoria ---
-            $this->registrarLog($pdo, $id, 'Exclusão', 'tb_descricao_contrato');
+            $this->registrarLog($pdo, (int)$id, 'Exclusão', 'tb_descricao_contrato');
 
             header('Location: index.php?rota=descricaoContrato&sucesso=3');
             exit;
@@ -173,6 +173,7 @@ class DescricaoContratoController
             die("Erro na exclusão dos dados. Entre em contato com o administrador do sistema.");
         }
     }
+
     /**
      * Pesquisa por uma descrição de contrato.
      */
@@ -184,14 +185,13 @@ class DescricaoContratoController
         $titulo = "Administrar Descrição do Contrato";
 
         try {
-            if (empty($filtro)) {
-                // Se não houver filtro, apenas recarrega a tela principal
+            if ($filtro === '') {
                 $this->exibirPaginaPrincipal();
                 return;
             }
 
             $sql = "SELECT 
-                        id,
+                        id_descricao_contrato AS id,
                         titulo,
                         descricao_completa,
                         ativo
