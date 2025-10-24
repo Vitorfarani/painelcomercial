@@ -27,7 +27,7 @@
 <div class="container mt-5">
   <div class="row align-items-center g-2">
     <div class="col-md-6">
-      <form id="formPesquisar" method="POST" action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=pesquisarOrgao" class="d-flex">
+      <form id="formPesquisar" method="POST" action="<?= BASE_URL ?>/index.php?rota=pesquisarOrgao" class="d-flex">
         <input type="text" class="form-control me-2" name="orgaoPesq" placeholder="Órgão (sigla ou descrição)" required>
         <button class="btn btn-dark" type="submit">
           <i class="bi bi-search"></i> Pesquisar
@@ -129,55 +129,85 @@
 <!-- Modal Cadastrar -->
 <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form action="<?=BASE_URL?>/index.php?rota=salvarOrgao" method="POST" class="modal-content">
+    <form action="<?= BASE_URL ?>/index.php?rota=salvarOrgao" method="POST" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Cadastrar Órgão</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
       </div>
+
       <div class="modal-body">
         <div class="mb-3">
-          <label class="form-label">Sigla do Órgão</label>
-          <input type="text" class="form-control" name="sigla" maxlength="50" required>
+          <label class="form-label fw-bold">Sigla do Órgão</label>
+          <input type="text" class="form-control" name="sigla" maxlength="50" required placeholder="Ex: DIT, GAB, SETI">
         </div>
         <div class="mb-3">
-          <label class="form-label">Descrição</label>
-          <input type="text" class="form-control" name="descricao" maxlength="255" required>
+          <label class="form-label fw-bold">Descrição</label>
+          <input type="text" class="form-control" name="descricao" maxlength="255" required placeholder="Digite a descrição completa do órgão">
         </div>
       </div>
+
       <div class="modal-footer d-flex justify-content-between">
-        <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Voltar</button>
-        <button type="submit" class="btn btn-dark">Salvar</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-arrow-left"></i> Voltar
+        </button>
+        <button type="submit" class="btn btn-dark">
+          <i class="bi bi-save"></i> Salvar
+        </button>
       </div>
     </form>
   </div>
 </div>
 
+
 <!-- Modal Alterar -->
 <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=alterarOrgao" class="modal-content">
+    <form id="formAlterar" method="POST" action="<?= BASE_URL ?>/index.php?rota=alterarOrgao" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Editar Órgão</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
       </div>
+
       <div class="modal-body">
         <input type="hidden" name="id" id="alterarId">
+
         <div class="mb-3">
-          <label class="form-label">Sigla do Órgão</label>
-          <input type="text" class="form-control" id="alterarSigla" name="sigla" required>
+          <label for="alterarSigla" class="form-label fw-bold">Sigla do Órgão</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="alterarSigla" 
+            name="sigla" 
+            maxlength="50" 
+            required 
+            placeholder="Ex: DIT, GAB, SETI">
         </div>
+
         <div class="mb-3">
-          <label class="form-label">Descrição</label>
-          <input type="text" class="form-control" id="alterarDescricao" name="descricao" required>
+          <label for="alterarDescricao" class="form-label fw-bold">Descrição</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="alterarDescricao" 
+            name="descricao" 
+            maxlength="255" 
+            required 
+            placeholder="Digite a descrição completa do órgão">
         </div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancelar</button>
-        <button type="submit" class="btn btn-dark">Salvar alterações</button>
+
+      <div class="modal-footer d-flex justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-arrow-left"></i> Cancelar
+        </button>
+        <button type="submit" class="btn btn-dark">
+          <i class="bi bi-save"></i> Salvar alterações
+        </button>
       </div>
     </form>
   </div>
 </div>
+
 
 <!-- Modais de sucesso -->
 <div class="modal fade" id="modalSucesso" tabindex="-1" aria-hidden="true">
@@ -232,7 +262,7 @@
   </div>
 </div>
 
-<form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/Orgao/index.php?rota=deletarOrgao" style="display:none;">
+<form id="formDeletar" method="POST" action="<?= BASE_URL ?>/index.php?rota=deletarOrgao" style="display:none;">
   <input type="hidden" name="id" id="inputDeletarId" value="">
 </form>
 
