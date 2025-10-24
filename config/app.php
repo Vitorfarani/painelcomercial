@@ -1,26 +1,40 @@
 <?php
+
 // ===============================================
-// CONFIGURAÇÃO DE URL BASE DO SISTEMA
+// EXPLICAÇÃO GERAL:
+// Este código identifica se o sistema está rodando
+// no ambiente local (localhost) ou no servidor oficial,
+// monta a URL base correta de acordo com isso e define
+// essa URL como uma constante (BASE_URL) para ser usada
+// em qualquer parte do sistema.
 // ===============================================
 
-// Captura o nome do servidor (ex: localhost, painelcomercial.test, etc.)
-$server_name = $_SERVER['SERVER_NAME'] ?? null;
 
-// Captura o esquema de requisição (http ou https)
-$server_scheme = $_SERVER['REQUEST_SCHEME'] ?? 'http';
 
-// Define a URL base conforme o ambiente
-if ($server_name === 'localhost') {
-    // Ambiente local (Laragon, XAMPP, etc.)
-    $url = $server_scheme . '://' . $server_name . '/painelcomercial/src/public';
-} elseif ($server_name === 'comercialproderj.proderj.rj.gov.br') {
-    // Ambiente de produção
-    $url = $server_scheme . '://' . $server_name . '/src/public';
-} else {
-    // Ambiente de testes (ex: painelcomercial.test)
+
+// Verifica se a variável global $_SERVER['SERVER_NAME'] existe.
+// Caso exista, atribui seu valor à variável $server_name.
+// Caso não exista, atribui NULL.
+$server_name = isset($_SERVER['SERVER_NAME']) ? ($_SERVER['SERVER_NAME']) : (NULL);
+
+// Verifica se a variável global $_SERVER['REQUEST_SCHEME'] existe (http ou https).
+// Caso exista, atribui seu valor à variável $server_scheme.
+// Caso não exista, atribui NULL.
+$server_scheme = isset($_SERVER['REQUEST_SCHEME']) ? ($_SERVER['REQUEST_SCHEME']) : (NULL);
+
+// Verifica se o nome do servidor é 'localhost' (ambiente de desenvolvimento local).
+if($server_name==='localhost') {
+    // Monta a URL base do projeto quando estiver rodando localmente.
     $url = $server_scheme . '://' . $server_name . '/painelcomercial/src/public';
 }
 
-// Define a constante BASE_URL para uso global
+// Verifica se o nome do servidor é o domínio oficial de produção.
+if($server_name==='comercialproderj.proderj.rj.gov.br') {
+    // Monta a URL base do projeto quando estiver no servidor de produção.
+    $url = $server_scheme . '://' . $server_name . '/src/public';
+}
+
+// Define uma constante chamada BASE_URL com a URL montada anteriormente.
+// Essa constante poderá ser usada em qualquer parte do sistema.
 define('BASE_URL', $url);
 ?>
