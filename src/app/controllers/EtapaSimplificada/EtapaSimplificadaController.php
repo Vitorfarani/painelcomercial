@@ -4,28 +4,34 @@ require_once __DIR__ . '/../../models/EtapaSimplificada.php';
 
 class EtapaSimplificadaController
 {
+    /** Registra evento na tabela de logs */
     private function registrarLog(PDO $pdo, ?int $idUsuario, string $acao, string $detalhes = ''): void
     {
-        $sql = "INSERT INTO logs (id_usuario, acao, detalhes, ip_origem)
-                VALUES (:id_usuario, :acao, :detalhes, :ip)";
-        $stmt = $pdo->prepare($sql);
-        $ip = $_SERVER['REMOTE_ADDR'] ?? null;
-        $stmt->execute([
-            ':id_usuario' => $idUsuario,
-            ':acao'       => $acao,
-            ':detalhes'   => $detalhes,
-            ':ip'         => $ip
-        ]);
+        try {
+            $sql = "INSERT INTO comercial.tb_logs (id_usuario, acao, detalhes, ip_origem)
+                    VALUES (:id_usuario, :acao, :detalhes, :ip)";
+            $stmt = $pdo->prepare($sql);
+            $ip = $_SERVER['REMOTE_ADDR'] ?? null;
+            $stmt->execute([
+                ':id_usuario' => $idUsuario,
+                ':acao'       => $acao,
+                ':detalhes'   => $detalhes,
+                ':ip'         => $ip
+            ]);
+        } catch (Throwable $e) {
+            // Não quebra se a tabela de logs tiver estrutura diferente
+        }
     }
 
+    /** Página principal (lista de etapas) */
     public function exibirPaginaPrincipal(): void
     {
         global $pdo;
 
-        $sql = "SELECT id, nome_etapa, ativo
-                  FROM etapas_simplificadas
-                 WHERE ativo = 1
-              ORDER BY id DESC";
+        $sql = "SELECT Id_etapa_simplificada, Etapa_simplificada, Ativo, criado_em, atualizado_em
+                  FROM comercial.tb_etapa_simplificada
+                 WHERE Ativo = 'S'
+              ORDER BY Id_etapa_simplificada DESC";
         $stmt = $pdo->query($sql);
         $etapas = $stmt->fetchAll();
 
@@ -33,6 +39,7 @@ class EtapaSimplificadaController
         require __DIR__ . '/../../../public/front-end/EtapaSimplificada/index.php';
     }
 
+    /** Pesquisa pelo nome da etapa */
     public function pesquisar(): void
     {
         global $pdo;
@@ -43,11 +50,11 @@ class EtapaSimplificadaController
             return;
         }
 
-        $sql = "SELECT id, nome_etapa, ativo
-                  FROM etapas_simplificadas
-                 WHERE ativo = 1
-                   AND nome_etapa LIKE :termo
-              ORDER BY nome_etapa ASC";
+        $sql = "SELECT Id_etapa_simplificada, Etapa_simplificada, Ativo
+                  FROM comercial.tb_etapa_simplificada
+                 WHERE Ativo = 'S'
+                   AND Etapa_simplificada LIKE :termo
+              ORDER BY Etapa_simplificada ASC";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':termo', "%{$termo}%");
         $stmt->execute();
@@ -58,20 +65,21 @@ class EtapaSimplificadaController
         require __DIR__ . '/../../../public/front-end/EtapaSimplificada/index.php';
     }
 
+    /** Cria uma nova etapa */
     public function salvar(): void
     {
         global $pdo;
 
-        $nome = trim($_POST['nome_etapa'] ?? '');
+        $nome = trim($_POST['Etapa_simplificada'] ?? '');
         if ($nome === '') {
             echo "Preencha os campos obrigatórios.";
             return;
         }
 
-        $sql = "INSERT INTO etapas_simplificadas (nome_etapa, ativo)
-                VALUES (:nome_etapa, 1)";
+        $sql = "INSERT INTO comercial.tb_etapa_simplificada (Etapa_simplificada, Ativo)
+                VALUES (:nome, 'S')";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':nome_etapa', $nome);
+        $stmt->bindValue(':nome', $nome);
 
         if ($stmt->execute()) {
             $this->registrarLog($pdo, null, 'Inclusão EtapaSimplificada', "Novo: {$nome}");
@@ -81,23 +89,24 @@ class EtapaSimplificadaController
         echo "Erro no cadastro dos dados. Entre em contato com o administrador do sistema.";
     }
 
+    /** Atualiza uma etapa existente */
     public function atualizar(): void
     {
         global $pdo;
 
-        $id = $_POST['id'] ?? null;
-        $nome = trim($_POST['nome_etapa'] ?? '');
+        $id   = $_POST['Id_etapa_simplificada'] ?? null;
+        $nome = trim($_POST['Etapa_simplificada'] ?? '');
 
         if (!$id || $nome === '') {
             echo "Preencha os campos obrigatórios.";
             return;
         }
 
-        $sql = "UPDATE etapas_simplificadas
-                   SET nome_etapa = :nome_etapa
-                 WHERE id = :id";
+        $sql = "UPDATE comercial.tb_etapa_simplificada
+                   SET Etapa_simplificada = :nome
+                 WHERE Id_etapa_simplificada = :id";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':nome_etapa', $nome);
+        $stmt->bindValue(':nome', $nome);
         $stmt->bindValue(':id', $id);
 
         if ($stmt->execute()) {
@@ -108,18 +117,19 @@ class EtapaSimplificadaController
         echo "Erro na edição dos dados. Entre em contato com o administrador do sistema.";
     }
 
+    /** Deleta uma etapa */
     public function deletar(): void
     {
         global $pdo;
 
-        $id = $_POST['id'] ?? null;
+        $id = $_POST['Id_etapa_simplificada'] ?? null;
         if (!$id) {
             echo "ID é obrigatório para deletar.";
             return;
         }
 
         try {
-            $sql = "DELETE FROM etapas_simplificadas WHERE id = :id";
+            $sql = "DELETE FROM comercial.tb_etapa_simplificada WHERE Id_etapa_simplificada = :id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindValue(':id', $id);
             $stmt->execute();
@@ -128,7 +138,7 @@ class EtapaSimplificadaController
             header('Location: index.php?rota=etapaSimplificada&sucesso=3');
             exit;
         } catch (PDOException $e) {
-            if ($e->getCode() === '23000') { // FK (se algum dia referenciar contratos, por ex.)
+            if ($e->getCode() === '23000') { // chave estrangeira
                 header('Location: index.php?rota=etapaSimplificada&erro=vinculo');
                 exit;
             }

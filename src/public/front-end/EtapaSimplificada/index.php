@@ -1,3 +1,4 @@
+<?php /* src/public/front-end/EtapaSimplificada/index.php */ ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,8 +7,8 @@
   <title>Etapa Simplificada</title>
 
   <!-- CSS/JS do projeto -->
-  <link href="/css/style.css" rel="stylesheet">
-  <script src="/js/script.js"></script>
+  <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
+  <script src="<?=BASE_URL?>/js/script.js"></script>
 
   <!-- (Opcional) Bootstrap Icons / Bootstrap (caso não estejam carregados globalmente) -->
   <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
@@ -21,7 +22,7 @@
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="/static/logo.png" alt="logo" class="logo">
+    <img src="<?=BASE_URL?>/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#">Sair</a>
@@ -38,7 +39,7 @@
         <input type="text" class="form-control" id="etapaPesq" name="etapaPesq" placeholder="Etapa Simplificada">
       </div>
       <div class="col-auto">
-        <form id="formPesquisar" method="post" action="index.php?rota=pesquisarEtapaSimplificada" class="d-inline">
+        <form id="formPesquisar" method="post" action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=pesquisarEtapaSimplificada" class="d-inline">
           <input type="hidden" name="etapaPesq" id="etapaPesqHidden">
           <button class="btn btn-dark" type="submit"
                   onclick="document.getElementById('etapaPesqHidden').value=document.getElementById('etapaPesq').value;">
@@ -138,7 +139,7 @@
   <!-- Modal Cadastrar -->
   <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form action="index.php?rota=salvarEtapaSimplificada" method="POST" class="modal-content">
+      <form action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=salvarEtapaSimplificada" method="POST" class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Cadastrar Etapa Simplificada</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -160,7 +161,7 @@
   <!-- Modal Alterar -->
   <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form id="formAlterar" method="post" action="index.php?rota=alterarEtapaSimplificada" class="modal-content">
+      <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=alterarEtapaSimplificada" class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Editar Etapa Simplificada</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -233,15 +234,15 @@
     </div>
   </div>
 
-  <form id="formDeletar" method="POST" action="index.php?rota=deletarEtapaSimplificada" style="display:none;">
+  <form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=deletarEtapaSimplificada" style="display:none;">
     <input type="hidden" name="id" id="inputDeletarId" value="">
   </form>
 </main>
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="static/logo.png" alt="Logo Governo RJ" class="footer-logo-rj">
-    <img src="static/logo-proderj.png" alt="Logo PRODERJ" class="footer-logo-proderj">
+    <img src="<?=BASE_URL?>/static/logo.png" alt="Logo Governo RJ" class="footer-logo-rj">
+    <img src="<?=BASE_URL?>/static/logo-proderj.png" alt="Logo PRODERJ" class="footer-logo-proderj">
   </div>
 </footer>
 

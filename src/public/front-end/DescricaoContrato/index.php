@@ -3,8 +3,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <link href="/css/style.css" rel="stylesheet">
-    <script src="/js/script.js"></script>
+    <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
+    <script src="<?=BASE_URL?>/js/script.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Descrição do Contrato</title>
     <!-- Bootstrap 5 (se já não estiver no layout base) -->
@@ -20,7 +20,7 @@
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="/static/logo.png" alt="logo" class="logo">
+    <img src="<?=BASE_URL?>/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#">Sair</a>
@@ -35,7 +35,7 @@
       <input type="text" class="form-control" id="filtroTitulo" name="tituloPesq" placeholder="Descrição do contrato (título)">
     </div>
     <div class="col-auto">
-      <form id="formPesquisar" method="post" action="index.php?rota=pesquisarDescricaoContrato">
+      <form id="formPesquisar" method="post" action="<?=BASE_URL?>/front-end/DescricaoContrato/index.php?rota=pesquisarDescricaoContrato">
         <input type="hidden" name="tituloPesq" id="hiddenTituloPesq">
         <button type="submit" class="btn btn-dark">
           <i class="bi bi-search"></i> Pesquisar
@@ -135,7 +135,7 @@
 <!-- Modal CADASTRO -->
 <div class="modal fade" id="modalCadastro" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form action="index.php?rota=salvarDescricaoContrato" method="POST" class="modal-content">
+    <form action="<?=BASE_URL?>/front-end/DescricaoContrato/index.php?rota=salvarDescricaoContrato" method="POST" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Cadastrar Descrição do Contrato</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
@@ -161,7 +161,7 @@
 <!-- Modal ALTERAR -->
 <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form id="formAlterar" method="post" action="index.php?rota=alterarDescricaoContrato" class="modal-content">
+    <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/DescricaoContrato/index.php?rota=alterarDescricaoContrato" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Alterar Descrição do Contrato</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
@@ -230,7 +230,7 @@
   </div>
 </div>
 
-<form id="formDeletar" method="POST" action="index.php?rota=deletarDescricaoContrato" style="display:none;">
+<form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/DescricaoContrato/index.php?rota=deletarDescricaoContrato" style="display:none;">
   <input type="hidden" name="id" id="inputDeletarId" value="">
 </form>
 
@@ -238,8 +238,8 @@
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="static/logo.png" class="footer-logo" alt="">
-    <img src="static/logo-proderj.png" class="footer-logo" alt="">
+    <img src="<?=BASE_URL?>/static/logo.png" class="footer-logo" alt="">
+    <img src="<?=BASE_URL?>/static/logo-proderj.png" class="footer-logo" alt="">
   </div>
 </footer>
 
