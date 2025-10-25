@@ -7,12 +7,12 @@
   <title>Etapa Simplificada</title>
 
   <!-- CSS/JS do projeto -->
-  <link href="<?=BASE_URL?>/css/style.css" rel="stylesheet">
-  <script src="<?=BASE_URL?>/js/script.js"></script>
+  <link href="<?= BASE_URL ?>/css/style.css" rel="stylesheet">
+  <script src="<?= BASE_URL ?>/js/script.js"></script>
 
-  <!-- (Opcional) Bootstrap Icons / Bootstrap (caso não estejam carregados globalmente) -->
-  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
-  <!-- <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> -->
+  <!-- Bootstrap (remova se já estiver global) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
 
@@ -22,7 +22,7 @@
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
-    <img src="<?=BASE_URL?>/static/logo.png" alt="logo" class="logo">
+    <img src="<?= BASE_URL ?>/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
     <a class="logout" href="#">Sair</a>
@@ -30,7 +30,7 @@
 </header>
 
 <main class="flex-fill">
-  <h1 class="ms-5 mt-4 fs-5"><?= htmlspecialchars($titulo) ?></h1>
+  <h1 class="ms-5 mt-4 fs-5"><?= htmlspecialchars($titulo ?? 'Etapa Simplificada') ?></h1>
 
   <!-- Filtro e botões -->
   <div class="container mt-5">
@@ -39,7 +39,7 @@
         <input type="text" class="form-control" id="etapaPesq" name="etapaPesq" placeholder="Etapa Simplificada">
       </div>
       <div class="col-auto">
-        <form id="formPesquisar" method="post" action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=pesquisarEtapaSimplificada" class="d-inline">
+        <form id="formPesquisar" method="post" action="<?= BASE_URL ?>/index.php?rota=pesquisarEtapaSimplificada" class="d-inline">
           <input type="hidden" name="etapaPesq" id="etapaPesqHidden">
           <button class="btn btn-dark" type="submit"
                   onclick="document.getElementById('etapaPesqHidden').value=document.getElementById('etapaPesq').value;">
@@ -71,7 +71,7 @@
       <div>
         <table id="etapasTable" class="table table-striped mb-0">
           <tbody>
-          <?php foreach ($etapas as $e): ?>
+          <?php foreach (($etapas ?? []) as $e): ?>
             <tr>
               <td><?= htmlspecialchars($e['nome_etapa']) ?></td>
               <td class="text-end" style="width:90px">
@@ -83,7 +83,7 @@
                     <li>
                       <a href="#" class="dropdown-item btn-acao"
                          data-acao="alterar"
-                         data-id="<?= $e['id'] ?>"
+                         data-id="<?= (int)$e['id'] ?>"
                          data-descricao="<?= htmlspecialchars($e['nome_etapa']) ?>">
                         Alterar
                       </a>
@@ -91,7 +91,7 @@
                     <li>
                       <a href="#" class="dropdown-item text-danger btn-acao"
                          data-acao="deletar"
-                         data-id="<?= $e['id'] ?>">
+                         data-id="<?= (int)$e['id'] ?>">
                         Deletar
                       </a>
                     </li>
@@ -106,7 +106,7 @@
 
       <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap">
         <div class="d-flex align-items-center small text-muted mb-2 mb-md-0">
-          <?= count($etapas) ?> registros localizados.
+          <?= count($etapas ?? []) ?> registros localizados.
           <span class="ms-3 me-2">Nº de itens por página</span>
           <select id="items-per-page" class="form-select form-select-sm w-auto">
             <option selected>10</option><option>25</option><option>50</option>
@@ -139,7 +139,7 @@
   <!-- Modal Cadastrar -->
   <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=salvarEtapaSimplificada" method="POST" class="modal-content">
+      <form action="<?= BASE_URL ?>/index.php?rota=salvarEtapaSimplificada" method="POST" class="modal-content" novalidate>
         <div class="modal-header">
           <h5 class="modal-title">Cadastrar Etapa Simplificada</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -161,7 +161,7 @@
   <!-- Modal Alterar -->
   <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=alterarEtapaSimplificada" class="modal-content">
+      <form id="formAlterar" method="post" action="<?= BASE_URL ?>/index.php?rota=alterarEtapaSimplificada" class="modal-content" novalidate>
         <div class="modal-header">
           <h5 class="modal-title">Editar Etapa Simplificada</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -234,15 +234,15 @@
     </div>
   </div>
 
-  <form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/EtapaSimplificada/index.php?rota=deletarEtapaSimplificada" style="display:none;">
+  <form id="formDeletar" method="POST" action="<?= BASE_URL ?>/index.php?rota=deletarEtapaSimplificada" style="display:none;">
     <input type="hidden" name="id" id="inputDeletarId" value="">
   </form>
 </main>
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
-    <img src="<?=BASE_URL?>/static/logo.png" alt="Logo Governo RJ" class="footer-logo-rj">
-    <img src="<?=BASE_URL?>/static/logo-proderj.png" alt="Logo PRODERJ" class="footer-logo-proderj">
+    <img src="<?= BASE_URL ?>/static/logo.png" alt="Logo Governo RJ" class="footer-logo-rj">
+    <img src="<?= BASE_URL ?>/static/logo-proderj.png" alt="Logo PRODERJ" class="footer-logo-proderj">
   </div>
 </footer>
 
@@ -262,9 +262,9 @@
 
 <script>
   // Botão imprimir
-  document.getElementById('btnImprimir').addEventListener('click',()=>window.print());
+  document.getElementById('btnImprimir').addEventListener('click', () => window.print());
 
-  // Confirmação + abrir modal de edição
+  // --------- Confirmação e abrir modal de edição ---------
   document.addEventListener('DOMContentLoaded', function () {
     const modalConfirmacao = new bootstrap.Modal(document.getElementById('modalConfirmacao'));
     const modalAlterar = new bootstrap.Modal(document.getElementById('modalAlterar'));
@@ -273,19 +273,21 @@
 
     let acaoAtual = null, idAtual = null, descAtual = null;
 
-    document.querySelectorAll('.btn-acao').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        acaoAtual  = btn.dataset.acao;
-        idAtual    = btn.dataset.id;
-        descAtual  = btn.dataset.descricao || '';
+    function bindAcoes() {
+      document.querySelectorAll('.btn-acao').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          acaoAtual  = btn.dataset.acao;
+          idAtual    = btn.dataset.id;
+          descAtual  = btn.dataset.descricao || '';
 
-        mensagem.textContent = (acaoAtual === 'alterar')
-          ? 'Deseja realmente alterar esta etapa simplificada?'
-          : 'Confirmar exclusão?';
-        modalConfirmacao.show();
+          mensagem.textContent = (acaoAtual === 'alterar')
+            ? 'Deseja realmente alterar esta etapa simplificada?'
+            : 'Confirmar exclusão?';
+          modalConfirmacao.show();
+        });
       });
-    });
+    }
 
     btnConfirmar.addEventListener('click', function () {
       if (acaoAtual === 'alterar') {
@@ -298,11 +300,17 @@
         document.getElementById('formDeletar').submit();
       }
     });
+
+    // primeira vinculação (linhas renderizadas do PHP)
+    bindAcoes();
+
+    // Expor função para ser chamada após a paginação
+    window._bindAcoesEtapas = bindAcoes;
   });
 </script>
 
 <script>
-  // Filtro rápido client-side
+  // --------- Filtro rápido client-side ---------
   document.addEventListener('DOMContentLoaded', function () {
     const input = document.getElementById('etapaPesq');
     const tabela = document.getElementById('etapasTable');
@@ -319,8 +327,8 @@
 </script>
 
 <script>
-  // Paginação client-side
-  const etapas = <?= json_encode($etapas) ?>;
+  // --------- Paginação client-side ---------
+  const etapas = <?= json_encode($etapas ?? [], JSON_UNESCAPED_UNICODE) ?>;
   let currentPage = 1;
   let itemsPerPage = parseInt(document.getElementById('items-per-page').value);
   const tbody = document.querySelector('#etapasTable tbody');
@@ -358,6 +366,9 @@
     document.getElementById('prev-page').classList.toggle('disabled', currentPage === 1);
     document.getElementById('next-page').classList.toggle('disabled', currentPage === totalPages);
     document.getElementById('last-page').classList.toggle('disabled', currentPage === totalPages);
+
+    // reanexar eventos dos botões de ação
+    if (typeof window._bindAcoesEtapas === 'function') window._bindAcoesEtapas();
   }
 
   document.getElementById('items-per-page').addEventListener('change', (e) => {
@@ -365,10 +376,10 @@
     currentPage = 1;
     renderList();
   });
-  document.getElementById('first-page').addEventListener('click', () => { if (currentPage > 1) { currentPage = 1; renderList(); }});
-  document.getElementById('prev-page').addEventListener('click',  () => { if (currentPage > 1) { currentPage--; renderList(); }});
-  document.getElementById('next-page').addEventListener('click',  () => { const t=Math.ceil(etapas.length/itemsPerPage)||1; if (currentPage < t) { currentPage++; renderList(); }});
-  document.getElementById('last-page').addEventListener('click',  () => { currentPage = Math.ceil(etapas.length/itemsPerPage)||1; renderList(); });
+  document.getElementById('first-page').addEventListener('click', (e) => { e.preventDefault(); if (currentPage > 1) { currentPage = 1; renderList(); }});
+  document.getElementById('prev-page').addEventListener('click',  (e) => { e.preventDefault(); if (currentPage > 1) { currentPage--; renderList(); }});
+  document.getElementById('next-page').addEventListener('click',  (e) => { e.preventDefault(); const t=Math.ceil(etapas.length/itemsPerPage)||1; if (currentPage < t) { currentPage++; renderList(); }});
+  document.getElementById('last-page').addEventListener('click',  (e) => { e.preventDefault(); currentPage = Math.ceil(etapas.length/itemsPerPage)||1; renderList(); });
 
   function escapeHtml(s){ return (s??'').toString().replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#039;' }[m])); }
   function escapeAttr(s){ return escapeHtml(s).replace(/"/g,'&quot;'); }
@@ -394,7 +405,7 @@
 </script>
 
 <style>
-  .topbar { display:flex; align-items:center; justify-content:space-between; padding:14px 24px; background:linear-gradient(90deg,#1b2b4a,#5a2b7e); color:#fff; box-shadow:0 2px 4px rgba(0,0,0,.15);} 
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:14px 24px; background:linear-gradient(90deg,#1b2b4a,#5a2b7e); color:#fff; box-shadow:0 2px 4px rgba(0,0,0,.15);}
   .topbar-left { display:flex; align-items:center; }
   .topbar .brand { margin-left:6px; font-weight:600; }
   .topbar .logo { height:60px; }

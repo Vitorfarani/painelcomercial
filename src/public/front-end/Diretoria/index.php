@@ -36,7 +36,7 @@
         <input type="text" class="form-control" id="diretoriaPesq" name="diretoriaPesq" placeholder="Diretoria (sigla ou descrição)">
       </div>
       <div class="col-auto">
-        <form id="formPesquisar" method="post" action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=pesquisarDiretoria">
+        <form id="formPesquisar" method="post" action="<?=BASE_URL?>/index.php?rota=pesquisarDiretoria">
           <input type="hidden" name="diretoriaPesq" id="diretoriaPesqHidden">
           <button class="btn btn-dark" type="submit"
                   onclick="document.getElementById('diretoriaPesqHidden').value=document.getElementById('diretoriaPesq').value;">
@@ -138,7 +138,7 @@
   <!-- Modal Cadastrar -->
   <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=salvarDiretoria" method="POST" class="modal-content">
+      <form action="<?=BASE_URL?>/index.php?rota=salvarDiretoria" method="POST" class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Cadastrar Diretoria</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -164,7 +164,7 @@
   <!-- Modal Alterar -->
   <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-      <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=alterarDiretoria" class="modal-content">
+      <form id="formAlterar" method="post" action="<?=BASE_URL?>/index.php?rota=alterarDiretoria" class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Editar Diretoria</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -241,7 +241,7 @@
     </div>
   </div>
 
-  <form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/Diretoria/index.php?rota=deletarDiretoria" style="display:none;">
+  <form id="formDeletar" method="POST" action="<?=BASE_URL?>/index.php?rota=deletarDiretoria" style="display:none;">
     <input type="hidden" name="id" id="inputDeletarId" value="">
   </form>
 

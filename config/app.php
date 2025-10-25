@@ -31,7 +31,7 @@ if($server_name==='localhost') {
 // Verifica se o nome do servidor é o domínio oficial de produção.
 if($server_name==='comercialproderj.proderj.rj.gov.br') {
     // Monta a URL base do projeto quando estiver no servidor de produção.
-    $url = $server_scheme . '://' . $server_name . '/src/public';
+    $url = $server_scheme . '://' . $server_name . '';
 }
 
 // Define uma constante chamada BASE_URL com a URL montada anteriormente.

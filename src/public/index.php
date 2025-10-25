@@ -19,6 +19,8 @@ require_once __DIR__ . '/../app/controllers/Servico/ServicoController.php';
 
 // C:\DEV\painelcomercial\src\app\controllers\Contrato\ContratoController.php
 // C:\DEV\painelcomercial\src\public\index.php
+// http://localhost/painelcomercial/src/public/static/logo.png
+// http://localhost/comercialproderj/src/public/
 
 $rota = $_GET['rota'] ?? 'menu'; // padrão: abre o menu principal
 
@@ -230,3 +232,4 @@ switch ($rota) {
         echo "Rota não encontrada.";
         break;
 }
+?>

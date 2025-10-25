@@ -28,7 +28,7 @@
 <div class="container mt-5">
   <div class="row align-items-center g-2">
     <div class="col-md-6">
-      <form id="formPesquisar" method="POST" action="<?=BASE_URL?>/front-end/MotivoCancelamento/index.php?rota=pesquisarMotivoCancelamento" class="d-flex">
+      <form id="formPesquisar" method="POST" action="<?=BASE_URL?>/index.php?rota=pesquisarMotivoCancelamento" class="d-flex">
         <input type="text" class="form-control me-2" name="motivoPesq" placeholder="Motivo de Cancelamento" required>
         <button class="btn btn-dark" type="submit">
           <i class="bi bi-search"></i> Pesquisar
@@ -131,7 +131,7 @@
 <!-- Modal Cadastrar -->
 <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form action="<?=BASE_URL?>/front-end/MotivoCancelamento/index.php?rota=salvarMotivoCancelamento" method="POST" class="modal-content">
+    <form action="<?=BASE_URL?>/index.php?rota=salvarMotivoCancelamento" method="POST" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Cadastrar Motivo de Cancelamento</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -154,7 +154,7 @@
 <!-- Modal Alterar -->
 <div class="modal fade" id="modalAlterar" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
-    <form id="formAlterar" method="post" action="<?=BASE_URL?>/front-end/MotivoCancelamento/index.php?rota=alterarMotivoCancelamento" class="modal-content">
+    <form id="formAlterar" method="post" action="<?=BASE_URL?>/index.php?rota=alterarMotivoCancelamento" class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Editar Motivo de Cancelamento</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -228,7 +228,7 @@
   </div>
 </div>
 
-<form id="formDeletar" method="POST" action="<?=BASE_URL?>/front-end/MotivoCancelamento/index.php?rota=deletarMotivoCancelamento" style="display:none;">
+<form id="formDeletar" method="POST" action="<?=BASE_URL?>/index.php?rota=deletarMotivoCancelamento" style="display:none;">
   <input type="hidden" name="id" id="inputDeletarId" value="">
 </form>
 

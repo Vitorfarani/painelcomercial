@@ -4,27 +4,29 @@ require_once __DIR__ . '/../../models/Servico.php';
 
 class ServicoController
 {
-    /**
-     * Registra log de auditoria
-     */
+    /** Registra log de auditoria (silencioso se falhar) */
     private function registrarLog(PDO $pdo, string $acao, int $idObjeto): void
     {
-        $usuario = 'sistema'; // Pode ser alterado para $_SESSION['usuario']
-        $tbObjeto = 'TB_servico';
-        $ipUsuario = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+        try {
+            $usuario   = 'sistema'; // troque por usuário logado
+            $tbObjeto  = 'tb_servico';
+            $ipUsuario = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 
-        $sql = "INSERT INTO TB_Auditoria 
-                    (Usuario, TB_Objeto, idObjeto, Acao, DT_Acao, HR_Acao, IP_Usuario)
-                VALUES 
-                    (:usuario, :tb_objeto, :id_objeto, :acao, CURDATE(), CURTIME(), :ip)";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            ':usuario'    => $usuario,
-            ':tb_objeto'  => $tbObjeto,
-            ':id_objeto'  => $idObjeto,
-            ':acao'       => $acao,
-            ':ip'         => $ipUsuario
-        ]);
+            $sql = "INSERT INTO tb_auditoria
+                        (Usuario, TB_Objeto, idObjeto, Acao, DT_Acao, HR_Acao, IP_Usuario)
+                    VALUES
+                        (:usuario, :tb_objeto, :id_objeto, :acao, CURDATE(), CURTIME(), :ip)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':usuario'   => $usuario,
+                ':tb_objeto' => $tbObjeto,
+                ':id_objeto' => $idObjeto,
+                ':acao'      => $acao,
+                ':ip'        => $ipUsuario
+            ]);
+        } catch (Throwable $e) {
+            error_log('Auditoria falhou: ' . $e->getMessage());
+        }
     }
 
     /** Página principal */
@@ -32,10 +34,13 @@ class ServicoController
     {
         global $pdo;
 
-        $sql = "SELECT Id_servico, Servico, Ativo
-                  FROM TB_servico
-                 WHERE Ativo = 'S'
-              ORDER BY Id_servico DESC";
+        $sql = "SELECT
+                    Id_servico AS id,
+                    Servico    AS servico,
+                    Ativo
+                FROM tb_servico
+                WHERE Ativo = 'S'
+                ORDER BY Id_servico DESC";
         $stmt = $pdo->query($sql);
         $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -50,17 +55,19 @@ class ServicoController
 
         $termo = trim($_POST['servicoPesq'] ?? '');
         if ($termo === '') {
-            echo "O filtro é obrigatório para efetuar a pesquisa.";
-            return;
+            header('Location: index.php?rota=servico&erro=filtro');
+            exit;
         }
 
         try {
-            $sql = "SELECT Id_servico, Servico, Ativo
-                      FROM TB_servico
-                     WHERE Ativo = 'S'
-                       AND (Servico LIKE :termo)
-                  ORDER BY Servico ASC";
-
+            $sql = "SELECT
+                        Id_servico AS id,
+                        Servico    AS servico,
+                        Ativo
+                    FROM tb_servico
+                    WHERE Ativo = 'S'
+                      AND Servico LIKE :termo
+                    ORDER BY Servico ASC";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':termo' => "%{$termo}%"]);
             $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -69,10 +76,10 @@ class ServicoController
 
             $titulo = "Administrar Serviço (resultado da pesquisa)";
             require __DIR__ . '/../../../public/front-end/Servico/index.php';
-
         } catch (PDOException $e) {
             error_log("Erro na pesquisa de serviços: " . $e->getMessage());
-            echo "Erro ao pesquisar serviços.";
+            header('Location: index.php?rota=servico&erro=pesquisa');
+            exit;
         }
     }
 
@@ -81,15 +88,16 @@ class ServicoController
     {
         global $pdo;
 
+        // name="servico" no formulário
         $servico = trim($_POST['servico'] ?? '');
 
         if ($servico === '') {
-            echo "Preencha os campos obrigatórios."; 
-            return;
+            header('Location: index.php?rota=servico&erro=obrigatorios');
+            exit;
         }
 
         try {
-            $sql = "INSERT INTO TB_servico (Servico, Ativo)
+            $sql = "INSERT INTO tb_servico (Servico, Ativo)
                     VALUES (:servico, 'S')";
             $stmt = $pdo->prepare($sql);
             $stmt->bindValue(':servico', $servico);
@@ -100,10 +108,10 @@ class ServicoController
 
             header('Location: index.php?rota=servico&sucesso=1');
             exit;
-
         } catch (PDOException $e) {
             error_log("Erro ao salvar serviço: " . $e->getMessage());
-            echo "Erro no cadastro dos dados. Entre em contato com o administrador do sistema.";
+            header('Location: index.php?rota=servico&erro=cadastro');
+            exit;
         }
     }
 
@@ -112,17 +120,17 @@ class ServicoController
     {
         global $pdo;
 
-        $id = $_POST['id'] ?? null;
+        // form envia name="id" e name="servico"
+        $id      = isset($_POST['id']) ? (int)$_POST['id'] : 0;
         $servico = trim($_POST['servico'] ?? '');
 
-        if (!filter_var($id, FILTER_VALIDATE_INT) || (int)$id <= 0 || $servico === '') {
-            echo "Preencha os campos obrigatórios.";
-            return;
+        if ($id <= 0 || $servico === '') {
+            header('Location: index.php?rota=servico&erro=obrigatorios');
+            exit;
         }
-        $id = (int)$id;
 
         try {
-            $sql = "UPDATE TB_servico
+            $sql = "UPDATE tb_servico
                        SET Servico = :servico
                      WHERE Id_servico = :id";
             $stmt = $pdo->prepare($sql);
@@ -134,10 +142,10 @@ class ServicoController
 
             header('Location: index.php?rota=servico&sucesso=2');
             exit;
-
         } catch (PDOException $e) {
             error_log("Erro ao atualizar serviço: " . $e->getMessage());
-            echo "Erro na edição dos dados. Entre em contato com o administrador do sistema.";
+            header('Location: index.php?rota=servico&erro=alteracao');
+            exit;
         }
     }
 
@@ -146,39 +154,33 @@ class ServicoController
     {
         global $pdo;
 
-        $id = $_POST['id'] ?? null;
-        if (!filter_var($id, FILTER_VALIDATE_INT) || (int)$id <= 0) {
-            echo "ID é obrigatório para deletar.";
-            return;
+        // form envia name="id"
+        $id = isset($_POST['id']) ? (int)$_POST['id'] : 0;
+        if ($id <= 0) {
+            header('Location: index.php?rota=servico&erro=obrigatorios');
+            exit;
         }
-        $id = (int)$id;
 
         try {
-            // Exclusão lógica (Ativo = 'N') conforme tabela
-            $sql = "UPDATE TB_servico 
-                       SET Ativo = 'N' 
+            $sql = "UPDATE tb_servico
+                       SET Ativo = 'N'
                      WHERE Id_servico = :id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
 
-            if ($stmt->rowCount() > 0) {
-                $this->registrarLog($pdo, 'Exclusão', $id);
+            $this->registrarLog($pdo, 'Exclusão', $id);
 
-                header('Location: index.php?rota=servico&sucesso=3');
-                exit;
-            } else {
-                echo "Nenhum registro encontrado para exclusão.";
-            }
-
+            header('Location: index.php?rota=servico&sucesso=3');
+            exit;
         } catch (PDOException $e) {
-            // Checagem de vínculo (FK)
-            if ($e->getCode() === '23000') { 
+            if ($e->getCode() === '23000') {
                 header('Location: index.php?rota=servico&erro=vinculo');
                 exit;
             }
             error_log("Erro ao excluir serviço: " . $e->getMessage());
-            echo "Erro na exclusão dos dados. Entre em contato com o administrador do sistema.";
+            header('Location: index.php?rota=servico&erro=exclusao');
+            exit;
         }
     }
 }

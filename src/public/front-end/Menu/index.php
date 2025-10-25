@@ -1,4 +1,5 @@
 <?php
+
 // Inclui o app.php para usar a constante BASE_URL em qualquer parte da página
 require_once __DIR__ . '/../../../../config/app.php';
 ?>

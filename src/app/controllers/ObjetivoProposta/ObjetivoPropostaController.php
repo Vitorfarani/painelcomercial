@@ -56,18 +56,21 @@ class ObjetivoPropostaController
     {
         global $pdo;
 
-        $tituloObj = $_POST['titulo'] ?? null;
-        $descricao = $_POST['descricao'] ?? null;
+        // vem só um campo do form
+        $descricao = trim($_POST['descricao'] ?? '');
 
-        if (!$tituloObj || !$descricao) {
-            echo 'Título e Descrição são obrigatórios.';
+        if ($descricao === '') {
+            echo 'A Descrição é obrigatória.';
             return;
         }
+
+        // se a coluna "titulo" não puder ser NULL, geramos um título automático
+        $tituloGerado = mb_strimwidth(preg_replace('/\s+/', ' ', $descricao), 0, 80, '…', 'UTF-8');
 
         $sql = "INSERT INTO comercial.tb_objetivo_proposta (titulo, descricao, ativo)
                 VALUES (:titulo, :descricao, 1)";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':titulo', $tituloObj);
+        $stmt->bindParam(':titulo', $tituloGerado);
         $stmt->bindParam(':descricao', $descricao);
 
         if ($stmt->execute()) {
@@ -81,22 +84,23 @@ class ObjetivoPropostaController
     {
         global $pdo;
 
-        // aceita tanto 'id' quanto 'id_objetivo_proposta' do form
-        $id        = $_POST['id_objetivo_proposta'] ?? ($_POST['id'] ?? null);
-        $tituloObj = $_POST['titulo'] ?? null;
-        $descricao = $_POST['descricao'] ?? null;
+        $id         = $_POST['id_objetivo_proposta'] ?? ($_POST['id'] ?? null);
+        $descricao  = trim($_POST['descricao'] ?? '');
 
-        if (!$id || !$tituloObj || !$descricao) {
-            echo 'ID, Título e Descrição são obrigatórios.';
+        if (!$id || $descricao === '') {
+            echo 'ID e Descrição são obrigatórios.';
             return;
         }
 
+        // mantém a mesma regra do salvar: título derivado da descrição
+        $tituloGerado = mb_strimwidth(preg_replace('/\s+/', ' ', $descricao), 0, 80, '…', 'UTF-8');
+
         $sql = "UPDATE comercial.tb_objetivo_proposta
-                   SET titulo = :titulo,
-                       descricao = :descricao
-                 WHERE id_objetivo_proposta = :id";
+                SET titulo = :titulo,
+                    descricao = :descricao
+                WHERE id_objetivo_proposta = :id";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':titulo', $tituloObj);
+        $stmt->bindParam(':titulo', $tituloGerado);
         $stmt->bindParam(':descricao', $descricao);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
@@ -106,6 +110,7 @@ class ObjetivoPropostaController
         }
         echo 'Erro ao atualizar objetivo.';
     }
+
 
     public function deletar(): void
     {
