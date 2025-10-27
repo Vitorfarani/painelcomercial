@@ -37,7 +37,7 @@ class MotivoCancelamentoController
 
         $sql = "SELECT 
                     Id_motivo_cancelamento AS id,
-                    Motive_cancelamento    AS motivo,
+                    Motivo_cancelamento    AS motivo,
                     Ativo                  AS ativo
                 FROM tb_motivo_cancelamento
                 WHERE Ativo = 'S'
@@ -62,12 +62,12 @@ public function pesquisar(): void
     try {
         $sql = "SELECT 
                     Id_motivo_cancelamento AS id,
-                    Motive_cancelamento    AS motivo,
+                    Motivo_cancelamento    AS motivo,
                     Ativo                  AS ativo
                 FROM tb_motivo_cancelamento
                 WHERE Ativo = 'S'
-                  AND Motive_cancelamento LIKE ?
-                ORDER BY Motive_cancelamento ASC";
+                  AND Motivo_cancelamento LIKE ?
+                ORDER BY Motivo_cancelamento ASC";
 
         $stmt = $pdo->prepare($sql);
         $valor = "%{$termo}%";
@@ -123,7 +123,7 @@ public function salvar(): void
 
     try {
         // Inserção do registro
-        $sql = "INSERT INTO tb_motivo_cancelamento (Motive_cancelamento, Ativo)
+        $sql = "INSERT INTO tb_motivo_cancelamento (Motivo_cancelamento, Ativo)
                 VALUES (:motivo, 'S')";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':motivo', $motivo);
@@ -176,7 +176,7 @@ public function atualizar(): void
     try {
         // Atualiza o registro
         $sql = "UPDATE tb_motivo_cancelamento
-                   SET Motive_cancelamento = :motivo
+                   SET Motivo_cancelamento = :motivo
                  WHERE Id_motivo_cancelamento = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':motivo', $motivo);

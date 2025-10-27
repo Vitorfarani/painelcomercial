@@ -1,8 +1,8 @@
 <?php /* src/public/front-end/Diretoria/views/diretoriaView.php */ ?>
 
 <header class="topbar">
-  <div class="topbar-left">
-    <a class="navbar-brand" href="#">☰</a>
+  <div class="topbar-left d-flex align-items-center">
+    <a class="navbar-brand me-2" href="#" style="color:#fff; font-size:24px;">☰</a>
     <div class="brand">GERRC - Painel Comercial</div>
   </div>
   <div class="topbar-center">
@@ -13,11 +13,11 @@
   </div>
 </header>
 
-<!-- MAIN agora envolve todo o conteúdo da página -->
 <main class="flex-fill">
 
   <h1 class="ms-5 mt-4 fs-5"><?= htmlspecialchars($titulo) ?></h1>
 
+  <!-- Barra de filtros / ações -->
   <div class="container mt-5">
     <div class="row align-items-center g-2">
       <div class="col-md-6">
@@ -45,22 +45,31 @@
     </div>
   </div>
 
+  <!-- Lista -->
   <div class="container mt-5">
     <div class="shadow-sm bg-white rounded overflow-hidden">
-      <div class="list-group-item list-group-item-light d-flex justify-content-between align-items-center fw-bold py-3">
-        <div>Sigla</div>
-        <div class="flex-grow-1 ms-4">Descrição</div>
-        <div class="text-end me-4">Ações</div>
-      </div>
-
       <div>
         <table id="diretoriasTable" class="table table-striped mb-0">
+          <colgroup>
+            <col style="width:160px">  <!-- Sigla -->
+            <col>                      <!-- Descrição -->
+            <col style="width:90px">   <!-- Ações -->
+          </colgroup>
+
+          <thead class="table-light">
+            <tr>
+              <th>Sigla</th>
+              <th>Descrição</th>
+              <th class="text-end">Ações</th>
+            </tr>
+          </thead>
+
           <tbody>
           <?php foreach ($diretorias as $d): ?>
             <tr>
-              <td style="width:160px"><?= htmlspecialchars($d['sigla'] ?? '') ?></td>
+              <td><?= htmlspecialchars($d['sigla'] ?? '') ?></td>
               <td><?= htmlspecialchars($d['nome_diretoria']) ?></td>
-              <td class="text-end" style="width:90px">
+              <td class="text-end">
                 <div class="dropdown">
                   <button class="btn btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ações">
                     <span class="fs-5 lh-1">&#x2630;</span>
@@ -91,6 +100,7 @@
         </table>
       </div>
 
+      <!-- Rodapé da tabela -->
       <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap">
         <div class="d-flex align-items-center small text-muted mb-2 mb-md-0">
           <?= count($diretorias) ?> registros localizados.
@@ -234,7 +244,6 @@
   </form>
 
 </main>
-<!-- FIM DO MAIN -->
 
 <footer class="footer custom-footer mt-auto">
   <div class="container-fluid d-flex justify-content-between align-items-center py-2">
@@ -266,6 +275,9 @@
   .topbar-left { display:flex; align-items:center; }
   .topbar .brand { margin-left:6px; font-weight:600; }
   .topbar .logo { height:60px; }
+  .logout { color:white; text-decoration:none; }
+  .logout:hover { text-decoration: underline; }
+
   .custom-footer { background: linear-gradient(90deg, #1b2b4a, #5a2b7e); color:white; padding:14px 24px; }
   .footer-logo { height:25px; width:auto; }
   @media (max-width: 576px) {
