@@ -25,7 +25,7 @@
     <img src="<?= BASE_URL ?>/static/logo.png" alt="logo" class="logo">
   </div>
   <div class="topbar-right">
-    <a class="logout" href="#">Sair</a>
+    <a class="logout" href="<?=BASE_URL?>/index.php?rota=menu">Sair</a>
   </div>
 </header>
 
