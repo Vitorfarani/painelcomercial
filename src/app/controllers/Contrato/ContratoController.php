@@ -22,12 +22,12 @@ class ContratoController
                 con.prazo_contrato,
                 con.sei,
                 DATE_FORMAT(con.DATA_INICIAL_VIGENCIA, '%d/%m/%Y') AS data_inicial_vigencia
-                FROM desenvolvimento.contrato AS con
-                LEFT JOIN desenvolvimento.diretorias AS dir ON dir.id = con.Id_diretoria
-                LEFT JOIN desenvolvimento.orgaos AS org ON org.id = con.Id_orgao
-                LEFT JOIN desenvolvimento.objetivos_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
-                LEFT JOIN desenvolvimento.servicos AS serv ON serv.id = con.Id_servico 
-                LEFT JOIN desenvolvimento.descricoes_contrato AS des ON des.id = con.id_descricao_contato
+                FROM tb_contrato AS con
+                LEFT JOIN tb_diretoria AS dir ON dir.id = con.Id_diretoria
+                LEFT JOIN tb_orgao AS org ON org.id = con.Id_orgao
+                LEFT JOIN tb_objetivo_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
+                LEFT JOIN tb_servico AS serv ON serv.id = con.Id_servico 
+                LEFT JOIN tb_descricao_contrato AS des ON des.id = con.id_descricao_contato
                 WHERE con.ativo = 1
                 ORDER BY nome_diretoria, nome_orgao, titulo DESC ";
 
@@ -59,12 +59,12 @@ class ContratoController
             con.prazo_contrato,
             con.sei,
             DATE_FORMAT(con.DATA_INICIAL_VIGENCIA, '%d/%m/%Y') AS data_inicial_vigencia
-        FROM desenvolvimento.contrato AS con
-        LEFT JOIN desenvolvimento.diretorias AS dir ON dir.id = con.Id_diretoria
-        LEFT JOIN desenvolvimento.orgaos AS org ON org.id = con.Id_orgao
-        LEFT JOIN desenvolvimento.objetivos_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
-        LEFT JOIN desenvolvimento.servicos AS serv ON serv.id = con.Id_servico 
-        LEFT JOIN desenvolvimento.descricoes_contrato AS des ON des.id = con.id_descricao_contato
+        FROM tb_contrato AS con
+        LEFT JOIN tb_diretoria AS dir ON dir.id = con.Id_diretoria
+        LEFT JOIN tb_orgao AS org ON org.id = con.Id_orgao
+        LEFT JOIN tb_objetivo_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
+        LEFT JOIN tb_servico AS serv ON serv.id = con.Id_servico 
+        LEFT JOIN tb_descricao_contrato AS des ON des.id = con.id_descricao_contato
         WHERE con.ativo = 1
     ";
 
@@ -153,7 +153,7 @@ class ContratoController
                 con.Id_etapa_negocio AS etapaNegocio,
                 con.Id_motivo_cancelamento AS motivoCancelamento,
                 con.Id_etapa_simplificada AS etapaSimplificada
-            FROM desenvolvimento.contrato AS con
+            FROM tb_contrato AS con
             WHERE con.id_contrato = :id AND con.ativo = 1
             LIMIT 1";
 
@@ -175,11 +175,6 @@ class ContratoController
 }
 
 
-    /* 
-    =====================================================
-    🚀 INÍCIO DA NOVA IMPLEMENTAÇÃO DO MÉTODO alterarContrato()
-    =====================================================
-    */
     public function alterarContrato()
     {
         global $pdo;
@@ -207,7 +202,7 @@ class ContratoController
             return;
         }
 
-        $sql = "UPDATE contrato SET
+        $sql = "UPDATE tb_contrato SET
             Numero_contrato = :numero_contrato,
             valor_anual = :valor_anual,
             valor_mensal = :valor_mensal,
@@ -254,13 +249,7 @@ class ContratoController
             echo "❌ Erro ao alterar contrato: " . $e->getMessage();
         }
     }
-    /* 
-    =====================================================
-    🚀 FIM DA NOVA IMPLEMENTAÇÃO DO MÉTODO alterarContrato()
-    =====================================================
-    */
-
-
+  
     public function exibirPaginaCadastro()
     {
         global $pdo;
@@ -317,7 +306,7 @@ class ContratoController
         }
 
 
-        $sql = "INSERT INTO contrato (
+        $sql = "INSERT INTO tb_contrato (
             Numero_contrato,
             valor_anual,
             valor_mensal,
@@ -390,14 +379,14 @@ class ContratoController
     {
         global $pdo;
 
-        $diretorias = $pdo->query("SELECT * FROM diretorias WHERE ativo = 1")->fetchAll();
-        $orgaos = $pdo->query("SELECT * FROM orgaos WHERE ativo = 1")->fetchAll();
-        $objetivosProposta = $pdo->query("SELECT * FROM objetivos_proposta WHERE ativo = 1")->fetchAll();
-        $servicos = $pdo->query("SELECT * FROM servicos WHERE ativo = 1")->fetchAll();
-        $descricoesContrato = $pdo->query("SELECT * FROM descricoes_contrato WHERE ativo = 1")->fetchAll();
-        $etapasNegocio = $pdo->query("SELECT * FROM etapas_negocio WHERE ativo = 1")->fetchAll();
-        $motivosCancelamento = $pdo->query("SELECT * FROM motivos_cancelamento WHERE ativo = 1")->fetchAll();
-        $etapasSimplificadas = $pdo->query("SELECT * FROM etapas_simplificadas WHERE ativo = 1")->fetchAll();
+        $diretorias = $pdo->query("SELECT * FROM tb_diretoria WHERE ativo = 1")->fetchAll();
+        $orgaos = $pdo->query("SELECT * FROM tb_orgao WHERE ativo = 1")->fetchAll();
+        $objetivosProposta = $pdo->query("SELECT * FROM tb_objetivo_proposta WHERE ativo = 1")->fetchAll();
+        $servicos = $pdo->query("SELECT * FROM tb_servico WHERE ativo = 1")->fetchAll();
+        $descricoesContrato = $pdo->query("SELECT * FROM tb_descricao_contrato WHERE ativo = 1")->fetchAll();
+        $etapasNegocio = $pdo->query("SELECT * FROM tb_etapa_negocio WHERE ativo = 1")->fetchAll();
+        $motivosCancelamento = $pdo->query("SELECT * FROM tb_motivo_cancelamento WHERE ativo = 1")->fetchAll();
+        $etapasSimplificadas = $pdo->query("SELECT * FROM tb_etapa_simplificada WHERE ativo = 1")->fetchAll();
 
         return compact(
             'diretorias',
