@@ -27,7 +27,7 @@ class ContratoController
                 LEFT JOIN tb_orgao AS org ON org.id = con.Id_orgao
                 LEFT JOIN tb_objetivo_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
                 LEFT JOIN tb_servico AS serv ON serv.id = con.Id_servico 
-                LEFT JOIN tb_descricao_contrato AS des ON des.id = con.id_descricao_contato
+                LEFT JOIN tb_descricao_contrato AS des ON des.id = con.id_descricao_contrato
                 WHERE con.ativo = 1
                 ORDER BY nome_diretoria, nome_orgao, titulo DESC ";
 
@@ -64,7 +64,7 @@ class ContratoController
         LEFT JOIN tb_orgao AS org ON org.id = con.Id_orgao
         LEFT JOIN tb_objetivo_proposta AS obj ON obj.id = con.Id_objetivo_proposta 
         LEFT JOIN tb_servico AS serv ON serv.id = con.Id_servico 
-        LEFT JOIN tb_descricao_contrato AS des ON des.id = con.id_descricao_contato
+        LEFT JOIN tb_descricao_contrato AS des ON des.id = con.id_descricao_contrato
         WHERE con.ativo = 1
     ";
 
@@ -149,7 +149,7 @@ class ContratoController
                 con.Id_orgao AS orgao,
                 con.Id_objetivo_proposta AS objetivo,
                 con.Id_servico AS idServico,
-                con.Id_descricao_contato AS descricaoContrato,
+                con.Id_descricao_contrato AS descricaoContrato,
                 con.Id_etapa_negocio AS etapaNegocio,
                 con.Id_motivo_cancelamento AS motivoCancelamento,
                 con.Id_etapa_simplificada AS etapaSimplificada
@@ -215,7 +215,7 @@ class ContratoController
             Id_orgao = :id_orgao,
             Id_objetivo_proposta = :id_objetivo_proposta,
             Id_servico = :id_servico,
-            Id_descricao_contato = :id_descricao_contato,
+            Id_descricao_contrato = :id_descricao_contrato,
             Id_etapa_negocio = :id_etapa_negocio,
             Id_motivo_cancelamento = :id_motivo_cancelamento,
             Id_etapa_simplificada = :id_etapa_simplificada
@@ -235,7 +235,7 @@ class ContratoController
         $stmt->bindParam(':id_orgao', $orgao, PDO::PARAM_INT);
         $stmt->bindParam(':id_objetivo_proposta', $objetivo, PDO::PARAM_INT);
         $stmt->bindParam(':id_servico', $idServico, PDO::PARAM_INT);
-        $stmt->bindParam(':id_descricao_contato', $descricaoContrato, PDO::PARAM_INT);
+        $stmt->bindParam(':id_descricao_contrato', $descricaoContrato, PDO::PARAM_INT);
         $stmt->bindParam(':id_etapa_negocio', $etapaNegocio, PDO::PARAM_INT);
         $stmt->bindParam(':id_motivo_cancelamento', $motivoCancelamento, PDO::PARAM_INT);
         $stmt->bindParam(':id_etapa_simplificada', $etapaSimplificada, PDO::PARAM_INT);
@@ -319,7 +319,7 @@ class ContratoController
             Id_orgao,
             Id_objetivo_proposta,
             Id_servico,
-            Id_descricao_contato,
+            Id_descricao_contrato,
             Id_etapa_negocio,
             Id_motivo_cancelamento,
             Id_etapa_simplificada,
@@ -337,7 +337,7 @@ class ContratoController
             :id_orgao,
             :id_objetivo_proposta,
             :id_servico,
-            :id_descricao_contato,
+            :id_descricao_contrato,
             :id_etapa_negocio,
             :id_motivo_cancelamento,
             :id_etapa_simplificada,
@@ -358,7 +358,7 @@ class ContratoController
         $stmt->bindParam(':id_orgao', $orgao, PDO::PARAM_INT);
         $stmt->bindParam(':id_objetivo_proposta', $objetivo, PDO::PARAM_INT);
         $stmt->bindParam(':id_servico', $idServico, PDO::PARAM_INT);
-        $stmt->bindParam(':id_descricao_contato', $descricaoContrato, PDO::PARAM_INT);
+        $stmt->bindParam(':id_descricao_contrato', $descricaoContrato, PDO::PARAM_INT);
         $stmt->bindParam(':id_etapa_negocio', $etapaNegocio, PDO::PARAM_INT);
         $stmt->bindParam(':id_motivo_cancelamento', $motivoCancelamento, PDO::PARAM_INT);
         $stmt->bindParam(':id_etapa_simplificada', $etapaSimplificada, PDO::PARAM_INT);
