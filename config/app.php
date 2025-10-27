@@ -22,10 +22,10 @@ $server_name = isset($_SERVER['SERVER_NAME']) ? ($_SERVER['SERVER_NAME']) : (NUL
 // Caso não exista, atribui NULL.
 $server_scheme = isset($_SERVER['REQUEST_SCHEME']) ? ($_SERVER['REQUEST_SCHEME']) : (NULL);
 
-// Verifica se o nome do servidor é 'localhost' (ambiente de desenvolvimento local).
+// Verifica se o nome do servidor é 'localhost' (ambiente de comercial local).
 if($server_name==='localhost') {
     // Monta a URL base do projeto quando estiver rodando localmente.
-    $url = $server_scheme . '://' . $server_name . '/comercialproderj/src/public';
+    $url = $server_scheme . '://' . $server_name . '/painelcomercial/src/public';
 }
 
 // Verifica se o nome do servidor é o domínio oficial de produção.
