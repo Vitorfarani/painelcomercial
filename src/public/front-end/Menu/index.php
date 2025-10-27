@@ -103,6 +103,11 @@ require_once __DIR__ . '/../../../../config/app.php';
   <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=servico'">
     <h3>Administrar Serviço</h3>
   </div>
+
+  <div class="menu-card" onclick="location.href='<?= BASE_URL ?>/index.php?rota=usuario'">
+    <h3>Usuários</h3>
+  </div>
+</div>
 </div>
 
 <footer class="custom-footer mt-auto">

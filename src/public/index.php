@@ -16,6 +16,7 @@ require_once __DIR__ . '/../app/controllers/EtapaSimplificada/EtapaSimplificadaC
 require_once __DIR__ . '/../app/controllers/DescricaoContrato/DescricaoContratoController.php';
 require_once __DIR__ . '/../app/controllers/MotivoCancelamento/MotivoCancelamentoController.php';
 require_once __DIR__ . '/../app/controllers/Servico/ServicoController.php';
+require_once __DIR__ . '/../app/controllers/Usuario/UsuarioController.php';
 
 // C:\DEV\painelcomercial\src\app\controllers\Contrato\ContratoController.php
 // C:\DEV\painelcomercial\src\public\index.php
@@ -225,6 +226,31 @@ switch ($rota) {
     case 'pesquisarServico':
         (new ServicoController())->pesquisar();
         break;
+
+        // -------- Usuário --------
+    case 'usuario':
+        (new UsuarioController())->exibirPaginaPrincipal();
+        break;
+
+    case 'salvarUsuario':
+        (new UsuarioController())->salvar();
+        break;
+
+    case 'alterarUsuario':
+        (new UsuarioController())->atualizar();
+        break;
+
+    case 'deletarUsuario':
+        (new UsuarioController())->deletar();
+        break;
+
+    case 'pesquisarUsuario':
+        (new UsuarioController())->pesquisar();
+        break;
+
+    case 'imprimirUsuario':
+        (new UsuarioController())->imprimir();
+        break;    
 
 
     // -------- Default --------
