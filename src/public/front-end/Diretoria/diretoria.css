@@ -1,0 +1,64 @@
+/* src/public/front-end/Diretoria/diretoria.css
+   Estilos específicos do módulo Diretoria.
+   Mantém cabeçalho e rodapé com o mesmo visual do restante do sistema.
+*/
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: linear-gradient(90deg, #1b2b4a, #5a2b7e);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,.15);
+}
+.topbar-left { display: flex; align-items: center; }
+.topbar .brand { margin-left: 6px; font-weight: 600; }
+.topbar .logo { height: 60px; }
+
+.custom-footer {
+  background: linear-gradient(90deg, #1b2b4a, #5a2b7e);
+  color: white;
+  padding: 14px 24px;
+}
+.footer-logo { height: 25px; width: auto; }
+
+@media (max-width: 576px) {
+  .custom-footer .container-fluid {
+    flex-direction: column !important;
+    gap: 10px;
+    text-align: center;
+  }
+  .footer-logo { height: 15px; }
+}
+
+main.flex-fill { flex: 1 0 auto; }
+
+/* Ajustes específicos da tabela de diretorias */
+#diretoriasTable {
+  width: 100%;
+  table-layout: fixed; /* Mantém colunas proporcionais */
+}
+
+#diretoriasTable th,
+#diretoriasTable td {
+  vertical-align: middle;
+  text-align: left;
+}
+
+/* Define larguras fixas para manter alinhamento */
+#diretoriasTable th:nth-child(1),
+#diretoriasTable td:nth-child(1) {
+  width: 160px; /* Sigla */
+}
+
+#diretoriasTable th:nth-child(2),
+#diretoriasTable td:nth-child(2) {
+  width: auto; /* Descrição */
+}
+
+#diretoriasTable th:nth-child(3),
+#diretoriasTable td:nth-child(3) {
+  width: 100px; /* Ações */
+  text-align: right;
+}
