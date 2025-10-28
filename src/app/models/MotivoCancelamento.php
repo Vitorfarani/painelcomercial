@@ -1,76 +1,95 @@
 <?php
 // src/app/models/MotivoCancelamento.php
+declare(strict_types=1);
 
 class MotivoCancelamento
 {
-    private ?int $id;
-    private string $motivo;
-    private bool $ativo;
-    private ?string $criado_em;
-    private ?string $atualizado_em;
+    /** PK autoincrement (Id_motivo_cancelamento) */
+    private ?int $id_motivo_cancelamento;
+
+    /** VARCHAR(255) NOT NULL */
+    private string $motivo_cancelamento;
+
+    /** CHAR(1) NOT NULL DEFAULT 'S'  -> 'S' = ativo, 'N' = inativo */
+    private string $ativo;
 
     public function __construct(
-        ?int $id = null,
-        string $motivo = '',
-        bool $ativo = true,
-        ?string $criado_em = null,
-        ?string $atualizado_em = null
+        ?int $id_motivo_cancelamento = null,
+        string $motivo_cancelamento = '',
+        string $ativo = 'S' // padrão: ativo
     ) {
-        $this->id = $id;
-        $this->motivo = $motivo;
-        $this->ativo = $ativo;
-        $this->criado_em = $criado_em;
-        $this->atualizado_em = $atualizado_em;
+        $this->id_motivo_cancelamento = $id_motivo_cancelamento;
+        $this->setMotivo($motivo_cancelamento);
+        $this->setAtivoChar($ativo);
     }
 
-    // Getters e Setters
-    public function getId(): ?int
+    // ======== GETTERS / SETTERS ========
+
+    /** Retorna o ID (PK) */
+    public function getIdMotivo(): ?int
     {
-        return $this->id;
+        return $this->id_motivo_cancelamento;
     }
 
-    public function setId(?int $id): void
+    /** Define o ID */
+    public function setIdMotivo(?int $id): void
     {
-        $this->id = $id;
+        $this->id_motivo_cancelamento = $id;
     }
 
+    /** Retorna o texto do motivo de cancelamento */
     public function getMotivo(): string
     {
-        return $this->motivo;
+        return $this->motivo_cancelamento;
     }
 
+    /** Define e valida o motivo */
     public function setMotivo(string $motivo): void
     {
-        $this->motivo = $motivo;
+        $motivo = trim($motivo);
+        if ($motivo === '') {
+            throw new InvalidArgumentException('O motivo é obrigatório.');
+        }
+        if (mb_strlen($motivo) > 255) {
+            throw new InvalidArgumentException('O motivo deve ter no máximo 255 caracteres.');
+        }
+        $this->motivo_cancelamento = $motivo;
     }
 
-    public function isAtivo(): bool
+    /** Retorna 'S' ou 'N' conforme armazenado no banco */
+    public function getAtivoChar(): string
     {
         return $this->ativo;
     }
 
-    public function setAtivo(bool $ativo): void
+    /** Define 'S' ou 'N' */
+    public function setAtivoChar(string $ativo): void
     {
+        $ativo = strtoupper(trim($ativo));
+        if (!in_array($ativo, ['S', 'N'], true)) {
+            throw new InvalidArgumentException("Ativo deve ser 'S' ou 'N'.");
+        }
         $this->ativo = $ativo;
     }
 
-    public function getCriadoEm(): ?string
+    /** Conveniências booleanas */
+    public function isAtivo(): bool
     {
-        return $this->criado_em;
+        return $this->ativo === 'S';
     }
 
-    public function setCriadoEm(?string $criado_em): void
+    public function setAtivoBool(bool $flag): void
     {
-        $this->criado_em = $criado_em;
+        $this->ativo = $flag ? 'S' : 'N';
     }
 
-    public function getAtualizadoEm(): ?string
+    public function ativar(): void
     {
-        return $this->atualizado_em;
+        $this->ativo = 'S';
     }
 
-    public function setAtualizadoEm(?string $atualizado_em): void
+    public function inativar(): void
     {
-        $this->atualizado_em = $atualizado_em;
+        $this->ativo = 'N';
     }
 }

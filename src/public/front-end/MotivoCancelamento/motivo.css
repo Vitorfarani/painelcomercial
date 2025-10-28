@@ -1,0 +1,131 @@
+/* src/public/front-end/MotivoCancelamento/motivo.css
+   Estilos específicos do módulo Motivo de Cancelamento.
+   Mesmo padrão visual do módulo Órgão.
+*/
+
+/* ======== TOPO (HEADER) ======== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: linear-gradient(90deg, #1b2b4a, #5a2b7e);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,.15);
+}
+
+.topbar-left { display: flex; align-items: center; }
+.topbar .brand { margin-left: 6px; font-weight: 600; }
+.topbar .logo { height: 60px; }
+
+/* ======== RODAPÉ ======== */
+.custom-footer {
+  background: linear-gradient(90deg, #1b2b4a, #5a2b7e);
+  color: white;
+  padding: 14px 24px;
+}
+.footer-logo { height: 25px; width: auto; }
+
+@media (max-width: 576px) {
+  .custom-footer .container-fluid {
+    flex-direction: column !important;
+    gap: 10px;
+    text-align: center;
+  }
+  .footer-logo { height: 15px; }
+}
+
+main.flex-fill { flex: 1 0 auto; }
+
+/* ======== TABELA ======== */
+#motivoTable {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+#motivoTable th,
+#motivoTable td {
+  vertical-align: middle;
+  text-align: left;
+  padding: 10px 8px;
+}
+
+/* Colunas com larguras padronizadas */
+#motivoTable th:nth-child(1),
+#motivoTable td:nth-child(1) {
+  width: 80px; /* ID */
+}
+
+#motivoTable th:nth-child(2),
+#motivoTable td:nth-child(2) {
+  width: auto; /* Motivo */
+}
+
+#motivoTable th:nth-child(3),
+#motivoTable td:nth-child(3) {
+  width: 100px; /* Ações */
+  text-align: right;
+}
+
+/* ======== BOTÕES ======== */
+.btn-action {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-action:hover {
+  transform: scale(1.1);
+}
+
+.btn-primary-custom {
+  background-color: #1b2b4a;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  padding: 8px 16px;
+  transition: 0.2s;
+}
+.btn-primary-custom:hover {
+  background-color: #2d4377;
+}
+
+/* ======== INPUTS E PESQUISA ======== */
+.search-box {
+  max-width: 400px;
+  margin-bottom: 15px;
+}
+
+input[type='text'] {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  width: 100%;
+}
+
+/* ======== MODAIS ======== */
+.modal-content {
+  border-radius: 8px;
+}
+.modal-header {
+  background: #1b2b4a;
+  color: #fff;
+}
+.modal-footer button {
+  border-radius: 6px;
+}
+
+/* ======== MENSAGENS ======== */
+.alert {
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 768px) {
+  #motivoTable th:nth-child(3),
+  #motivoTable td:nth-child(3) {
+    text-align: center;
+  }
+}
