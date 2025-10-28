@@ -2,28 +2,67 @@
 // src/app/models/Diretoria.php
 class Diretoria
 {
-    private int $id;
+    private int $id_diretoria;
     private string $sigla;
-    private string $nome_diretoria;
-    private bool $ativo;
+    private string $descricao;
+    private string $ativo; // 'S' ou 'N'
 
-    public function __construct(int $id, string $sigla, string $nome_diretoria, bool $ativo)
+    public function __construct(int $id_diretoria, string $sigla, string $descricao, string $ativo = 'S')
     {
-        $this->id = $id;
+        $this->id_diretoria = $id_diretoria;
         $this->sigla = $sigla;
-        $this->nome_diretoria = $nome_diretoria;
+        $this->descricao = $descricao;
         $this->ativo = $ativo;
     }
 
-    public function getId(): int { return $this->id; }
-    public function setId(int $id): void { $this->id = $id; }
+    // Getters e Setters
+    public function getIdDiretoria(): int
+    {
+        return $this->id_diretoria;
+    }
 
-    public function getSigla(): string { return $this->sigla; }
-    public function setSigla(string $sigla): void { $this->sigla = $sigla; }
+    public function setIdDiretoria(int $id_diretoria): void
+    {
+        $this->id_diretoria = $id_diretoria;
+    }
 
-    public function getNomeDiretoria(): string { return $this->nome_diretoria; }
-    public function setNomeDiretoria(string $nome_diretoria): void { $this->nome_diretoria = $nome_diretoria; }
+    public function getSigla(): string
+    {
+        return $this->sigla;
+    }
 
-    public function isAtivo(): bool { return $this->ativo; }
-    public function setAtivo(bool $ativo): void { $this->ativo = $ativo; }
+    public function setSigla(string $sigla): void
+    {
+        $this->sigla = $sigla;
+    }
+
+    public function getDescricao(): string
+    {
+        return $this->descricao;
+    }
+
+    public function setDescricao(string $descricao): void
+    {
+        $this->descricao = $descricao;
+    }
+
+    public function getAtivo(): string
+    {
+        return $this->ativo;
+    }
+
+    public function setAtivo(string $ativo): void
+    {
+        // Garante que só aceite 'S' ou 'N'
+        $ativo = strtoupper($ativo);
+        if ($ativo !== 'S' && $ativo !== 'N') {
+            throw new InvalidArgumentException("Valor inválido para ativo. Use 'S' ou 'N'.");
+        }
+        $this->ativo = $ativo;
+    }
+
+    public function isAtivo(): bool
+    {
+        return $this->ativo === 'S';
+    }
 }
